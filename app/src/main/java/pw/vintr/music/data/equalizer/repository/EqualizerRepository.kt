@@ -1,6 +1,6 @@
 package pw.vintr.music.data.equalizer.repository
 
-import pw.vintr.music.data.equalizer.cache.EqualizerCacheObject
+import pw.vintr.music.core.database.cacheDomain.equalizer.entity.EqualizerCacheObject
 import pw.vintr.music.data.equalizer.source.EqualizerCacheDataSource
 import pw.vintr.music.data.equalizer.source.EqualizerPreferencesDataSource
 

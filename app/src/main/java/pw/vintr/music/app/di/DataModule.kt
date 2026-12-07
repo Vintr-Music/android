@@ -1,22 +1,17 @@
 package pw.vintr.music.app.di
 
 import androidx.preference.PreferenceManager
-import androidx.room.Room
 import com.google.gson.GsonBuilder
 import okhttp3.OkHttpClient
-import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
-import org.koin.dsl.onClose
 import pw.vintr.music.core.data.di.coreDataModule
 import pw.vintr.music.core.data.user.source.UserPreferencesDataSource
 import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
+import pw.vintr.music.core.database.di.coreDatabaseModule
 import pw.vintr.music.core.network.NetworkConfig
 import pw.vintr.music.core.network.di.coreNetworkModule
 import pw.vintr.music.data.audioSession.repository.AudioSessionRepository
 import pw.vintr.music.data.audioSession.source.AudioSessionPreferencesDataSource
-import pw.vintr.music.data.cache.db.CACHE_DATABASE_NAME
-import pw.vintr.music.data.cache.db.CacheDatabase
-import pw.vintr.music.data.equalizer.cache.EqualizerCacheObject
 import pw.vintr.music.data.equalizer.repository.EqualizerRepository
 import pw.vintr.music.data.equalizer.source.EqualizerCacheDataSource
 import pw.vintr.music.data.equalizer.source.EqualizerPreferencesDataSource
@@ -48,36 +43,13 @@ import pw.vintr.music.data.settings.source.SettingsPreferenceDataSource
 val dataModule = module {
     includes(coreDataModule)
     includes(coreNetworkModule)
+    includes(coreDatabaseModule)
 
-    // Gson
-    single {
-        GsonBuilder()
-            .registerTypeAdapter(
-                EqualizerCacheObject::class.java,
-                EqualizerCacheObject.Deserializer()
-            )
-            .create()
-    }
+    // Gson (legacy network/QR helpers until migrated off Gson DTOs)
+    single { GsonBuilder().create() }
 
     // Preferences
     single { PreferenceManager.getDefaultSharedPreferences(get()) }
-
-    // Room cache DB (SearchHistory + PlayerSession + Equalizer)
-    single {
-        Room.databaseBuilder(
-            androidContext(),
-            CacheDatabase::class.java,
-            CACHE_DATABASE_NAME,
-        )
-            .fallbackToDestructiveMigration(dropAllTables = true)
-            .build()
-    } onClose { database ->
-        database?.close()
-    }
-
-    single { get<CacheDatabase>().searchHistoryDao() }
-    single { get<CacheDatabase>().playerSessionDao() }
-    single { get<CacheDatabase>().equalizerDao() }
 
     // OkHttp for Media3 / Coil
     single {
@@ -137,7 +109,7 @@ val dataModule = module {
 
     // Equalizer
     single { EqualizerCacheDataSource(get(), get()) }
-    single { EqualizerPreferencesDataSource(get(), get()) }
+    single { EqualizerPreferencesDataSource(get()) }
     single { EqualizerRepository(get(), get()) }
 
     // Search history

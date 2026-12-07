@@ -6,7 +6,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
     alias(libs.plugins.appmetrica)
 }
 
@@ -85,6 +84,7 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:data"))
     implementation(project(":core:network"))
+    implementation(project(":core:database"))
     implementation(project(":core:presentation"))
 
     // Common Android
@@ -140,11 +140,6 @@ dependencies {
     implementation(libs.media3.datasource.okhttp)
 
     implementation(libs.kotlinx.coroutines.core)
-
-    // Room cache (SearchHistory, PlayerSession, Equalizer)
-    implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
-    ksp(libs.room.compiler)
 
     // Camera X
     implementation(libs.camera.core)

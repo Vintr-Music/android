@@ -31,13 +31,14 @@ import pw.vintr.music.R
 import pw.vintr.music.app.main.MainActivity
 import pw.vintr.music.data.audioSession.repository.AudioSessionRepository
 import pw.vintr.music.data.library.repository.TrackRepository
+import pw.vintr.music.data.player.mapper.toCacheObject
+import pw.vintr.music.data.player.mapper.toModel
 import pw.vintr.music.data.player.repository.PlayerSessionRepository
 import pw.vintr.music.domain.equalizer.interactor.EqualizerInteractor
 import pw.vintr.music.domain.library.model.track.toMediaItem
 import pw.vintr.music.domain.library.model.track.toModel
 import pw.vintr.music.domain.pagination.model.toModel
 import pw.vintr.music.domain.player.model.session.PlayerSessionModel
-import pw.vintr.music.domain.player.model.session.toModel
 
 class VintrMusicService : MediaSessionService(), KoinComponent {
 

@@ -21,6 +21,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import pw.vintr.music.app.service.VintrMusicService
+import pw.vintr.music.data.player.mapper.toCacheObject
+import pw.vintr.music.data.player.mapper.toModel
 import pw.vintr.music.data.player.repository.PlayerConfigRepository
 import pw.vintr.music.data.player.repository.PlayerSessionRepository
 import pw.vintr.music.data.settings.repository.SettingsRepository
@@ -36,7 +38,6 @@ import pw.vintr.music.domain.player.model.state.PlayerProgressModel
 import pw.vintr.music.domain.player.model.session.PlayerSessionModel
 import pw.vintr.music.domain.player.model.state.PlayerStateHolderModel
 import pw.vintr.music.domain.player.model.state.PlayerStatusModel
-import pw.vintr.music.domain.player.model.session.toModel
 import pw.vintr.music.domain.playlist.model.PlaylistModel
 import pw.vintr.music.tools.extension.hasNoItems
 import pw.vintr.music.tools.extension.reorder
