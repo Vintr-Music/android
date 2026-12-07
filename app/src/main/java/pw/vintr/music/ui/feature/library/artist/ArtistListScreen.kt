@@ -18,11 +18,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.koin.androidx.compose.koinViewModel
 import pw.vintr.music.R
-import pw.vintr.music.tools.extension.scaffoldPadding
+import pw.vintr.music.core.ui.tools.extension.scaffoldPadding
 import pw.vintr.music.core.ui.kit.layout.PullRefreshLayout
 import pw.vintr.music.core.ui.kit.library.ArtistView
 import pw.vintr.music.core.ui.kit.library.rememberLibraryGridCells
-import pw.vintr.music.ui.common.layout.ScreenStateLayout
+import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.toolbar.ToolbarRegular
 
 @OptIn(ExperimentalMaterialApi::class)

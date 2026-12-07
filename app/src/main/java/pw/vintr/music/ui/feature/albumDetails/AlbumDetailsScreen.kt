@@ -24,12 +24,12 @@ import org.koin.core.parameter.parametersOf
 import pw.vintr.music.R
 import pw.vintr.music.domain.library.model.album.AlbumModel
 import pw.vintr.music.domain.player.model.state.PlayerStatusModel
-import pw.vintr.music.tools.extension.Empty
+import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.ui.kit.button.ButtonFavorite
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
 import pw.vintr.music.core.ui.kit.library.TrackView
-import pw.vintr.music.ui.common.layout.ScreenStateLayout
+import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.modifier.actionHeaderBackground
 import pw.vintr.music.core.ui.kit.toolbar.ToolbarWithArtwork
 import pw.vintr.music.core.ui.kit.toolbar.ToolbarRegular
