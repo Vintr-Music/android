@@ -12,7 +12,7 @@ import pw.vintr.music.app.di.HEADER_MEDIA_SERVER_ID
 import pw.vintr.music.data.server.dto.ConnectNewServerRequestDto
 import pw.vintr.music.data.server.dto.ServerDto
 import pw.vintr.music.data.server.dto.ServerInviteDto
-import pw.vintr.music.data.user.dto.UserDto
+import pw.vintr.music.core.data.user.dto.UserDto
 
 class ServerRemoteDataSource(private val client: HttpClient) {
 

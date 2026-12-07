@@ -20,6 +20,8 @@ import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import org.koin.dsl.onClose
+import pw.vintr.music.core.data.di.coreDataModule
+import pw.vintr.music.core.data.user.source.UserPreferencesDataSource
 import pw.vintr.music.data.audioSession.repository.AudioSessionRepository
 import pw.vintr.music.data.audioSession.source.AudioSessionPreferencesDataSource
 import pw.vintr.music.data.cache.db.CACHE_DATABASE_NAME
@@ -53,9 +55,6 @@ import pw.vintr.music.data.server.source.ServerPreferencesDataSource
 import pw.vintr.music.data.server.source.ServerRemoteDataSource
 import pw.vintr.music.data.settings.repository.SettingsRepository
 import pw.vintr.music.data.settings.source.SettingsPreferenceDataSource
-import pw.vintr.music.data.user.repository.UserRepository
-import pw.vintr.music.data.user.source.UserPreferencesDataSource
-import pw.vintr.music.data.user.source.UserRemoteDataSource
 
 private const val BASE_URL = "http://85.92.110.117:4001/"
 
@@ -64,6 +63,8 @@ private const val BEARER_PREFIX = "Bearer "
 const val HEADER_MEDIA_SERVER_ID = "x-media-server-id"
 
 val dataModule = module {
+    includes(coreDataModule)
+
     // Gson
     single {
         GsonBuilder()
@@ -77,7 +78,6 @@ val dataModule = module {
     // Preferences
     single { PreferenceManager.getDefaultSharedPreferences(get()) }
 
-    single { UserPreferencesDataSource(get()) }
     single { ServerPreferencesDataSource(get()) }
 
     // Room cache DB (SearchHistory + PlayerSession + Equalizer)
@@ -168,10 +168,6 @@ val dataModule = module {
             }
             .build()
     }
-
-    // User
-    single { UserRemoteDataSource(get()) }
-    single { UserRepository(get(), get()) }
 
     // Server
     single { ServerRemoteDataSource(get()) }

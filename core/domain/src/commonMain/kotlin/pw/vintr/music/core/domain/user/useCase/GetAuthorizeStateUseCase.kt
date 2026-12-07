@@ -1,6 +1,6 @@
-package pw.vintr.music.domain.user.useCase
+package pw.vintr.music.core.domain.user.useCase
 
-import pw.vintr.music.data.user.repository.UserRepository
+import pw.vintr.music.core.domain.user.repository.UserRepository
 
 class GetAuthorizeStateUseCase(private val userRepository: UserRepository) {
     operator fun invoke() = !userRepository.getAccessToken().isNullOrBlank()

@@ -1,6 +1,4 @@
-package pw.vintr.music.domain.user.model
-
-import pw.vintr.music.data.user.dto.UserDto
+package pw.vintr.music.core.domain.user.model
 
 data class UserModel(
     val id: String,
@@ -10,5 +8,3 @@ data class UserModel(
 ) {
     val fullName = "$firstName $lastName"
 }
-
-fun UserDto.toModel() = UserModel(id, login, firstName, lastName)
