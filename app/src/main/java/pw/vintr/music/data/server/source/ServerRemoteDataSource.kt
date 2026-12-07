@@ -8,11 +8,11 @@ import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
 import io.ktor.client.request.setBody
 import io.ktor.client.request.url
-import pw.vintr.music.app.di.HEADER_MEDIA_SERVER_ID
+import pw.vintr.music.core.data.user.dto.UserDto
+import pw.vintr.music.core.network.NetworkConfig
 import pw.vintr.music.data.server.dto.ConnectNewServerRequestDto
 import pw.vintr.music.data.server.dto.ServerDto
 import pw.vintr.music.data.server.dto.ServerInviteDto
-import pw.vintr.music.core.data.user.dto.UserDto
 
 class ServerRemoteDataSource(private val client: HttpClient) {
 
@@ -34,11 +34,11 @@ class ServerRemoteDataSource(private val client: HttpClient) {
 
     suspend fun getServerInvites(serverId: String): List<ServerInviteDto> = client.get {
         url("gate/invite/list")
-        header(HEADER_MEDIA_SERVER_ID, serverId)
+        header(NetworkConfig.HEADER_MEDIA_SERVER_ID, serverId)
     }.body()
 
     suspend fun getServerMembers(serverId: String): List<UserDto> = client.get {
         url("gate/server/members/list")
-        header(HEADER_MEDIA_SERVER_ID, serverId)
+        header(NetworkConfig.HEADER_MEDIA_SERVER_ID, serverId)
     }.body()
 }

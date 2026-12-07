@@ -5,7 +5,7 @@ import org.koin.dsl.module
 import pw.vintr.music.core.domain.di.coreDomainModule
 import pw.vintr.music.core.domain.di.interactor
 import pw.vintr.music.core.domain.user.useCase.LogoutUseCase
-import pw.vintr.music.data.server.repository.ServerRepository
+import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
 import pw.vintr.music.domain.alert.interactor.AlertInteractor
 import pw.vintr.music.domain.equalizer.interactor.EqualizerInteractor
 import pw.vintr.music.domain.favorite.FavoriteAlbumsInteractor
@@ -36,7 +36,7 @@ val domainModule = module {
     single {
         LogoutUseCase(
             userRepository = get(),
-            clearSelectedServerId = { get<ServerRepository>().removeSelectedServerId() },
+            clearSelectedServerId = { get<ServerPreferencesDataSource>().removeSelectedServerId() },
         )
     }
     single { GetSelectedServerUseCase(get(), get()) }
