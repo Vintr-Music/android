@@ -7,7 +7,7 @@ import io.ktor.client.request.parameter
 import io.ktor.client.request.url
 import pw.vintr.music.data.library.dto.search.SearchContentDto
 import pw.vintr.music.data.library.dto.track.TrackDto
-import pw.vintr.music.data.pagination.PageDto
+import pw.vintr.music.core.data.pagination.PageDto
 
 class SearchRemoteDataSource(private val client: HttpClient) {
 

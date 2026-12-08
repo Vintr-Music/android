@@ -1,13 +1,12 @@
-package pw.vintr.music.domain.pagination.controller
+package pw.vintr.music.core.domain.pagination.controller
 
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.pagination.model.PageModel
-import pw.vintr.music.domain.pagination.model.PaginationState
-import pw.vintr.music.tools.extension.cancelIfActive
+import pw.vintr.music.core.domain.pagination.model.PageModel
+import pw.vintr.music.core.domain.pagination.model.PaginationState
 
 class PaginationController<T>(
     private val limit: Int = DEFAULT_LIMIT,
@@ -78,5 +77,11 @@ class PaginationController<T>(
             lock = false
             throw it
         }
+    }
+}
+
+private fun Job?.cancelIfActive() {
+    if (this != null && isActive) {
+        cancel()
     }
 }

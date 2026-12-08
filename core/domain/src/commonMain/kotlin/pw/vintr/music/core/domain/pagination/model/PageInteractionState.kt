@@ -1,4 +1,4 @@
-package pw.vintr.music.domain.pagination.model
+package pw.vintr.music.core.domain.pagination.model
 
 import kotlinx.coroutines.flow.MutableStateFlow
 

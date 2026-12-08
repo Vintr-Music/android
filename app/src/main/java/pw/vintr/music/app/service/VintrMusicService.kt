@@ -37,7 +37,7 @@ import pw.vintr.music.data.player.repository.PlayerSessionRepository
 import pw.vintr.music.domain.equalizer.interactor.EqualizerInteractor
 import pw.vintr.music.domain.library.model.track.toMediaItem
 import pw.vintr.music.domain.library.model.track.toModel
-import pw.vintr.music.domain.pagination.model.toModel
+import pw.vintr.music.core.data.pagination.mapper.toModel
 import pw.vintr.music.domain.player.model.session.PlayerSessionModel
 
 class VintrMusicService : MediaSessionService(), KoinComponent {
