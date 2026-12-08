@@ -1,7 +1,7 @@
 package pw.vintr.music.domain.server.useCase.selection
 
+import pw.vintr.music.core.domain.user.repository.UserRepository
 import pw.vintr.music.data.server.repository.ServerRepository
-import pw.vintr.music.data.user.repository.UserRepository
 import pw.vintr.music.domain.exception.ServerNotSelectedException
 import pw.vintr.music.domain.server.model.ServerModel
 import pw.vintr.music.domain.server.model.toModel

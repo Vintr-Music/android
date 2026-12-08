@@ -1,30 +1,17 @@
 package pw.vintr.music.app.di
 
-import android.util.Log
 import androidx.preference.PreferenceManager
-import androidx.room.Room
 import com.google.gson.GsonBuilder
-import io.ktor.client.HttpClient
-import io.ktor.client.engine.android.Android
-import io.ktor.client.plugins.DefaultRequest
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.client.plugins.logging.LogLevel
-import io.ktor.client.plugins.logging.Logger
-import io.ktor.client.plugins.logging.Logging
-import io.ktor.client.plugins.observer.ResponseObserver
-import io.ktor.client.request.header
-import io.ktor.http.ContentType
-import io.ktor.http.HttpHeaders
-import io.ktor.serialization.gson.gson
 import okhttp3.OkHttpClient
-import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
-import org.koin.dsl.onClose
+import pw.vintr.music.core.data.di.coreDataModule
+import pw.vintr.music.core.data.user.source.UserPreferencesDataSource
+import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
+import pw.vintr.music.core.database.di.coreDatabaseModule
+import pw.vintr.music.core.network.NetworkConfig
+import pw.vintr.music.core.network.di.coreNetworkModule
 import pw.vintr.music.data.audioSession.repository.AudioSessionRepository
 import pw.vintr.music.data.audioSession.source.AudioSessionPreferencesDataSource
-import pw.vintr.music.data.cache.db.CACHE_DATABASE_NAME
-import pw.vintr.music.data.cache.db.CacheDatabase
-import pw.vintr.music.data.equalizer.cache.EqualizerCacheObject
 import pw.vintr.music.data.equalizer.repository.EqualizerRepository
 import pw.vintr.music.data.equalizer.source.EqualizerCacheDataSource
 import pw.vintr.music.data.equalizer.source.EqualizerPreferencesDataSource
@@ -49,103 +36,22 @@ import pw.vintr.music.data.playlist.source.PlaylistRemoteDataSource
 import pw.vintr.music.data.search.repository.SearchHistoryRepository
 import pw.vintr.music.data.search.source.SearchHistoryCacheDataSource
 import pw.vintr.music.data.server.repository.ServerRepository
-import pw.vintr.music.data.server.source.ServerPreferencesDataSource
 import pw.vintr.music.data.server.source.ServerRemoteDataSource
 import pw.vintr.music.data.settings.repository.SettingsRepository
 import pw.vintr.music.data.settings.source.SettingsPreferenceDataSource
-import pw.vintr.music.data.user.repository.UserRepository
-import pw.vintr.music.data.user.source.UserPreferencesDataSource
-import pw.vintr.music.data.user.source.UserRemoteDataSource
-
-private const val BASE_URL = "http://85.92.110.117:4001/"
-
-private const val BEARER_PREFIX = "Bearer "
-
-const val HEADER_MEDIA_SERVER_ID = "x-media-server-id"
 
 val dataModule = module {
-    // Gson
-    single {
-        GsonBuilder()
-            .registerTypeAdapter(
-                EqualizerCacheObject::class.java,
-                EqualizerCacheObject.Deserializer()
-            )
-            .create()
-    }
+    includes(coreDataModule)
+    includes(coreNetworkModule)
+    includes(coreDatabaseModule)
+
+    // Gson (legacy network/QR helpers until migrated off Gson DTOs)
+    single { GsonBuilder().create() }
 
     // Preferences
     single { PreferenceManager.getDefaultSharedPreferences(get()) }
 
-    single { UserPreferencesDataSource(get()) }
-    single { ServerPreferencesDataSource(get()) }
-
-    // Room cache DB (SearchHistory + PlayerSession + Equalizer)
-    single {
-        Room.databaseBuilder(
-            androidContext(),
-            CacheDatabase::class.java,
-            CACHE_DATABASE_NAME,
-        )
-            .fallbackToDestructiveMigration(dropAllTables = true)
-            .build()
-    } onClose { database ->
-        database?.close()
-    }
-
-    single { get<CacheDatabase>().searchHistoryDao() }
-    single { get<CacheDatabase>().playerSessionDao() }
-    single { get<CacheDatabase>().equalizerDao() }
-
-    // Network
-    single {
-        val userPreferencesDataSource: UserPreferencesDataSource = get()
-        val serverPreferencesDataSource: ServerPreferencesDataSource = get()
-
-        val httpLogger = object : Logger {
-            override fun log(message: String) { Log.v("Logger Ktor =>", message) }
-        }
-
-        HttpClient(Android) {
-            // Validation
-            expectSuccess = true
-
-            // Serialization
-            install(ContentNegotiation) { gson() }
-
-            // Logging
-            install(Logging) {
-                logger = httpLogger
-                level = LogLevel.ALL
-            }
-
-            install(ResponseObserver) {
-                onResponse { response ->
-                    Log.d("HTTP status:", "${response.status.value}")
-                }
-            }
-
-            install(DefaultRequest) {
-                // Base configuration
-                url(BASE_URL)
-                header(HttpHeaders.ContentType, ContentType.Application.Json)
-
-                // Auth configuration
-                userPreferencesDataSource.getAccessToken()?.let { accessToken ->
-                    Log.d("HTTP auth token:", accessToken)
-                    header(HttpHeaders.Authorization, BEARER_PREFIX + accessToken)
-                }
-
-                // Media configuration
-                if (!headers.contains(HEADER_MEDIA_SERVER_ID)) {
-                    serverPreferencesDataSource.getSelectedServerId()?.let { serverId ->
-                        header(HEADER_MEDIA_SERVER_ID, serverId)
-                    }
-                }
-            }
-        }
-    }
-
+    // OkHttp for Media3 / Coil
     single {
         val userPreferencesDataSource: UserPreferencesDataSource = get()
         val serverPreferencesDataSource: ServerPreferencesDataSource = get()
@@ -156,22 +62,18 @@ val dataModule = module {
 
                 userPreferencesDataSource.getAccessToken()?.let { accessToken ->
                     builder.addHeader(
-                        HttpHeaders.Authorization,
-                        BEARER_PREFIX + accessToken
+                        "Authorization",
+                        NetworkConfig.BEARER_PREFIX + accessToken
                     )
                 }
                 serverPreferencesDataSource.getSelectedServerId()?.let { serverId ->
-                    builder.addHeader(HEADER_MEDIA_SERVER_ID, serverId)
+                    builder.addHeader(NetworkConfig.HEADER_MEDIA_SERVER_ID, serverId)
                 }
 
                 chain.proceed(builder.build())
             }
             .build()
     }
-
-    // User
-    single { UserRemoteDataSource(get()) }
-    single { UserRepository(get(), get()) }
 
     // Server
     single { ServerRemoteDataSource(get()) }
@@ -207,7 +109,7 @@ val dataModule = module {
 
     // Equalizer
     single { EqualizerCacheDataSource(get(), get()) }
-    single { EqualizerPreferencesDataSource(get(), get()) }
+    single { EqualizerPreferencesDataSource(get()) }
     single { EqualizerRepository(get(), get()) }
 
     // Search history

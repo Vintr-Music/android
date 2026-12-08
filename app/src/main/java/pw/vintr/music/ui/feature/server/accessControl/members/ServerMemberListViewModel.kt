@@ -3,7 +3,7 @@ package pw.vintr.music.ui.feature.server.accessControl.members
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import pw.vintr.music.domain.server.useCase.accessControl.GetServerMemberListUseCase
-import pw.vintr.music.domain.user.model.UserModel
+import pw.vintr.music.core.domain.user.model.UserModel
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
 

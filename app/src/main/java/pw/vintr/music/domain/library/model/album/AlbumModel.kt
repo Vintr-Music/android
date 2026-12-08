@@ -6,7 +6,6 @@ import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
 import pw.vintr.music.data.library.dto.album.AlbumDto
-import pw.vintr.music.data.library.cache.album.AlbumCacheObject
 import pw.vintr.music.domain.library.model.artist.ArtistModel
 import pw.vintr.music.core.ui.tools.extension.Comma
 import pw.vintr.music.core.ui.tools.extension.Space
@@ -35,12 +34,6 @@ data class AlbumModel(
         .filter { it.isNotEmpty() }
         .joinToString(separator = String.Comma + String.Space)
 
-    fun toCacheObject() = AlbumCacheObject(
-        artist = artist.name,
-        name = name,
-        year = year,
-    )
-
     fun toDto() = AlbumDto(
         artist = artist.name,
         name = name,
@@ -49,12 +42,6 @@ data class AlbumModel(
 }
 
 fun AlbumDto.toModel() = AlbumModel(
-    artist = ArtistModel(artist),
-    name = name.orEmpty(),
-    year = year,
-)
-
-fun AlbumCacheObject.toModel() = AlbumModel(
     artist = ArtistModel(artist),
     name = name.orEmpty(),
     year = year,

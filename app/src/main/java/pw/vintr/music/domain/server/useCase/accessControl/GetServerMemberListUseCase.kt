@@ -1,8 +1,8 @@
 package pw.vintr.music.domain.server.useCase.accessControl
 
+import pw.vintr.music.core.data.user.mapper.toModel
+import pw.vintr.music.core.domain.user.model.UserModel
 import pw.vintr.music.data.server.repository.ServerRepository
-import pw.vintr.music.domain.user.model.UserModel
-import pw.vintr.music.domain.user.model.toModel
 
 class GetServerMemberListUseCase(private val serverRepository: ServerRepository) {
 

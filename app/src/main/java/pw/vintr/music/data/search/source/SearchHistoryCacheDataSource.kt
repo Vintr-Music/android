@@ -1,8 +1,8 @@
 package pw.vintr.music.data.search.source
 
 import kotlinx.coroutines.flow.Flow
-import pw.vintr.music.data.search.cache.SearchHistoryCacheObject
-import pw.vintr.music.data.search.cache.SearchHistoryDao
+import pw.vintr.music.core.database.cacheDomain.search.SearchHistoryDao
+import pw.vintr.music.core.database.cacheDomain.search.entity.SearchHistoryCacheObject
 
 /**
  * Public API intentionally unchanged vs the Realm implementation:

@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import pw.vintr.music.domain.alert.interactor.AlertInteractor
 import pw.vintr.music.domain.alert.model.AlertModel
-import pw.vintr.music.domain.user.useCase.RegisterUseCase
+import pw.vintr.music.core.domain.user.useCase.RegisterUseCase
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.ui.navigation.Screen

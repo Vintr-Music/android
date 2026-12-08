@@ -4,6 +4,8 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import pw.vintr.music.core.domain.di.coreDomainModule
 import pw.vintr.music.core.domain.di.interactor
+import pw.vintr.music.core.domain.user.useCase.LogoutUseCase
+import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
 import pw.vintr.music.domain.alert.interactor.AlertInteractor
 import pw.vintr.music.domain.equalizer.interactor.EqualizerInteractor
 import pw.vintr.music.domain.favorite.FavoriteAlbumsInteractor
@@ -26,21 +28,17 @@ import pw.vintr.music.domain.server.useCase.selection.GetSelectedServerUseCase
 import pw.vintr.music.domain.server.useCase.list.GetServerListUseCase
 import pw.vintr.music.domain.server.useCase.selection.SelectServerUseCase
 import pw.vintr.music.domain.settings.PlaybackSettingsInteractor
-import pw.vintr.music.domain.user.useCase.AuthorizeUseCase
-import pw.vintr.music.domain.user.useCase.GetAuthorizeStateUseCase
-import pw.vintr.music.domain.user.useCase.GetProfileUseCase
-import pw.vintr.music.domain.user.useCase.LogoutUseCase
-import pw.vintr.music.domain.user.useCase.RegisterUseCase
 import pw.vintr.music.domain.visualizer.interactor.VisualizerInteractor
 
 val domainModule = module {
     includes(coreDomainModule)
 
-    single { AuthorizeUseCase(get()) }
-    single { RegisterUseCase(get()) }
-    single { LogoutUseCase(get(), get()) }
-    single { GetAuthorizeStateUseCase(get()) }
-    single { GetProfileUseCase(get()) }
+    single {
+        LogoutUseCase(
+            userRepository = get(),
+            clearSelectedServerId = { get<ServerPreferencesDataSource>().removeSelectedServerId() },
+        )
+    }
     single { GetSelectedServerUseCase(get(), get()) }
 
     single { GetServerListUseCase(get(), get()) }

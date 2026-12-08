@@ -5,7 +5,7 @@ import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.url
 import pw.vintr.music.data.library.dto.track.TrackDto
-import pw.vintr.music.data.pagination.PageDto
+import pw.vintr.music.core.data.pagination.PageDto
 import pw.vintr.music.tools.extension.encodedParameter
 import pw.vintr.music.tools.extension.urlEncode
 

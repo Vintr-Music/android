@@ -7,9 +7,7 @@ import androidx.media3.common.MediaMetadata
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
-import pw.vintr.music.data.library.cache.track.TrackCacheObject
 import pw.vintr.music.data.library.dto.track.TrackDto
-import pw.vintr.music.domain.library.model.artist.ArtistModel
 import pw.vintr.music.tools.http.MediaUrlBuilder
 
 @Serializable
@@ -26,27 +24,6 @@ data class TrackModel(
 
     @IgnoredOnParcel
     val artworkUrl = MediaUrlBuilder.artworkForTrack(filePath)
-
-    fun toCacheObject() = TrackCacheObject(
-        md5 = md5,
-        filePath = filePath,
-        bitrate = format.bitrate,
-        codec = format.codec,
-        codecProfile = format.codecProfile,
-        container = format.container,
-        duration = format.duration,
-        lossless = format.lossless,
-        numberOfChannels = format.numberOfChannels,
-        sampleRate = format.sampleRate,
-        tagTypes = format.tagTypes,
-        tool = format.tool,
-        album = metadata.album,
-        artists = metadata.artists.map { it.name },
-        genre = metadata.genre,
-        title = metadata.title,
-        number = metadata.number,
-        year = metadata.year,
-    )
 }
 
 fun TrackDto.toModel() = TrackModel(
@@ -54,31 +31,6 @@ fun TrackDto.toModel() = TrackModel(
     format = format.toModel(),
     md5 = md5,
     metadata = metadata.toModel(),
-)
-
-fun TrackCacheObject.toModel() = TrackModel(
-    filePath = filePath,
-    md5 = md5,
-    format = TrackFormatModel(
-        bitrate = bitrate,
-        codec = codec.orEmpty(),
-        codecProfile = codecProfile.orEmpty(),
-        container = container.orEmpty(),
-        duration = duration,
-        lossless = lossless,
-        numberOfChannels = numberOfChannels,
-        sampleRate = sampleRate,
-        tagTypes = tagTypes,
-        tool = tool.orEmpty(),
-    ),
-    metadata = TrackMetadataModel(
-        album = album.orEmpty(),
-        artists = artists.map { ArtistModel(it) },
-        genre = genre,
-        title = title.orEmpty(),
-        number = number ?: 0,
-        year = year,
-    ),
 )
 
 fun TrackModel.toMediaItem() = MediaItem.Builder()

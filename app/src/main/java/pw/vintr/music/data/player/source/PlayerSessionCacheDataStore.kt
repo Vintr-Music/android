@@ -1,11 +1,12 @@
 package pw.vintr.music.data.player.source
 
-import androidx.room.withTransaction
+import androidx.room.immediateTransaction
+import androidx.room.useWriterConnection
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import pw.vintr.music.data.cache.db.CacheDatabase
-import pw.vintr.music.data.player.cache.PlayerSessionCacheObject
-import pw.vintr.music.data.player.cache.PlayerSessionDao
+import pw.vintr.music.core.database.CacheDatabase
+import pw.vintr.music.core.database.cacheDomain.player.PlayerSessionDao
+import pw.vintr.music.core.database.cacheDomain.player.entity.PlayerSessionCacheObject
 
 /**
  * Public API intentionally unchanged vs the Realm implementation:
@@ -20,20 +21,22 @@ class PlayerSessionCacheDataStore(
 ) {
 
     suspend fun savePlayerSession(session: PlayerSessionCacheObject) {
-        database.withTransaction {
-            val sessionRow = session.copy(id = PlayerSessionCacheObject.SINGLETON_ID)
-            playerSessionDao.upsertSession(sessionRow)
-            playerSessionDao.clearTracks()
-            if (session.tracks.isNotEmpty()) {
-                playerSessionDao.insertTracks(
-                    session.tracks.mapIndexed { index, track ->
-                        track.copy(
-                            rowId = 0,
-                            sessionId = PlayerSessionCacheObject.SINGLETON_ID,
-                            position = index,
-                        )
-                    }
-                )
+        database.useWriterConnection { transactor ->
+            transactor.immediateTransaction {
+                val sessionRow = session.copy(id = PlayerSessionCacheObject.SINGLETON_ID)
+                playerSessionDao.upsertSession(sessionRow)
+                playerSessionDao.clearTracks()
+                if (session.tracks.isNotEmpty()) {
+                    playerSessionDao.insertTracks(
+                        session.tracks.mapIndexed { index, track ->
+                            track.copy(
+                                rowId = 0,
+                                sessionId = PlayerSessionCacheObject.SINGLETON_ID,
+                                position = index,
+                            )
+                        }
+                    )
+                }
             }
         }
     }
@@ -45,9 +48,11 @@ class PlayerSessionCacheDataStore(
         playerSessionDao.get()?.toCacheObject()
 
     suspend fun removePlayerSession() {
-        database.withTransaction {
-            playerSessionDao.clearTracks()
-            playerSessionDao.clearSession()
+        database.useWriterConnection { transactor ->
+            transactor.immediateTransaction {
+                playerSessionDao.clearTracks()
+                playerSessionDao.clearSession()
+            }
         }
     }
 }
