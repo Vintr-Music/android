@@ -8,10 +8,11 @@ import kotlinx.coroutines.launch
 import pw.vintr.music.domain.playlist.interactor.PlaylistInteractor
 import pw.vintr.music.domain.playlist.model.PlaylistModel
 import pw.vintr.music.domain.playlist.model.PlaylistRecordModel
+import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistDescriptionUseCase
+import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistNameUseCase
 import pw.vintr.music.core.tools.extension.reorder
 import pw.vintr.music.core.presentation.extension.updateLoaded
 import pw.vintr.music.core.presentation.extension.withLoaded
-import pw.vintr.music.core.tools.validation.TextFieldValidator
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.core.navigation.navigator.NavigatorType
@@ -19,6 +20,8 @@ import pw.vintr.music.core.navigation.navigator.NavigatorType
 class PlaylistEditViewModel(
     private val playlistId: String,
     private val playlistInteractor: PlaylistInteractor,
+    private val validatePlaylistNameUseCase: ValidatePlaylistNameUseCase,
+    private val validatePlaylistDescriptionUseCase: ValidatePlaylistDescriptionUseCase,
 ) : BaseViewModel() {
 
     private val _screenState = MutableStateFlow<BaseScreenState<PlaylistEditScreenData>>(
@@ -51,13 +54,13 @@ class PlaylistEditViewModel(
     }
 
     fun changeName(value: String) {
-        TextFieldValidator.validatePlaylistNameInput(value) { name ->
+        validatePlaylistNameUseCase(value) { name ->
             _screenState.updateLoaded { it.copy(name = name) }
         }
     }
 
     fun changeDescription(value: String) {
-        TextFieldValidator.validatePlaylistDescriptionInput(value) { description ->
+        validatePlaylistDescriptionUseCase(value) { description ->
             _screenState.updateLoaded { it.copy(description = description) }
         }
     }

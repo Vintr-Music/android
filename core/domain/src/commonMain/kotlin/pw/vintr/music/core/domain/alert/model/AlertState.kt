@@ -1,4 +1,4 @@
-package pw.vintr.music.domain.alert.model
+package pw.vintr.music.core.domain.alert.model
 
 data class AlertState(
     val alert: AlertModel? = null,

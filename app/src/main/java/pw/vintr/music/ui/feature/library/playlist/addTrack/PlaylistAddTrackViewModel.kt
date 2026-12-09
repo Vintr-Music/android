@@ -5,8 +5,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.alert.interactor.AlertInteractor
-import pw.vintr.music.domain.alert.model.AlertModel
+import pw.vintr.music.core.domain.alert.interactor.AlertInteractor
+import pw.vintr.music.core.domain.alert.model.CommonError
 import pw.vintr.music.domain.playlist.interactor.PlaylistInteractor
 import pw.vintr.music.domain.playlist.model.PlaylistModel
 import pw.vintr.music.core.tools.extension.addItem
@@ -84,7 +84,7 @@ class PlaylistAddTrackViewModel(
         }
 
         launch(createExceptionHandler {
-            alertInteractor.showAlert(AlertModel.CommonError())
+            alertInteractor.showAlert(CommonError())
         }) {
             withLoading(
                 setLoadingCallback = { isLoading ->

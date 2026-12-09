@@ -4,8 +4,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.alert.interactor.AlertInteractor
-import pw.vintr.music.domain.alert.model.AlertModel
+import pw.vintr.music.core.domain.alert.interactor.AlertInteractor
+import pw.vintr.music.core.domain.alert.model.CommonError
 import pw.vintr.music.core.domain.user.useCase.RegisterUseCase
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.presentation.base.BaseViewModel
@@ -43,7 +43,7 @@ class RegisterViewModel(
     fun register() {
         launch(createExceptionHandler {
             _screenState.update { it.copy(isRegistering = false) }
-            alertInteractor.showAlert(AlertModel.CommonError())
+            alertInteractor.showAlert(CommonError())
         }) {
             _screenState.update { it.copy(isRegistering = true) }
 

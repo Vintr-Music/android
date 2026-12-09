@@ -4,8 +4,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.alert.interactor.AlertInteractor
-import pw.vintr.music.domain.alert.model.AlertModel
+import pw.vintr.music.core.domain.alert.interactor.AlertInteractor
+import pw.vintr.music.core.domain.alert.model.LoginError
 import pw.vintr.music.core.domain.user.useCase.AuthorizeUseCase
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.presentation.base.BaseViewModel
@@ -37,7 +37,7 @@ class LoginViewModel(
     fun authorize() {
         launch(createExceptionHandler {
             _screenState.update { it.copy(isAuthorizing = false) }
-            alertInteractor.showAlert(AlertModel.LoginError())
+            alertInteractor.showAlert(LoginError())
         }) {
             _screenState.update { it.copy(isAuthorizing = true) }
 

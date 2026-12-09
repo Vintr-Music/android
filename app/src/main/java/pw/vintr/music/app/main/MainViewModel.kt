@@ -5,8 +5,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.alert.interactor.AlertInteractor
-import pw.vintr.music.domain.alert.model.AlertState
+import pw.vintr.music.core.domain.alert.interactor.AlertInteractor
+import pw.vintr.music.core.domain.alert.model.AlertState
 import pw.vintr.music.core.domain.primaryLoader.PrimaryLoaderInteractor
 import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
 import pw.vintr.music.domain.server.useCase.selection.GetIsServerSelectedUseCase

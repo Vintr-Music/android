@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_alert_title">Произошла ошибка :(</string>
+    <string name="error_alert_server_message">Это ошибка сервера - попробуйте, пожалуйста, позже</string>
+    <string name="error_alert_login_message">Похоже, логин или пароль были введены неверно</string>
+</resources>

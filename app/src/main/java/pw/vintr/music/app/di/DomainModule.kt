@@ -5,12 +5,13 @@ import pw.vintr.music.core.domain.di.coreDomainModule
 import pw.vintr.music.core.domain.di.interactor
 import pw.vintr.music.core.domain.user.useCase.LogoutUseCase
 import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
-import pw.vintr.music.domain.alert.interactor.AlertInteractor
 import pw.vintr.music.domain.favorite.FavoriteAlbumsInteractor
 import pw.vintr.music.domain.favorite.FavoriteArtistsInteractor
 import pw.vintr.music.domain.library.useCase.GetShuffledTracksPageUseCase
 import pw.vintr.music.domain.mainPage.useCase.GetMainPageContentUseCase
 import pw.vintr.music.domain.playlist.interactor.PlaylistInteractor
+import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistDescriptionUseCase
+import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistNameUseCase
 import pw.vintr.music.domain.search.SearchHistoryInteractor
 import pw.vintr.music.domain.server.useCase.accessControl.GetServerInviteListUseCase
 import pw.vintr.music.domain.server.useCase.accessControl.GetServerInviteQRUseCase
@@ -46,8 +47,9 @@ val domainModule = module {
 
     single { GetMainPageContentUseCase(get()) }
     single { GetShuffledTracksPageUseCase(get()) }
+    single { ValidatePlaylistNameUseCase() }
+    single { ValidatePlaylistDescriptionUseCase() }
 
-    interactor { AlertInteractor() }
     interactor { SearchHistoryInteractor(get()) }
     interactor { FavoriteAlbumsInteractor(get()) }
     interactor { FavoriteArtistsInteractor(get()) }

@@ -1,11 +1,11 @@
-package pw.vintr.music.domain.alert.interactor
+package pw.vintr.music.core.domain.alert.interactor
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
-import pw.vintr.music.domain.alert.model.AlertModel
-import pw.vintr.music.domain.alert.model.AlertState
+import pw.vintr.music.core.domain.alert.model.AlertModel
+import pw.vintr.music.core.domain.alert.model.AlertState
 import pw.vintr.music.core.domain.base.BaseInteractor
 
 class AlertInteractor : BaseInteractor() {

@@ -13,10 +13,12 @@ import pw.vintr.music.core.domain.library.useCase.GetArtistAlbumsUseCase
 import pw.vintr.music.core.domain.library.useCase.GetArtistListUseCase
 import pw.vintr.music.core.domain.library.useCase.SearchLibraryUseCase
 import pw.vintr.music.core.domain.library.useCase.SearchTracksUseCase
+import pw.vintr.music.core.domain.alert.interactor.AlertInteractor
 import pw.vintr.music.core.domain.settings.PlaybackSettingsInteractor
 
 val coreDomainModule = module {
     interactor { PrimaryLoaderInteractorImpl() } bind PrimaryLoaderInteractor::class
+    interactor { AlertInteractor() }
 
     single { AuthorizeUseCase(get()) }
     single { RegisterUseCase(get()) }

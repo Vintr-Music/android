@@ -24,8 +24,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.stringResource
 import androidx.core.view.WindowCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -191,10 +191,10 @@ class MainActivity : ComponentActivity() {
             ) {
                 Alert(
                     title = alertState.value.alert?.titleRes
-                        ?.let { stringResource(id = it) }
+                        ?.let { stringResource(it) }
                         .orEmpty(),
                     message = alertState.value.alert?.messageRes
-                        ?.let { stringResource(id = it) }
+                        ?.let { stringResource(it) }
                         .orEmpty(),
                     onCloseAction = { viewModel.hideAlert() }
                 )
