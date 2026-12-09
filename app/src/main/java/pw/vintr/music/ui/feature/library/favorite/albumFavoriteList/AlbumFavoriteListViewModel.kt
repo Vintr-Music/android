@@ -8,7 +8,7 @@ import pw.vintr.music.core.domain.library.model.album.AlbumModel
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.core.presentation.base.mapToScreenState
-import pw.vintr.music.ui.navigation.Screen
+import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
 
 class AlbumFavoriteListViewModel(
     private val favoriteAlbumsInteractor: FavoriteAlbumsInteractor
@@ -32,6 +32,6 @@ class AlbumFavoriteListViewModel(
     }
 
     fun onAlbumClick(album: AlbumModel) {
-        navigator.forward(Screen.AlbumDetails(album))
+        navigator.forward(AlbumDetailsNavigationScreen(album))
     }
 }

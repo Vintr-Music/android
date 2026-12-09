@@ -27,6 +27,8 @@ import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderMode
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.resources.Res
+import pw.vintr.music.core.ui.resources.ic_shuffle
 import pw.vintr.music.core.ui.theme.Bee0
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
 
@@ -101,7 +103,7 @@ fun PlayerControls(
                 onClick = { onForward() }
             )
             ButtonSimpleIcon(
-                iconRes = R.drawable.ic_shuffle,
+                icon = Res.drawable.ic_shuffle,
                 size = 40.dp,
                 iconModifier = Modifier.size(28.dp),
                 tint = when (playerState.shuffleMode) {

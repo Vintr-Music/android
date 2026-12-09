@@ -11,6 +11,7 @@ import pw.vintr.music.core.domain.user.useCase.RegisterUseCase
 import pw.vintr.music.core.domain.library.useCase.GetAlbumTracksUseCase
 import pw.vintr.music.core.domain.library.useCase.GetArtistAlbumsUseCase
 import pw.vintr.music.core.domain.library.useCase.GetArtistListUseCase
+import pw.vintr.music.core.domain.library.useCase.GetShuffledTracksPageUseCase
 import pw.vintr.music.core.domain.library.useCase.SearchLibraryUseCase
 import pw.vintr.music.core.domain.library.useCase.SearchTracksUseCase
 import pw.vintr.music.core.domain.alert.interactor.AlertInteractor
@@ -28,6 +29,7 @@ val coreDomainModule = module {
     single { GetAlbumTracksUseCase(get()) }
     single { GetArtistListUseCase(get()) }
     single { GetArtistAlbumsUseCase(get()) }
+    single { GetShuffledTracksPageUseCase(get()) }
     single { SearchLibraryUseCase(get()) }
     single { SearchTracksUseCase(get()) }
 

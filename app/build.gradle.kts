@@ -88,6 +88,8 @@ dependencies {
     implementation(project(":core:presentation"))
     implementation(project(":core:audio"))
     implementation(project(":core:tools"))
+    implementation(project(":feature:home:impl"))
+    implementation(project(":feature:album-details:api"))
 
     // Common Android
     implementation(libs.androidx.core.ktx)

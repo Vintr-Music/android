@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title_morning">Доброе утро</string>
+    <string name="welcome_title_day">Добрый день</string>
+    <string name="welcome_title_evening">Добрый вечер</string>
+    <string name="music_flow_title">Поток музыки</string>
+    <string name="music_flow_shuffle">Перемешать</string>
+</resources>

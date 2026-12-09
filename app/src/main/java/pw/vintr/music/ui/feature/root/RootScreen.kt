@@ -34,11 +34,11 @@ import pw.vintr.music.core.ui.tools.compose.StatusBarEffect
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.navigation.navArgs.getRequiredArg
 import pw.vintr.music.core.navigation.navArgs.getStringArg
+import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
 import pw.vintr.music.ui.feature.albumDetails.AlbumDetailsScreen
 import pw.vintr.music.ui.feature.artistDetails.ArtistDetailsScreen
 import pw.vintr.music.ui.feature.artistTracks.ArtistTracksScreen
 import pw.vintr.music.ui.feature.equalizer.EqualizerScreen
-import pw.vintr.music.ui.feature.home.HomeScreen
 import pw.vintr.music.ui.feature.library.LibraryScreen
 import pw.vintr.music.ui.feature.library.favorite.albumFavoriteList.AlbumFavoriteListScreen
 import pw.vintr.music.ui.feature.library.favorite.artistFavoriteList.ArtistFavoriteListScreen
@@ -59,6 +59,7 @@ import pw.vintr.music.core.navigation.navigator.NavigatorEffect
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.core.navigation.navArgs.serializable.serializableNavType
+import pw.vintr.music.home.presentation.navigation.homeEntry
 import pw.vintr.music.ui.navigation.Screen
 
 private const val TRANSITION_DURATION = 300
@@ -183,22 +184,22 @@ fun TabNavigation(
         enterTransition = { fadeIn(animationSpec = tween(TRANSITION_DURATION)) },
         exitTransition = { fadeOut(animationSpec = tween(TRANSITION_DURATION)) }
     ) {
-        composable(Screen.Home.route) { HomeScreen() }
+        homeEntry()
         composable(Screen.Search.route) { SearchScreen() }
         composable(Screen.Library.route) { LibraryScreen() }
         composable(Screen.Menu.route) { MenuScreen() }
         composable(Screen.Settings.route) { SettingsScreen() }
         composable(Screen.Equalizer.route) { EqualizerScreen() }
         composable(
-            Screen.AlbumDetails.routeTemplate,
+            AlbumDetailsNavigationScreen.routeTemplate,
             arguments = listOf(
-                navArgument(Screen.AlbumDetails.ARG_KEY_ALBUM) {
+                navArgument(AlbumDetailsNavigationScreen.ARG_KEY_ALBUM) {
                     type = serializableNavType<AlbumModel>()
                 }
             )
         ) { entry ->
             val album = entry.arguments.getRequiredArg<AlbumModel>(
-                Screen.AlbumDetails.ARG_KEY_ALBUM
+                AlbumDetailsNavigationScreen.ARG_KEY_ALBUM
             )
 
             AlbumDetailsScreen(album = album)

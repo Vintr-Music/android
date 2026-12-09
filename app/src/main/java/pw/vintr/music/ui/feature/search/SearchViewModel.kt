@@ -17,6 +17,7 @@ import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
+import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.ui.navigation.Screen
 
@@ -90,7 +91,7 @@ class SearchViewModel(
     }
 
     fun onAlbumClick(album: AlbumModel) {
-        navigator.forward(Screen.AlbumDetails(album))
+        navigator.forward(AlbumDetailsNavigationScreen(album))
     }
 
     fun onTrackClicked(tracks: List<TrackModel>, track: TrackModel) {

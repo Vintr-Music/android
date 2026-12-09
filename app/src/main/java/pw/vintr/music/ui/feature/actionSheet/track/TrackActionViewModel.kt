@@ -7,6 +7,7 @@ import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
 import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackActionResult
+import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.ui.navigation.Screen
 
@@ -16,7 +17,7 @@ class TrackActionViewModel(
 
     fun openAlbum(trackModel: TrackModel) {
         navigator.closeNowPlaying()
-        navigator.forward(Screen.AlbumDetails(trackModel.metadata.albumModel))
+        navigator.forward(AlbumDetailsNavigationScreen(trackModel.metadata.albumModel))
         navigator.back(NavigatorType.Root)
     }
 

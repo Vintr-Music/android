@@ -13,7 +13,7 @@ import pw.vintr.music.core.domain.library.model.album.AlbumModel
 import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.domain.library.useCase.GetArtistAlbumsUseCase
-import pw.vintr.music.domain.library.useCase.GetShuffledTracksPageUseCase
+import pw.vintr.music.core.domain.library.useCase.GetShuffledTracksPageUseCase
 import pw.vintr.music.core.domain.pagination.model.PageModel
 import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
 import pw.vintr.music.core.audio.player.domain.model.session.PlayerSessionModel
@@ -23,6 +23,7 @@ import pw.vintr.music.core.presentation.extension.withLoaded
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
+import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.ui.navigation.Screen
 import java.util.UUID
@@ -137,7 +138,7 @@ class ArtistDetailsViewModel(
     }
 
     fun onAlbumClick(album: AlbumModel) {
-        navigator.forward(Screen.AlbumDetails(album))
+        navigator.forward(AlbumDetailsNavigationScreen(album))
     }
 
     fun addToFavorites() {

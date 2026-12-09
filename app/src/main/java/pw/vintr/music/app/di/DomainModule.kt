@@ -7,8 +7,6 @@ import pw.vintr.music.core.domain.user.useCase.LogoutUseCase
 import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
 import pw.vintr.music.domain.favorite.FavoriteAlbumsInteractor
 import pw.vintr.music.domain.favorite.FavoriteArtistsInteractor
-import pw.vintr.music.domain.library.useCase.GetShuffledTracksPageUseCase
-import pw.vintr.music.domain.mainPage.useCase.GetMainPageContentUseCase
 import pw.vintr.music.domain.playlist.interactor.PlaylistInteractor
 import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistDescriptionUseCase
 import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistNameUseCase
@@ -45,8 +43,6 @@ val domainModule = module {
     single { GetServerMemberListUseCase(get()) }
     single { GetServerInviteQRUseCase() }
 
-    single { GetMainPageContentUseCase(get()) }
-    single { GetShuffledTracksPageUseCase(get()) }
     single { ValidatePlaylistNameUseCase() }
     single { ValidatePlaylistDescriptionUseCase() }
 

@@ -4,7 +4,6 @@ import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.core.navigation.screen.ScreenWithArgs
 import pw.vintr.music.core.navigation.screen.buildRouteTemplate
 import pw.vintr.music.core.navigation.navArgs.serializable.encodeNavArg
-import pw.vintr.music.core.domain.library.model.album.AlbumModel
 import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.domain.server.model.ServerInviteModel
@@ -76,10 +75,6 @@ object Screen {
 
     data object Root : NavigationScreen {
         override val route: String = "root"
-    }
-
-    data object Home : NavigationScreen {
-        override val route: String = "home"
     }
 
     data object Search : NavigationScreen {
@@ -163,21 +158,6 @@ object Screen {
             val routeTemplate = buildRouteTemplate(
                 ROUTE_DESTINATION,
                 listOf(ARG_KEY_PLAYLIST_ID)
-            )
-        }
-    }
-
-    data class AlbumDetails(val album: AlbumModel) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(ARG_KEY_ALBUM to encodeNavArg(album))
-    ) {
-        companion object {
-            const val ARG_KEY_ALBUM = "arg-key-album"
-            private const val ROUTE_DESTINATION = "album-details"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_ALBUM)
             )
         }
     }

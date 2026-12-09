@@ -6,7 +6,7 @@ import kotlinx.coroutines.launch
 import pw.vintr.music.app.constants.ConfigConstants.TRACKS_PAGE_SIZE
 import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.core.domain.library.model.track.TrackModel
-import pw.vintr.music.domain.library.useCase.GetShuffledTracksPageUseCase
+import pw.vintr.music.core.domain.library.useCase.GetShuffledTracksPageUseCase
 import pw.vintr.music.core.domain.pagination.controller.PaginationController
 import pw.vintr.music.core.domain.pagination.model.PageInteractionState
 import pw.vintr.music.core.domain.pagination.model.withFirstPageLoading

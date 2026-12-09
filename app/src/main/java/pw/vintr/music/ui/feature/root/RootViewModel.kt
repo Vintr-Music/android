@@ -10,6 +10,7 @@ import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
+import pw.vintr.music.home.presentation.navigation.HomeNavigationScreen
 import pw.vintr.music.ui.navigation.Screen
 
 sealed interface TabNavigator : NavigatorType {
@@ -30,7 +31,7 @@ sealed class Tab(
         route = "home",
         iconRes = R.drawable.ic_home,
         navigatorType = TabNavigator.Home,
-        rootScreen = Screen.Home
+        rootScreen = HomeNavigationScreen
     )
     data object Search : Tab(
         route = "search",
