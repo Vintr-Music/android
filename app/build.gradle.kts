@@ -46,7 +46,7 @@ android {
             useSupportLibrary = true
         }
 
-        buildConfigField("String", "BASE_URL", "\"http://85.92.110.117:4001/\"")
+        buildConfigField("String", "BASE_URL", "\"http://176.57.220.164:4001/\"")
         buildConfigField("String", "METRICA_API_KEY", "\"5a659821-03aa-4fca-8812-c61df4750f68\"")
 
         signingConfig = signingConfigs.getByName("debug")
