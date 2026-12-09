@@ -1,8 +1,9 @@
 package pw.vintr.music.domain.playlist.model
 
 import pw.vintr.music.data.playlist.dto.record.PlaylistRecordDto
-import pw.vintr.music.domain.library.model.track.TrackModel
-import pw.vintr.music.domain.library.model.track.toModel
+import pw.vintr.music.core.data.library.mapper.toModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
+import pw.vintr.music.core.network.NetworkConfig
 
 data class PlaylistRecordModel(
     val id: String,
@@ -15,5 +16,5 @@ fun PlaylistRecordDto.toModel() = PlaylistRecordModel(
     id = id,
     playlistId = playlistId,
     ordinal = ordinal,
-    track = track.toModel(),
+    track = track.toModel(NetworkConfig.BASE_URL),
 )

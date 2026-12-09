@@ -4,9 +4,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.library.model.track.TrackModel
-import pw.vintr.music.domain.player.interactor.PlayerInteractor
-import pw.vintr.music.tools.extension.reorder
+import pw.vintr.music.core.domain.library.model.track.TrackModel
+import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
+import pw.vintr.music.core.tools.extension.reorder
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import java.util.UUID
 

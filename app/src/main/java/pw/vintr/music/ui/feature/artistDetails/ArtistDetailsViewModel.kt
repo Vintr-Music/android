@@ -9,15 +9,15 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import pw.vintr.music.domain.favorite.FavoriteArtistsInteractor
-import pw.vintr.music.domain.library.model.album.AlbumModel
-import pw.vintr.music.domain.library.model.artist.ArtistModel
-import pw.vintr.music.domain.library.model.track.TrackModel
-import pw.vintr.music.domain.library.useCase.GetArtistAlbumsUseCase
+import pw.vintr.music.core.domain.library.model.album.AlbumModel
+import pw.vintr.music.core.domain.library.model.artist.ArtistModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
+import pw.vintr.music.core.domain.library.useCase.GetArtistAlbumsUseCase
 import pw.vintr.music.domain.library.useCase.GetShuffledTracksPageUseCase
 import pw.vintr.music.core.domain.pagination.model.PageModel
-import pw.vintr.music.domain.player.interactor.PlayerInteractor
-import pw.vintr.music.domain.player.model.session.PlayerSessionModel
-import pw.vintr.music.domain.player.model.state.PlayerStatusModel
+import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
+import pw.vintr.music.core.audio.player.domain.model.session.PlayerSessionModel
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.presentation.extension.updateLoaded
 import pw.vintr.music.core.presentation.extension.withLoaded
 import pw.vintr.music.core.presentation.base.BaseScreenState
@@ -40,10 +40,8 @@ class ArtistDetailsViewModel(
     )
 
     val artistPlayingState = playerInteractor.playerState.map {
-        if (
-            it.session is PlayerSessionModel.Artist &&
-            it.session.artist.name == artist.name
-        ) {
+        val session = it.session
+        if (session is PlayerSessionModel.Artist && session.artist.name == artist.name) {
             ArtistPlayingState(
                 playingTrack = it.currentTrack,
                 playerStatus = it.status

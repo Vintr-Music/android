@@ -4,7 +4,8 @@ import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
 import pw.vintr.music.data.playlist.dto.PlaylistDto
-import pw.vintr.music.tools.http.MediaUrlBuilder
+import pw.vintr.music.core.network.NetworkConfig
+import pw.vintr.music.core.tools.http.MediaUrlBuilder
 import pw.vintr.music.tools.serialization.CalendarSerializer
 import java.util.Calendar
 
@@ -17,7 +18,7 @@ data class PlaylistModel(
     val description: String,
     @Serializable(with = CalendarSerializer::class)
     val createdAt: Calendar,
-    val artworkUrl: String = MediaUrlBuilder.artworkForPlaylist(id)
+    val artworkUrl: String = MediaUrlBuilder.artworkForPlaylist(NetworkConfig.BASE_URL, id),
 ) : Parcelable
 
 fun PlaylistDto.toModel() = PlaylistModel(
@@ -27,5 +28,5 @@ fun PlaylistDto.toModel() = PlaylistModel(
     description = description,
     createdAt = Calendar.getInstance().apply {
         set(Calendar.MILLISECOND, createdAt.toInt())
-    }
+    },
 )

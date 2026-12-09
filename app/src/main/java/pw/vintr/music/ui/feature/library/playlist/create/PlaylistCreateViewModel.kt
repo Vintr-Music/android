@@ -5,13 +5,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import pw.vintr.music.domain.playlist.interactor.PlaylistInteractor
+import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistDescriptionUseCase
+import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistNameUseCase
 import pw.vintr.music.core.ui.tools.extension.Empty
-import pw.vintr.music.tools.validation.TextFieldValidator
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 
 class PlaylistCreateViewModel(
     private val playlistInteractor: PlaylistInteractor,
+    private val validatePlaylistNameUseCase: ValidatePlaylistNameUseCase,
+    private val validatePlaylistDescriptionUseCase: ValidatePlaylistDescriptionUseCase,
 ) : BaseViewModel() {
 
     private val _screenState = MutableStateFlow(PlaylistCreateScreenState())
@@ -19,13 +22,13 @@ class PlaylistCreateViewModel(
     val screenState = _screenState.asStateFlow()
 
     fun changeName(value: String) {
-        TextFieldValidator.validatePlaylistNameInput(value) { name ->
+        validatePlaylistNameUseCase(value) { name ->
             _screenState.update { it.copy(name = name) }
         }
     }
 
     fun changeDescription(value: String) {
-        TextFieldValidator.validatePlaylistDescriptionInput(value) { description ->
+        validatePlaylistDescriptionUseCase(value) { description ->
             _screenState.update { it.copy(description = description) }
         }
     }

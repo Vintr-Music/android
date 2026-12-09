@@ -47,6 +47,9 @@ zxing = "3.5.4"
 reorderable = "3.1.0"
 appmetrica = "8.6.0"
 
+# Desktop playback
+vlcj = "4.8.3"
+
 # Tests
 junit = "4.13.2"
 androidxJunit = "1.3.0"
@@ -137,6 +140,7 @@ appmetrica-analytics = { module = "io.appmetrica.analytics:analytics", version.r
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "immutableCollections" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+vlcj = { module = "uk.co.caprica:vlcj", version.ref = "vlcj" }
 
 # Tests
 junit = { module = "junit:junit", version.ref = "junit" }

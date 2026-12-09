@@ -5,16 +5,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.library.model.album.AlbumModel
-import pw.vintr.music.domain.library.model.track.TrackModel
+import pw.vintr.music.core.domain.library.model.album.AlbumModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
+import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
+import pw.vintr.music.core.audio.player.domain.model.session.PlayerSessionModel
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
+import pw.vintr.music.core.audio.visualizer.domain.interactor.VisualizerInteractor
+import pw.vintr.music.core.audio.visualizer.domain.model.VisualizerState
+import pw.vintr.music.domain.library.useCase.GetShuffledTracksPageUseCase
 import pw.vintr.music.domain.mainPage.model.MainPageItemModel
 import pw.vintr.music.domain.mainPage.model.MainPageWelcomeModel
 import pw.vintr.music.domain.mainPage.useCase.GetMainPageContentUseCase
-import pw.vintr.music.domain.player.interactor.PlayerInteractor
-import pw.vintr.music.domain.player.model.session.PlayerSessionModel
-import pw.vintr.music.domain.player.model.state.PlayerStatusModel
-import pw.vintr.music.domain.visualizer.interactor.VisualizerInteractor
-import pw.vintr.music.domain.visualizer.model.VisualizerState
+import pw.vintr.music.core.tools.random.generateRandomString
 import pw.vintr.music.core.presentation.extension.updateLoaded
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
@@ -22,9 +24,14 @@ import pw.vintr.music.ui.navigation.Screen
 
 class HomeViewModel(
     private val getMainPageContentUseCase: GetMainPageContentUseCase,
+    private val getShuffledTracksPageUseCase: GetShuffledTracksPageUseCase,
     private val playerInteractor: PlayerInteractor,
     visualizerInteractor: VisualizerInteractor,
 ) : BaseViewModel() {
+
+    companion object {
+        private const val FLOW_SESSION_ID_LENGTH = 10
+    }
 
     private val _screenState = MutableStateFlow<BaseScreenState<HomeScreenData>>(
         value = BaseScreenState.Loading()
@@ -98,7 +105,13 @@ class HomeViewModel(
                     _isLoadingFlow.value = it
                 },
                 action = {
-                    playerInteractor.startNewFlowSession()
+                    val sessionId = generateRandomString(FLOW_SESSION_ID_LENGTH)
+                    val firstPage = getShuffledTracksPageUseCase(sessionId)
+                    playerInteractor.playFlowSession(
+                        sessionId = sessionId,
+                        totalCount = firstPage.count,
+                        tracks = firstPage.data,
+                    )
                 }
             )
         }

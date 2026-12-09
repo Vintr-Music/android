@@ -21,10 +21,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import pw.vintr.music.R
-import pw.vintr.music.domain.player.model.config.PlayerRepeatMode
-import pw.vintr.music.domain.player.model.config.PlayerShuffleMode
-import pw.vintr.music.domain.player.model.state.PlayerStateHolderModel
-import pw.vintr.music.domain.player.model.state.PlayerStatusModel
+import pw.vintr.music.core.audio.player.domain.model.config.PlayerRepeatMode
+import pw.vintr.music.core.audio.player.domain.model.config.PlayerShuffleMode
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
 import pw.vintr.music.core.ui.theme.Bee0

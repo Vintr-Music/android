@@ -10,35 +10,16 @@ import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
 import pw.vintr.music.core.database.di.coreDatabaseModule
 import pw.vintr.music.core.network.NetworkConfig
 import pw.vintr.music.core.network.di.coreNetworkModule
-import pw.vintr.music.data.audioSession.repository.AudioSessionRepository
-import pw.vintr.music.data.audioSession.source.AudioSessionPreferencesDataSource
-import pw.vintr.music.data.equalizer.repository.EqualizerRepository
-import pw.vintr.music.data.equalizer.source.EqualizerCacheDataSource
-import pw.vintr.music.data.equalizer.source.EqualizerPreferencesDataSource
 import pw.vintr.music.data.favorite.repository.FavoriteRepository
 import pw.vintr.music.data.favorite.source.FavoriteRemoteDataSource
-import pw.vintr.music.data.library.repository.AlbumRepository
-import pw.vintr.music.data.library.repository.ArtistRepository
-import pw.vintr.music.data.library.repository.SearchRepository
-import pw.vintr.music.data.library.repository.TrackRepository
-import pw.vintr.music.data.library.source.AlbumRemoteDataSource
-import pw.vintr.music.data.library.source.ArtistRemoteDataSource
-import pw.vintr.music.data.library.source.SearchRemoteDataSource
-import pw.vintr.music.data.library.source.TrackRemoteDataSource
 import pw.vintr.music.data.mainPage.repository.MainPageRepository
 import pw.vintr.music.data.mainPage.source.MainPageRemoteDataSource
-import pw.vintr.music.data.player.repository.PlayerConfigRepository
-import pw.vintr.music.data.player.repository.PlayerSessionRepository
-import pw.vintr.music.data.player.source.PlayerPreferencesDataStore
-import pw.vintr.music.data.player.source.PlayerSessionCacheDataStore
 import pw.vintr.music.data.playlist.repository.PlaylistRepository
 import pw.vintr.music.data.playlist.source.PlaylistRemoteDataSource
 import pw.vintr.music.data.search.repository.SearchHistoryRepository
 import pw.vintr.music.data.search.source.SearchHistoryCacheDataSource
 import pw.vintr.music.data.server.repository.ServerRepository
 import pw.vintr.music.data.server.source.ServerRemoteDataSource
-import pw.vintr.music.data.settings.repository.SettingsRepository
-import pw.vintr.music.data.settings.source.SettingsPreferenceDataSource
 
 val dataModule = module {
     includes(coreDataModule)
@@ -82,35 +63,6 @@ val dataModule = module {
     // Main Page
     single { MainPageRemoteDataSource(get()) }
     single { MainPageRepository(get()) }
-
-    // Library
-    single { TrackRemoteDataSource(get()) }
-    single { TrackRepository(get()) }
-    single { ArtistRemoteDataSource(get()) }
-    single { ArtistRepository(get()) }
-    single { AlbumRemoteDataSource(get()) }
-    single { AlbumRepository(get()) }
-    single { SearchRemoteDataSource(get()) }
-    single { SearchRepository(get()) }
-
-    // Audio Session
-    single { AudioSessionPreferencesDataSource(get()) }
-    single { AudioSessionRepository(get()) }
-
-    // Player
-    single { PlayerSessionCacheDataStore(get(), get()) }
-    single { PlayerSessionRepository(get()) }
-    single { PlayerPreferencesDataStore(get()) }
-    single { PlayerConfigRepository(get()) }
-
-    // Settings
-    single { SettingsPreferenceDataSource(get()) }
-    single { SettingsRepository(get()) }
-
-    // Equalizer
-    single { EqualizerCacheDataSource(get(), get()) }
-    single { EqualizerPreferencesDataSource(get()) }
-    single { EqualizerRepository(get(), get()) }
 
     // Search history
     single { SearchHistoryCacheDataSource(get()) }

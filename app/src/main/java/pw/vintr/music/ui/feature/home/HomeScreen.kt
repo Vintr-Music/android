@@ -38,8 +38,8 @@ import coil3.size.Size
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import pw.vintr.music.domain.mainPage.model.MainPageWelcomeModel
-import pw.vintr.music.domain.player.model.state.PlayerStatusModel
-import pw.vintr.music.domain.visualizer.model.VisualizerState
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
+import pw.vintr.music.core.audio.visualizer.domain.model.VisualizerState
 import pw.vintr.music.core.ui.kit.layout.PullRefreshLayout
 import pw.vintr.music.core.ui.kit.library.AlbumView
 import pw.vintr.music.core.ui.kit.library.rememberLibraryGridCellsCount

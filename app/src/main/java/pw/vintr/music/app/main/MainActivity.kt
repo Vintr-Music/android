@@ -24,8 +24,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.stringResource
 import androidx.core.view.WindowCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -55,7 +55,7 @@ import pw.vintr.music.core.navigation.bottomSheet.rememberBottomSheetNavigator
 import pw.vintr.music.core.ui.kit.alert.Alert
 import pw.vintr.music.core.ui.theme.Bee1
 import pw.vintr.music.core.ui.theme.VintrMusicTheme
-import pw.vintr.music.domain.library.model.track.TrackModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.domain.server.model.ServerInviteModel
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.ui.tools.extension.noRippleClickable
@@ -191,10 +191,10 @@ class MainActivity : ComponentActivity() {
             ) {
                 Alert(
                     title = alertState.value.alert?.titleRes
-                        ?.let { stringResource(id = it) }
+                        ?.let { stringResource(it) }
                         .orEmpty(),
                     message = alertState.value.alert?.messageRes
-                        ?.let { stringResource(id = it) }
+                        ?.let { stringResource(it) }
                         .orEmpty(),
                     onCloseAction = { viewModel.hideAlert() }
                 )

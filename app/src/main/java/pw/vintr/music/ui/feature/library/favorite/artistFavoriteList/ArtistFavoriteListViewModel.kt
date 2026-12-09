@@ -4,7 +4,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.launch
 import pw.vintr.music.domain.favorite.FavoriteArtistsInteractor
-import pw.vintr.music.domain.library.model.artist.ArtistModel
+import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.core.presentation.base.mapToScreenState

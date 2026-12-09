@@ -41,7 +41,7 @@ import coil3.request.crossfade
 import coil3.toBitmap
 import org.koin.androidx.compose.koinViewModel
 import pw.vintr.music.R
-import pw.vintr.music.domain.player.model.state.PlayerStatusModel
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.ui.tools.compose.rememberDisplayRoundness
 import pw.vintr.music.core.ui.tools.extension.Dash
 import pw.vintr.music.core.ui.tools.extension.Space

@@ -2,8 +2,9 @@ package pw.vintr.music.domain.mainPage.model
 
 import androidx.compose.runtime.Stable
 import pw.vintr.music.data.mainPage.dto.MainPageItemDto
-import pw.vintr.music.domain.library.model.album.AlbumModel
-import pw.vintr.music.domain.library.model.album.toModel
+import pw.vintr.music.core.data.library.mapper.toModel
+import pw.vintr.music.core.domain.library.model.album.AlbumModel
+import pw.vintr.music.core.network.NetworkConfig
 
 @Stable
 data class MainPageItemModel(
@@ -13,5 +14,5 @@ data class MainPageItemModel(
 
 fun MainPageItemDto.toModel() = MainPageItemModel(
     artist = artist,
-    albums = albums.map { it.toModel() }
+    albums = albums.map { it.toModel(NetworkConfig.BASE_URL) }
 )

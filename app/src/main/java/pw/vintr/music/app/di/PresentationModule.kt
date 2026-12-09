@@ -67,12 +67,12 @@ val presentationModule = module {
     }
 
     viewModel { RootViewModel(get()) }
-    viewModel { HomeViewModel(get(), get(), get()) }
+    viewModel { HomeViewModel(get(), get(), get(), get()) }
     viewModel { SearchViewModel(get(), get(), get()) }
     viewModel { LibraryViewModel(get()) }
     viewModel { ArtistListViewModel(get()) }
     viewModel { PlaylistListViewModel(get()) }
-    viewModel { PlaylistCreateViewModel(get()) }
+    viewModel { PlaylistCreateViewModel(get(), get(), get()) }
     viewModel { params ->
         PlaylistAddTrackViewModel(
             trackId = params.get(),
@@ -91,10 +91,12 @@ val presentationModule = module {
             playlistInteractor = get(),
         )
     }
-    viewModel {params ->
+    viewModel { params ->
         PlaylistEditViewModel(
             playlistId = params.get(),
             playlistInteractor = get(),
+            validatePlaylistNameUseCase = get(),
+            validatePlaylistDescriptionUseCase = get(),
         )
     }
     viewModel { params ->

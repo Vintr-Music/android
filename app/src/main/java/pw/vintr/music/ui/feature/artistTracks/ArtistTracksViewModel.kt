@@ -4,16 +4,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import pw.vintr.music.app.constants.ConfigConstants.TRACKS_PAGE_SIZE
-import pw.vintr.music.domain.library.model.artist.ArtistModel
-import pw.vintr.music.domain.library.model.track.TrackModel
+import pw.vintr.music.core.domain.library.model.artist.ArtistModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.domain.library.useCase.GetShuffledTracksPageUseCase
 import pw.vintr.music.core.domain.pagination.controller.PaginationController
 import pw.vintr.music.core.domain.pagination.model.PageInteractionState
 import pw.vintr.music.core.domain.pagination.model.withFirstPageLoading
 import pw.vintr.music.core.domain.pagination.model.withNextPageLoading
-import pw.vintr.music.domain.player.interactor.PlayerInteractor
-import pw.vintr.music.domain.player.model.session.PlayerSessionModel
-import pw.vintr.music.domain.player.model.state.PlayerStatusModel
+import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
+import pw.vintr.music.core.audio.player.domain.model.session.PlayerSessionModel
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.presentation.extension.withLoaded
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
@@ -62,8 +62,10 @@ class ArtistTracksViewModel(
                         tracks = pagingState.items,
                         totalCount = pagingState.totalCount,
                         playingState = if (
-                            playerState.session is PlayerSessionModel.Artist &&
-                            playerState.session.artist.name == artist.name
+                            playerState.session.let { session ->
+                                session is PlayerSessionModel.Artist &&
+                                    session.artist.name == artist.name
+                            }
                         ) {
                             ArtistTracksScreenData.PlayingState(
                                 playingTrack = playerState.currentTrack,
