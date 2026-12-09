@@ -4,7 +4,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.player.interactor.PlayerInteractor
+import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
 import pw.vintr.music.domain.server.model.ServerModel
 import pw.vintr.music.domain.server.useCase.selection.GetSelectedServerUseCase
 import pw.vintr.music.domain.server.useCase.list.GetServerListUseCase

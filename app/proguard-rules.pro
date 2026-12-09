@@ -5,33 +5,38 @@
 # For more details, see
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
-
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
 -dontwarn org.slf4j.impl.StaticLoggerBinder
 -dontwarn java.lang.management.ManagementFactory
 -dontwarn java.lang.management.RuntimeMXBean
 -dontwarn org.slf4j.impl.StaticMDCBinder
 -dontwarn org.slf4j.impl.StaticMarkerBinder
 
-# Keep GSON
+# Gson — Signature is required for generic types like PageDto<TrackDto>
+-keepattributes Signature
 -keepattributes *Annotation*
+-keepattributes EnclosingMethod
+-keepattributes InnerClasses
+
 -keep class com.google.gson.** { *; }
--keep public class com.google.gson.** {public private protected *;}
--keep class * {
+-keep class * implements com.google.gson.TypeAdapter
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+
+# Keep @SerializedName fields (and their declaring classes)
+-keepclassmembers,allowobfuscation class * {
   @com.google.gson.annotations.SerializedName <fields>;
 }
+
+# PageDto has no @SerializedName — R8 was stripping data/count (Gson uses reflection).
+# Keep all network/DTO models that Gson binds reflectively.
+-keep class pw.vintr.music.core.data.pagination.PageDto { <fields>; }
+-keep class pw.vintr.music.core.data.**Dto { <fields>; }
+-keep class pw.vintr.music.core.data.**.**Dto { <fields>; }
+-keep class pw.vintr.music.data.**.**Dto { <fields>; }
+-keep class pw.vintr.music.data.**Dto { <fields>; }
 
 # Kotlin / R8
 -keep class kotlin.** { *; }

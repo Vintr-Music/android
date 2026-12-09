@@ -55,7 +55,7 @@ import pw.vintr.music.core.navigation.bottomSheet.rememberBottomSheetNavigator
 import pw.vintr.music.core.ui.kit.alert.Alert
 import pw.vintr.music.core.ui.theme.Bee1
 import pw.vintr.music.core.ui.theme.VintrMusicTheme
-import pw.vintr.music.domain.library.model.track.TrackModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.domain.server.model.ServerInviteModel
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.ui.tools.extension.noRippleClickable

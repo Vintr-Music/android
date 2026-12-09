@@ -22,7 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.player.model.state.PlayerStateHolderModel
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
 import pw.vintr.music.ui.feature.nowPlaying.NowPlayingScreen
 import pw.vintr.music.core.ui.kit.dimen.DimensDp
 import pw.vintr.music.ui.common.player.BottomNowPlaying

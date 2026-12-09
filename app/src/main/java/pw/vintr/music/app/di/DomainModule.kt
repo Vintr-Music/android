@@ -1,22 +1,15 @@
 package pw.vintr.music.app.di
 
-import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import pw.vintr.music.core.domain.di.coreDomainModule
 import pw.vintr.music.core.domain.di.interactor
 import pw.vintr.music.core.domain.user.useCase.LogoutUseCase
 import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
 import pw.vintr.music.domain.alert.interactor.AlertInteractor
-import pw.vintr.music.domain.equalizer.interactor.EqualizerInteractor
 import pw.vintr.music.domain.favorite.FavoriteAlbumsInteractor
 import pw.vintr.music.domain.favorite.FavoriteArtistsInteractor
-import pw.vintr.music.domain.library.useCase.GetAlbumTracksUseCase
-import pw.vintr.music.domain.library.useCase.GetArtistAlbumsUseCase
-import pw.vintr.music.domain.library.useCase.GetArtistListUseCase
 import pw.vintr.music.domain.library.useCase.GetShuffledTracksPageUseCase
-import pw.vintr.music.domain.library.useCase.SearchLibraryUseCase
 import pw.vintr.music.domain.mainPage.useCase.GetMainPageContentUseCase
-import pw.vintr.music.domain.player.interactor.PlayerInteractor
 import pw.vintr.music.domain.playlist.interactor.PlaylistInteractor
 import pw.vintr.music.domain.search.SearchHistoryInteractor
 import pw.vintr.music.domain.server.useCase.accessControl.GetServerInviteListUseCase
@@ -27,10 +20,12 @@ import pw.vintr.music.domain.server.useCase.selection.GetIsServerSelectedUseCase
 import pw.vintr.music.domain.server.useCase.selection.GetSelectedServerUseCase
 import pw.vintr.music.domain.server.useCase.list.GetServerListUseCase
 import pw.vintr.music.domain.server.useCase.selection.SelectServerUseCase
-import pw.vintr.music.domain.settings.PlaybackSettingsInteractor
-import pw.vintr.music.domain.visualizer.interactor.VisualizerInteractor
+import pw.vintr.music.core.audio.di.coreAudioModule
+import pw.vintr.music.core.audio.di.coreAudioAndroidModule
 
 val domainModule = module {
+    includes(coreAudioModule)
+    includes(coreAudioAndroidModule)
     includes(coreDomainModule)
 
     single {
@@ -50,17 +45,9 @@ val domainModule = module {
     single { GetServerInviteQRUseCase() }
 
     single { GetMainPageContentUseCase(get()) }
-    single { GetAlbumTracksUseCase(get()) }
-    single { GetArtistListUseCase(get()) }
-    single { GetArtistAlbumsUseCase(get()) }
-    single { SearchLibraryUseCase(get()) }
     single { GetShuffledTracksPageUseCase(get()) }
 
     interactor { AlertInteractor() }
-    interactor { PlayerInteractor(androidContext(), get(), get(), get(), get()) }
-    interactor { PlaybackSettingsInteractor(get()) }
-    interactor { EqualizerInteractor(get(), get()) }
-    interactor { VisualizerInteractor(get(), get()) }
     interactor { SearchHistoryInteractor(get()) }
     interactor { FavoriteAlbumsInteractor(get()) }
     interactor { FavoriteArtistsInteractor(get()) }

@@ -9,12 +9,12 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import pw.vintr.music.domain.favorite.FavoriteAlbumsInteractor
-import pw.vintr.music.domain.library.model.album.AlbumModel
-import pw.vintr.music.domain.library.model.track.TrackModel
-import pw.vintr.music.domain.library.useCase.GetAlbumTracksUseCase
-import pw.vintr.music.domain.player.interactor.PlayerInteractor
-import pw.vintr.music.domain.player.model.session.PlayerSessionModel
-import pw.vintr.music.domain.player.model.state.PlayerStatusModel
+import pw.vintr.music.core.domain.library.model.album.AlbumModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
+import pw.vintr.music.core.domain.library.useCase.GetAlbumTracksUseCase
+import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
+import pw.vintr.music.core.audio.player.domain.model.session.PlayerSessionModel
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.presentation.extension.updateLoaded
 import pw.vintr.music.core.presentation.extension.withLoaded
 import pw.vintr.music.core.presentation.base.BaseScreenState
@@ -38,10 +38,8 @@ class AlbumDetailsViewModel(
     )
 
     val albumPlayingState = playerInteractor.playerState.map {
-        if (
-            it.session is PlayerSessionModel.Album &&
-            it.session.album == album
-        ) {
+        val session = it.session
+        if (session is PlayerSessionModel.Album && session.album == album) {
             AlbumPlayingState(
                 playingTrack = it.currentTrack,
                 playerStatus = it.status

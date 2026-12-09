@@ -67,7 +67,7 @@ val presentationModule = module {
     }
 
     viewModel { RootViewModel(get()) }
-    viewModel { HomeViewModel(get(), get(), get()) }
+    viewModel { HomeViewModel(get(), get(), get(), get()) }
     viewModel { SearchViewModel(get(), get(), get()) }
     viewModel { LibraryViewModel(get()) }
     viewModel { ArtistListViewModel(get()) }

@@ -8,10 +8,10 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.library.model.track.TrackModel
-import pw.vintr.music.domain.player.interactor.PlayerInteractor
-import pw.vintr.music.domain.player.model.session.PlayerSessionModel
-import pw.vintr.music.domain.player.model.state.PlayerStatusModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
+import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
+import pw.vintr.music.core.audio.player.domain.model.session.PlayerSessionModel
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.domain.playlist.interactor.PlaylistInteractor
 import pw.vintr.music.domain.playlist.model.PlaylistModel
 import pw.vintr.music.domain.playlist.model.PlaylistRecordModel
@@ -41,10 +41,8 @@ class PlaylistDetailsViewModel(
     )
 
     val playlistPlayingState = playerInteractor.playerState.map {
-        if (
-            it.session is PlayerSessionModel.Playlist &&
-            it.session.playlistId == playlistId
-        ) {
+        val session = it.session
+        if (session is PlayerSessionModel.Playlist && session.playlistId == playlistId) {
             PlaylistPlayingState(
                 playingTrack = it.currentTrack,
                 playerStatus = it.status
@@ -140,8 +138,8 @@ class PlaylistDetailsViewModel(
             _screenState.withLoaded { data ->
                 playerInteractor.playPlaylist(
                     tracks = data.records.map { it.track },
-                    playlist = data.playlist,
-                    startIndex = startIndex
+                    playlistId = data.playlist.id,
+                    startIndex = startIndex,
                 )
             }
         }

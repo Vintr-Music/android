@@ -11,7 +11,7 @@ import io.ktor.client.request.url
 import pw.vintr.music.data.favorite.dto.FavoriteAlbumDto
 import pw.vintr.music.data.favorite.dto.FavoriteArtistDto
 import pw.vintr.music.data.favorite.dto.FavoriteStatusDto
-import pw.vintr.music.data.library.dto.album.AlbumDto
+import pw.vintr.music.core.data.library.dto.album.AlbumDto
 
 class FavoriteRemoteDataSource(private val client: HttpClient) {
 

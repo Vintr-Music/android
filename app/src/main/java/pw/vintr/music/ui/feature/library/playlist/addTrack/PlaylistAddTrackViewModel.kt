@@ -9,8 +9,8 @@ import pw.vintr.music.domain.alert.interactor.AlertInteractor
 import pw.vintr.music.domain.alert.model.AlertModel
 import pw.vintr.music.domain.playlist.interactor.PlaylistInteractor
 import pw.vintr.music.domain.playlist.model.PlaylistModel
-import pw.vintr.music.tools.extension.addItem
-import pw.vintr.music.tools.extension.removeItem
+import pw.vintr.music.core.tools.extension.addItem
+import pw.vintr.music.core.tools.extension.removeItem
 import pw.vintr.music.core.presentation.extension.updateLoaded
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel

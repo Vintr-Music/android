@@ -46,7 +46,7 @@ android {
             useSupportLibrary = true
         }
 
-        buildConfigField("String", "BASE_URL", "\"http://176.57.220.164:4001/\"")
+        buildConfigField("String", "BASE_URL", "\"http://129.101.109.76:4001/\"")
         buildConfigField("String", "METRICA_API_KEY", "\"5a659821-03aa-4fca-8812-c61df4750f68\"")
 
         signingConfig = signingConfigs.getByName("debug")
@@ -86,6 +86,8 @@ dependencies {
     implementation(project(":core:network"))
     implementation(project(":core:database"))
     implementation(project(":core:presentation"))
+    implementation(project(":core:audio"))
+    implementation(project(":core:tools"))
 
     // Common Android
     implementation(libs.androidx.core.ktx)

@@ -12,8 +12,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import pw.vintr.music.domain.library.model.track.TrackModel
-import pw.vintr.music.domain.player.model.state.PlayerStateHolderModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
 import kotlin.math.absoluteValue
 
 @Composable

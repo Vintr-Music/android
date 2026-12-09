@@ -4,11 +4,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.equalizer.interactor.EqualizerInteractor
-import pw.vintr.music.domain.equalizer.model.BandModel
-import pw.vintr.music.domain.equalizer.model.EqualizerModel
-import pw.vintr.music.tools.extension.cancelIfActive
-import pw.vintr.music.tools.extension.updateItem
+import pw.vintr.music.core.audio.equalizer.domain.interactor.EqualizerInteractor
+import pw.vintr.music.core.audio.equalizer.domain.model.BandModel
+import pw.vintr.music.core.audio.equalizer.domain.model.EqualizerModel
+import pw.vintr.music.core.tools.extension.cancelIfActive
+import pw.vintr.music.core.tools.extension.updateItem
 import pw.vintr.music.core.presentation.extension.updateLoaded
 import pw.vintr.music.core.presentation.extension.withLoaded
 import pw.vintr.music.core.presentation.base.BaseScreenState

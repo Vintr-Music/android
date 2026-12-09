@@ -3,7 +3,7 @@ package pw.vintr.music.data.favorite.repository
 import pw.vintr.music.data.favorite.dto.FavoriteAlbumDto
 import pw.vintr.music.data.favorite.dto.FavoriteArtistDto
 import pw.vintr.music.data.favorite.source.FavoriteRemoteDataSource
-import pw.vintr.music.data.library.dto.album.AlbumDto
+import pw.vintr.music.core.data.library.dto.album.AlbumDto
 
 class FavoriteRepository(
     private val favoriteRemoteDataSource: FavoriteRemoteDataSource

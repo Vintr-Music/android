@@ -16,6 +16,7 @@ import org.koin.android.ext.koin.androidLogger
 import org.koin.core.component.KoinComponent
 import org.koin.core.context.GlobalContext
 import pw.vintr.music.BuildConfig
+import pw.vintr.music.app.di.audioAppModule
 import pw.vintr.music.app.di.dataModule
 import pw.vintr.music.app.di.domainModule
 import pw.vintr.music.app.di.presentationModule
@@ -29,7 +30,7 @@ class App : Application(), SingletonImageLoader.Factory, KoinComponent {
         GlobalContext.startKoin {
             androidLogger()
             androidContext(this@App)
-            modules(listOf(dataModule, domainModule, presentationModule))
+            modules(listOf(dataModule, domainModule, presentationModule, audioAppModule))
         }
 
         // App Metrica activate

@@ -26,7 +26,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import org.koin.androidx.compose.koinViewModel
 import pw.vintr.music.R
-import pw.vintr.music.domain.library.model.track.TrackModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.ui.tools.compose.ColumnItems
 import pw.vintr.music.core.ui.kit.modifier.dialogContainer
 import pw.vintr.music.tools.extension.toStringRes

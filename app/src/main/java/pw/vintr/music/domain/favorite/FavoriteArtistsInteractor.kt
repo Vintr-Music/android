@@ -9,7 +9,9 @@ import pw.vintr.music.data.favorite.dto.FavoriteArtistDto
 import pw.vintr.music.data.favorite.repository.FavoriteRepository
 import pw.vintr.music.core.domain.base.BaseDomainState
 import pw.vintr.music.core.domain.base.BaseInteractor
-import pw.vintr.music.domain.library.model.artist.ArtistModel
+import pw.vintr.music.core.data.library.mapper.artistModel
+import pw.vintr.music.core.domain.library.model.artist.ArtistModel
+import pw.vintr.music.core.network.NetworkConfig
 import pw.vintr.music.core.domain.base.updateLoaded
 
 class FavoriteArtistsInteractor(
@@ -47,7 +49,7 @@ class FavoriteArtistsInteractor(
 
     private suspend fun getFavoriteArtists() = favoriteRepository
         .getFavoriteArtists()
-        .map { ArtistModel(it) }
+        .map { artistModel(it, NetworkConfig.BASE_URL) }
 
     suspend fun isInFavorites(artistModel: ArtistModel): Boolean {
         return runCatching {

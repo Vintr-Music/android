@@ -4,9 +4,9 @@ import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.core.navigation.screen.ScreenWithArgs
 import pw.vintr.music.core.navigation.screen.buildRouteTemplate
 import pw.vintr.music.core.navigation.navArgs.serializable.encodeNavArg
-import pw.vintr.music.domain.library.model.album.AlbumModel
-import pw.vintr.music.domain.library.model.artist.ArtistModel
-import pw.vintr.music.domain.library.model.track.TrackModel
+import pw.vintr.music.core.domain.library.model.album.AlbumModel
+import pw.vintr.music.core.domain.library.model.artist.ArtistModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.domain.server.model.ServerInviteModel
 import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionSheetInfo
 import pw.vintr.music.ui.feature.actionSheet.playlist.entity.PlaylistActionSheetInfo

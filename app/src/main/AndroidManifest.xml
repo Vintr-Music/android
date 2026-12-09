@@ -38,7 +38,7 @@
         </activity>
 
         <service
-            android:name=".app.service.VintrMusicService"
+            android:name="pw.vintr.music.core.audio.player.service.VintrMusicService"
             android:foregroundServiceType="mediaPlayback"
             android:exported="true"
             tools:ignore="ExportedService">
