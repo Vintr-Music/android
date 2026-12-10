@@ -106,6 +106,7 @@ dependencies {
     implementation(project(":feature:menu:impl"))
     implementation(project(":feature:settings:impl"))
     implementation(project(":feature:equalizer:impl"))
+    implementation(project(":feature:confirm-dialog:impl"))
 
     // Common Android
     implementation(libs.androidx.core.ktx)

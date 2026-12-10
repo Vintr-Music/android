@@ -5,5 +5,5 @@ import org.koin.dsl.module
 import pw.vintr.music.menu.presentation.viewmodel.MenuViewModel
 
 val menuModule = module {
-    viewModel { MenuViewModel(get(), get(), get(), get(), get()) }
+    viewModel { MenuViewModel(get(), get(), get(), get(), get(), get()) }
 }

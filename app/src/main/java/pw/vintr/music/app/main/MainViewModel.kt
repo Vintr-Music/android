@@ -12,8 +12,8 @@ import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
 import pw.vintr.music.server.common.domain.usecase.selection.GetIsServerSelectedUseCase
 import pw.vintr.music.core.domain.user.useCase.GetAuthorizeStateUseCase
 import pw.vintr.music.core.audio.visualizer.domain.interactor.VisualizerInteractor
+import pw.vintr.music.confirmdialog.ConfirmDialogLauncher
 import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.ui.feature.dialog.entity.ConfirmDialogTemplate.openSpeakerPlayConfirmDialog
 
 class MainViewModel(
     private val getAuthorizeStateUseCase: GetAuthorizeStateUseCase,
@@ -22,6 +22,7 @@ class MainViewModel(
     private val playerInteractor: PlayerInteractor,
     private val alertInteractor: AlertInteractor,
     primaryLoaderInteractor: PrimaryLoaderInteractor,
+    private val confirmDialogLauncher: ConfirmDialogLauncher,
 ) : BaseViewModel() {
 
     val initialState = MutableStateFlow(value = getInitialState()).asStateFlow()
@@ -64,7 +65,7 @@ class MainViewModel(
     private fun collectAskPlaySpeakersEvent() {
         launch(Dispatchers.Main) {
             playerInteractor.askPlaySpeakersEvent.collectLatest {
-                navigator.openSpeakerPlayConfirmDialog {
+                confirmDialogLauncher.openSpeakerPlayConfirmDialog {
                     launch(Dispatchers.Main) { it.invoke() }
                 }
             }

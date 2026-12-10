@@ -4,23 +4,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
+import pw.vintr.music.confirmdialog.ConfirmDialogLauncher
 import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
 import pw.vintr.music.core.domain.user.model.UserModel
 import pw.vintr.music.core.domain.user.useCase.GetProfileUseCase
 import pw.vintr.music.core.domain.user.useCase.LogoutUseCase
-import pw.vintr.music.core.navigation.dialog.ConfirmDialogData
-import pw.vintr.music.core.navigation.dialog.ConfirmDialogNavigationScreen
-import pw.vintr.music.core.navigation.dialog.ConfirmResult
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.feature.menu.impl.resources.Res
-import pw.vintr.music.feature.menu.impl.resources.common_cancel
-import pw.vintr.music.feature.menu.impl.resources.confirm_logout_description
-import pw.vintr.music.feature.menu.impl.resources.confirm_logout_title
-import pw.vintr.music.feature.menu.impl.resources.logout
 import pw.vintr.music.menu.AppVersion
 import pw.vintr.music.server.accesscontrol.presentation.navigation.ServerAccessControlNavigationScreen
 import pw.vintr.music.server.common.domain.model.ServerModel
@@ -38,6 +30,7 @@ internal class MenuViewModel(
     private val logoutUseCase: LogoutUseCase,
     private val playerInteractor: PlayerInteractor,
     private val appVersion: AppVersion,
+    private val confirmDialogLauncher: ConfirmDialogLauncher,
 ) : BaseViewModel() {
 
     private val _screenState = MutableStateFlow<BaseScreenState<MenuScreenData>>(
@@ -81,22 +74,7 @@ internal class MenuViewModel(
 
     fun openLogoutDialog() {
         launch {
-            navigator.forwardWithResult<ConfirmResult>(
-                screen = ConfirmDialogNavigationScreen(
-                    data = ConfirmDialogData.Text(
-                        title = getString(Res.string.confirm_logout_title),
-                        message = getString(Res.string.confirm_logout_description),
-                        acceptText = getString(Res.string.logout),
-                        declineText = getString(Res.string.common_cancel),
-                    ),
-                ),
-                type = NavigatorType.Root,
-                resultKey = ConfirmResult.KEY,
-            ) {
-                if (it == ConfirmResult.ACCEPT) {
-                    logout()
-                }
-            }
+            confirmDialogLauncher.openLogoutConfirmDialog { logout() }
         }
     }
 

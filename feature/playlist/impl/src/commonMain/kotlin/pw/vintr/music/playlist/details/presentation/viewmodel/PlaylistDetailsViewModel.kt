@@ -246,7 +246,7 @@ internal class PlaylistDetailsViewModel(
         launch {
             navigator.forwardWithResult<ConfirmResult>(
                 screen = ConfirmDialogNavigationScreen(
-                    data = ConfirmDialogData.Text(
+                    data = ConfirmDialogData(
                         title = getString(Res.string.common_confirmation),
                         message = getString(Res.string.playlist_delete_track_text),
                         acceptText = getString(Res.string.common_delete),
@@ -267,7 +267,7 @@ internal class PlaylistDetailsViewModel(
         launch {
             navigator.forwardWithResult<ConfirmResult>(
                 screen = ConfirmDialogNavigationScreen(
-                    data = ConfirmDialogData.Text(
+                    data = ConfirmDialogData(
                         title = getString(Res.string.common_confirmation),
                         message = getString(Res.string.playlist_delete_text),
                         acceptText = getString(Res.string.common_delete),

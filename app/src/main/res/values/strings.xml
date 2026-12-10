@@ -8,7 +8,6 @@
     <string name="common_yes">Yes</string>
     <string name="common_cancel">Cancel</string>
     <string name="common_ok">OK</string>
-    <string name="common_attention">Attention!</string>
     <string name="common_confirmation">Confirmation</string>
     <string name="common_delete">Delete</string>
     <string name="common_save">Save</string>
@@ -64,7 +63,6 @@
     <string name="visualization">Visualization</string>
     <string name="visualization_description">Audio record permission is needed</string>
 
-    <string name="headphones_not_connected_message">Headphones are not connected, playback will be carried out using the device’s built-in speakers</string>
     <string name="now_playing">Now playing</string>
 
     <string name="all_artists">All artists</string>

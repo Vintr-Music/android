@@ -6,8 +6,4 @@
     <string name="settings_description">Customization and integrations</string>
     <string name="about_title">About</string>
     <string name="about_description" translatable="false">Vintr Music %1$s</string>
-    <string name="confirm_logout_title">Log out of your account?</string>
-    <string name="confirm_logout_description">All your settings will be saved</string>
-    <string name="logout">Log out</string>
-    <string name="common_cancel">Cancel</string>
 </resources>

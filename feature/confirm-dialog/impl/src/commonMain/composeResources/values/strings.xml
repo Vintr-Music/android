@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_ok">OK</string>
+    <string name="common_attention">Attention!</string>
+    <string name="confirm_logout_title">Log out of your account?</string>
+    <string name="confirm_logout_description">All your settings will be saved</string>
+    <string name="logout">Log out</string>
+    <string name="headphones_not_connected_message">Headphones are not connected, playback will be carried out using the device’s built-in speakers</string>
+</resources>

@@ -30,7 +30,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
@@ -43,21 +42,16 @@ import pw.vintr.music.core.navigation.navigator.Navigator
 import pw.vintr.music.core.navigation.navigator.NavigatorEffect
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
-import pw.vintr.music.core.navigation.navArgs.getRequiredArg
-import pw.vintr.music.core.navigation.navArgs.serializable.serializableNavType
-import pw.vintr.music.core.navigation.navGraph.extendedDialog
+import pw.vintr.music.confirmdialog.presentation.navigation.confirmDialogEntry
 import pw.vintr.music.core.navigation.bottomSheet.rememberBottomSheetNavigator
 import pw.vintr.music.core.ui.kit.alert.Alert
 import pw.vintr.music.core.ui.theme.Bee1
 import pw.vintr.music.core.ui.theme.VintrMusicTheme
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.ui.tools.extension.noRippleClickable
-import pw.vintr.music.core.navigation.dialog.ConfirmDialogData
-import pw.vintr.music.core.navigation.dialog.ConfirmDialogNavigationScreen
 import pw.vintr.music.nowplaying.common.presentation.navigation.nowPlayingSheetEntries
 import pw.vintr.music.playlist.common.presentation.navigation.playlistSheetEntries
 import pw.vintr.music.trackactionsheet.presentation.navigation.trackActionSheetEntry
-import pw.vintr.music.ui.feature.dialog.ConfirmDialog
 import pw.vintr.music.ui.feature.login.LoginScreen
 import pw.vintr.music.ui.feature.register.RegisterScreen
 import pw.vintr.music.ui.feature.root.RootScreen
@@ -216,20 +210,7 @@ fun Navigation(
         composable(Screen.Root.route) { RootScreen() }
         trackActionSheetEntry()
         albumActionSheetEntry()
-
-        extendedDialog(
-            route = ConfirmDialogNavigationScreen.routeTemplate,
-            arguments = listOf(
-                navArgument(ConfirmDialogNavigationScreen.ARG_KEY_DATA) {
-                    type = serializableNavType<ConfirmDialogData>()
-                },
-            )
-        ) {
-            val dialogData = it.arguments.getRequiredArg<ConfirmDialogData>(
-                ConfirmDialogNavigationScreen.ARG_KEY_DATA
-            )
-            ConfirmDialog(data = dialogData)
-        }
+        confirmDialogEntry()
 
         nowPlayingSheetEntries()
         playlistSheetEntries()

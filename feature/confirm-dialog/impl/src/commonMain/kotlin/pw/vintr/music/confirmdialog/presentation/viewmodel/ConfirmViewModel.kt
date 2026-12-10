@@ -1,16 +1,16 @@
-package pw.vintr.music.ui.feature.dialog
+package pw.vintr.music.confirmdialog.presentation.viewmodel
 
-import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.core.navigation.dialog.ConfirmResult
 import pw.vintr.music.core.navigation.navigator.NavigatorType
+import pw.vintr.music.core.presentation.base.BaseViewModel
 
-class ConfirmViewModel : BaseViewModel() {
+internal class ConfirmViewModel : BaseViewModel() {
 
     fun accept() {
         navigator.back(
             type = NavigatorType.Root,
             resultKey = ConfirmResult.KEY,
-            result = ConfirmResult.ACCEPT
+            result = ConfirmResult.ACCEPT,
         )
     }
 
@@ -18,7 +18,7 @@ class ConfirmViewModel : BaseViewModel() {
         navigator.back(
             type = NavigatorType.Root,
             resultKey = ConfirmResult.KEY,
-            result = ConfirmResult.DECLINE
+            result = ConfirmResult.DECLINE,
         )
     }
 }

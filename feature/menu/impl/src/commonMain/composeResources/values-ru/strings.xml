@@ -5,8 +5,4 @@
     <string name="settings">Настройки</string>
     <string name="settings_description">Кастомизация и интеграции</string>
     <string name="about_title">О приложении</string>
-    <string name="confirm_logout_title">Выйти из аккаунта?</string>
-    <string name="confirm_logout_description">Все настройки сохранятся</string>
-    <string name="logout">Выйти</string>
-    <string name="common_cancel">Отмена</string>
 </resources>

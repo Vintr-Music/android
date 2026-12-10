@@ -10,6 +10,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":feature:menu:api"))
+            implementation(project(":feature:confirm-dialog:api"))
             implementation(project(":feature:settings:api"))
             implementation(project(":feature:server:api"))
             implementation(project(":feature:server:impl"))

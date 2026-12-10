@@ -7,7 +7,6 @@
     <string name="common_yes">Да</string>
     <string name="common_cancel">Отмена</string>
     <string name="common_ok">Ок</string>
-    <string name="common_attention">Внимание!</string>
     <string name="common_confirmation">Подтверждение</string>
     <string name="common_delete">Удалить</string>
     <string name="common_save">Сохранить</string>
@@ -60,7 +59,6 @@
     <string name="visualization">Визуализация</string>
     <string name="visualization_description">Потребуется разрешение на запись аудио</string>
 
-    <string name="headphones_not_connected_message">Нашуники не подключены, воспроизведение будет осуществляться с помощью встроенных дианмиков устройства</string>
     <string name="now_playing">Сейчас играет</string>
 
     <string name="all_artists">Все исполнители</string>

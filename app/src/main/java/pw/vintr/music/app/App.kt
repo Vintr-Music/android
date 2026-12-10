@@ -24,6 +24,7 @@ import pw.vintr.music.albumdetails.di.albumDetailsModule
 import pw.vintr.music.artistdetails.di.artistDetailsModule
 import pw.vintr.music.artistlist.di.artistListModule
 import pw.vintr.music.albumactionsheet.di.albumActionSheetModule
+import pw.vintr.music.confirmdialog.di.confirmDialogModule
 import pw.vintr.music.equalizer.di.equalizerModule
 import pw.vintr.music.favorite.albumfavoritelist.di.albumFavoriteListModule
 import pw.vintr.music.favorite.artistfavoritelist.di.artistFavoriteListModule
@@ -68,6 +69,7 @@ class App : Application(), SingletonImageLoader.Factory, KoinComponent {
                     menuModule,
                     settingsModule,
                     equalizerModule,
+                    confirmDialogModule,
                 )
             )
         }
