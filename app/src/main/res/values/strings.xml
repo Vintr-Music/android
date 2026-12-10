@@ -12,16 +12,6 @@
     <string name="common_delete">Delete</string>
     <string name="common_save">Save</string>
 
-    <string name="login_field">Login</string>
-    <string name="password">Password</string>
-    <string name="login">Login</string>
-    <string name="register">Register</string>
-    <string name="enter_password">Enter password</string>
-    <string name="repeat_password">Repeat password</string>
-    <string name="make_register">Register</string>
-    <string name="first_name">First name</string>
-    <string name="last_name">Last name</string>
-
     <string name="select_server">Select server</string>
     <string name="add_new_server">Add new server</string>
     <string name="add_server">Add server</string>

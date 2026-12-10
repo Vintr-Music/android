@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_field">Логин</string>
+    <string name="password">Пароль</string>
+    <string name="register">Регистрация</string>
+    <string name="enter_password">Введите пароль</string>
+    <string name="repeat_password">Повторите пароль</string>
+    <string name="make_register">Зарегистрироваться</string>
+    <string name="first_name">Имя</string>
+    <string name="last_name">Фамилия</string>
+</resources>

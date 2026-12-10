@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_field">Login</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="error_alert_title">An error has occurred :(</string>
+    <string name="error_alert_login_message">It looks like your login or password was entered incorrectly</string>
+</resources>

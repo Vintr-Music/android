@@ -108,6 +108,8 @@ dependencies {
     implementation(project(":feature:equalizer:impl"))
     implementation(project(":feature:confirm-dialog:impl"))
     implementation(project(":feature:root:impl"))
+    implementation(project(":feature:login:impl"))
+    implementation(project(":feature:register:impl"))
 
     // Common Android
     implementation(libs.androidx.core.ktx)

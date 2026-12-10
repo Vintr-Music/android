@@ -53,13 +53,13 @@ import pw.vintr.music.nowplaying.common.presentation.navigation.nowPlayingSheetE
 import pw.vintr.music.playlist.common.presentation.navigation.playlistSheetEntries
 import pw.vintr.music.root.presentation.navigation.RootNavigationScreen
 import pw.vintr.music.root.presentation.navigation.rootEntry
+import pw.vintr.music.login.presentation.navigation.LoginNavigationScreen
+import pw.vintr.music.login.presentation.navigation.loginEntry
+import pw.vintr.music.register.presentation.navigation.registerEntry
 import pw.vintr.music.trackactionsheet.presentation.navigation.trackActionSheetEntry
-import pw.vintr.music.ui.feature.login.LoginScreen
-import pw.vintr.music.ui.feature.register.RegisterScreen
 import pw.vintr.music.server.common.presentation.navigation.serverContentEntries
 import pw.vintr.music.server.common.presentation.navigation.serverSheetEntries
 import pw.vintr.music.server.selection.presentation.navigation.ServerSelectionNavigationScreen
-import pw.vintr.music.ui.navigation.Screen
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val TRANSITION_DURATION = 300
@@ -110,7 +110,7 @@ class MainActivity : ComponentActivity() {
                                 navController = navController,
                                 rootScreen = when (initialState.value) {
                                     AppInitialState.Authorized -> RootNavigationScreen
-                                    AppInitialState.Login -> Screen.Login
+                                    AppInitialState.Login -> LoginNavigationScreen
                                     AppInitialState.ServerSelection -> ServerSelectionNavigationScreen()
                                 }
                             )
@@ -203,8 +203,8 @@ fun Navigation(
         exitTransition = { fadeOut(animationSpec = tween(TRANSITION_DURATION)) }
     ) {
         // Login flow
-        composable(Screen.Login.route) { LoginScreen() }
-        composable(Screen.Register.route) { RegisterScreen() }
+        loginEntry()
+        registerEntry()
         serverContentEntries()
 
         // Root, bottom sheets, dialogs

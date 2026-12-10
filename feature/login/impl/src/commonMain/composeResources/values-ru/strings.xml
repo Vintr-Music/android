@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_field">Логин</string>
+    <string name="password">Пароль</string>
+    <string name="login">Войти</string>
+    <string name="register">Регистрация</string>
+    <string name="error_alert_title">Произошла ошибка :(</string>
+    <string name="error_alert_login_message">Похоже, логин или пароль были введены неверно</string>
+</resources>

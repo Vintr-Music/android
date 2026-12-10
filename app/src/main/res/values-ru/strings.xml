@@ -11,16 +11,6 @@
     <string name="common_delete">Удалить</string>
     <string name="common_save">Сохранить</string>
 
-    <string name="login_field">Логин</string>
-    <string name="password">Пароль</string>
-    <string name="login">Войти</string>
-    <string name="register">Регистрация</string>
-    <string name="enter_password">Введите пароль</string>
-    <string name="repeat_password">Повторите пароль</string>
-    <string name="make_register">Зарегистрироваться</string>
-    <string name="first_name">Имя</string>
-    <string name="last_name">Фамилия</string>
-
     <string name="select_server">Выбрать сервер</string>
     <string name="add_new_server">Добавить новый</string>
     <string name="add_server">Добавить сервер</string>
