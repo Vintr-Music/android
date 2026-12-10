@@ -42,7 +42,7 @@ class AndroidVisualizerController(
         visualizer = null
         waveformDataState.value = emptyList()
 
-        if (sessionId == -1 || !granted) return
+        if (sessionId <= 0 || !granted) return
 
         visualizer = Visualizer(sessionId).apply {
             setCaptureSize(Visualizer.getCaptureSizeRange()[1])

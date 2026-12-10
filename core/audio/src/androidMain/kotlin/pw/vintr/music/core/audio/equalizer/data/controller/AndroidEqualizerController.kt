@@ -18,6 +18,7 @@ class AndroidEqualizerController(
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var equalizer: Equalizer? = null
+    private var pendingSettings: EqualizerModel? = null
     private var lastSessionId = audioSessionRepository.getSessionId()
 
     init {
@@ -31,16 +32,22 @@ class AndroidEqualizerController(
     }
 
     private fun attach(sessionId: Int) {
-        if (sessionId == -1) {
+        // sessionId 0 is the global output mix (system-wide); never attach to it.
+        if (sessionId <= 0) {
             equalizer?.release()
             equalizer = null
             lastSessionId = sessionId
             return
         }
-        if (sessionId == lastSessionId && equalizer != null) return
+        if (sessionId == lastSessionId && equalizer != null) {
+            pendingSettings?.let(::applyToEffect)
+            return
+        }
+
         equalizer?.release()
         equalizer = Equalizer(0, sessionId)
         lastSessionId = sessionId
+        pendingSettings?.let(::applyToEffect)
     }
 
     override suspend fun ensureReady() {
@@ -48,6 +55,11 @@ class AndroidEqualizerController(
     }
 
     override fun applySettings(equalizerModel: EqualizerModel) {
+        pendingSettings = equalizerModel
+        applyToEffect(equalizerModel)
+    }
+
+    private fun applyToEffect(equalizerModel: EqualizerModel) {
         equalizer?.let { effect ->
             effect.setEnabled(equalizerModel.enabled)
             equalizerModel.bands.forEach { band ->

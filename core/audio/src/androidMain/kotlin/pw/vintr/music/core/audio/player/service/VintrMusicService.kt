@@ -26,6 +26,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import pw.vintr.music.core.audio.equalizer.domain.interactor.EqualizerInteractor
 import pw.vintr.music.core.audio.player.data.mapper.toCacheObject
 import pw.vintr.music.core.audio.player.data.mapper.toMediaItems
 import pw.vintr.music.core.audio.player.data.mapper.toModel
@@ -53,6 +54,7 @@ class VintrMusicService : MediaSessionService(), KoinComponent {
     private val trackRepository: TrackRepository by inject()
     private val mediaServerBaseUrlProvider: MediaServerBaseUrlProvider by inject()
     private val audioSessionRepository: AudioSessionRepository by inject()
+    private val equalizerInteractor: EqualizerInteractor by inject()
     private val playerSessionRepository: PlayerSessionRepository by inject()
 
     private val noisyAudioStreamReceiver = BecomingNoisyReceiver()
@@ -94,14 +96,23 @@ class VintrMusicService : MediaSessionService(), KoinComponent {
             )
             .build()
 
-        audioSessionRepository.setSessionId(player.audioSessionId)
-
+        bindAudioSession(player.audioSessionId)
         registerReceiver(noisyAudioStreamReceiver, noisyAudioIntentFilter)
         setupPlayerListener()
     }
 
+    private fun bindAudioSession(audioSessionId: Int) {
+        if (audioSessionId == C.AUDIO_SESSION_ID_UNSET || audioSessionId <= 0) return
+        audioSessionRepository.setSessionId(audioSessionId)
+        equalizerInteractor.initAsync()
+    }
+
     private fun setupPlayerListener() {
         mediaSession?.player?.addListener(object : Player.Listener {
+            override fun onAudioSessionIdChanged(audioSessionId: Int) {
+                bindAudioSession(audioSessionId)
+            }
+
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 checkAndLoadNextPageIfNeeded()
             }

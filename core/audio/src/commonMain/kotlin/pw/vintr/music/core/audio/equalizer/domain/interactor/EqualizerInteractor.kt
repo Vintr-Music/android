@@ -1,5 +1,6 @@
 package pw.vintr.music.core.audio.equalizer.domain.interactor
 
+import kotlinx.coroutines.launch
 import pw.vintr.music.core.audio.equalizer.data.mapper.toCacheObject
 import pw.vintr.music.core.audio.equalizer.data.mapper.toModel
 import pw.vintr.music.core.audio.equalizer.domain.controller.EqualizerController
@@ -14,12 +15,13 @@ class EqualizerInteractor(
 
     private var equalizerModel: EqualizerModel? = null
 
+    fun initAsync() {
+        launch { restoreAndApply() }
+    }
+
     suspend fun getEqualizer(): EqualizerModel? {
         if (equalizerModel == null) {
-            equalizerController.ensureReady()
-            val cachedEqualizer = equalizerRepository.getEqualizer()?.toModel()
-            equalizerModel = cachedEqualizer ?: equalizerController.readSystemEqualizer()
-            cachedEqualizer?.let { equalizerController.applySettings(it) }
+            restoreAndApply()
         }
         return equalizerModel
     }
@@ -29,5 +31,12 @@ class EqualizerInteractor(
         equalizerController.applySettings(equalizerModel)
         equalizerRepository.saveEqualizer(equalizerModel.toCacheObject())
         this.equalizerModel = equalizerModel
+    }
+
+    private suspend fun restoreAndApply() {
+        equalizerController.ensureReady()
+        val cachedEqualizer = equalizerRepository.getEqualizer()?.toModel()
+        equalizerModel = cachedEqualizer ?: equalizerController.readSystemEqualizer()
+        cachedEqualizer?.let { equalizerController.applySettings(it) }
     }
 }
