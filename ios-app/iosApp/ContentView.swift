@@ -1,10 +1,20 @@
 import SwiftUI
+import UIKit
+import feature_app
 
 struct ContentView: View {
     var body: some View {
-        Text("Vintr Music")
-            .padding()
+        ComposeView()
+            .ignoresSafeArea(.keyboard)
     }
+}
+
+struct ComposeView: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> UIViewController {
+        MainViewControllerKt.MainViewController()
+    }
+
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
 }
 
 struct ContentView_Previews: PreviewProvider {

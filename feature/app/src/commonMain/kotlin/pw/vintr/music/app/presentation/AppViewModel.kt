@@ -1,21 +1,21 @@
-package pw.vintr.music.app.main
+package pw.vintr.music.app.presentation
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import pw.vintr.music.confirmdialog.ConfirmDialogLauncher
+import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
+import pw.vintr.music.core.audio.visualizer.domain.interactor.VisualizerInteractor
 import pw.vintr.music.core.domain.alert.interactor.AlertInteractor
 import pw.vintr.music.core.domain.alert.model.AlertState
 import pw.vintr.music.core.domain.primaryLoader.PrimaryLoaderInteractor
-import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
-import pw.vintr.music.server.common.domain.usecase.selection.GetIsServerSelectedUseCase
 import pw.vintr.music.core.domain.user.useCase.GetAuthorizeStateUseCase
-import pw.vintr.music.core.audio.visualizer.domain.interactor.VisualizerInteractor
-import pw.vintr.music.confirmdialog.ConfirmDialogLauncher
 import pw.vintr.music.core.presentation.base.BaseViewModel
+import pw.vintr.music.server.common.domain.usecase.selection.GetIsServerSelectedUseCase
 
-class MainViewModel(
+class AppViewModel(
     private val getAuthorizeStateUseCase: GetAuthorizeStateUseCase,
     private val getSelectedServerIdUseCase: GetIsServerSelectedUseCase,
     private val visualizerInteractor: VisualizerInteractor,
@@ -75,9 +75,9 @@ class MainViewModel(
 
 sealed interface AppInitialState {
 
-    object Login : AppInitialState
+    data object Login : AppInitialState
 
-    object ServerSelection : AppInitialState
+    data object ServerSelection : AppInitialState
 
-    object Authorized : AppInitialState
+    data object Authorized : AppInitialState
 }

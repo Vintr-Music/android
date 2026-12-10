@@ -79,37 +79,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:ui"))
-    implementation(project(":core:navigation"))
-    implementation(project(":core:domain"))
-    implementation(project(":core:data"))
-    implementation(project(":core:network"))
-    implementation(project(":core:database"))
-    implementation(project(":core:presentation"))
+    implementation(project(":feature:app"))
     implementation(project(":core:audio"))
-    implementation(project(":core:tools"))
-    implementation(project(":feature:home:impl"))
-    implementation(project(":feature:search:impl"))
-    implementation(project(":feature:library:impl"))
-    implementation(project(":feature:artist-list:impl"))
-    implementation(project(":common:favorite"))
-    implementation(project(":common:player"))
-    implementation(project(":feature:favorite:album-favorite-list:impl"))
-    implementation(project(":feature:favorite:artist-favorite-list:impl"))
-    implementation(project(":feature:playlist:impl"))
-    implementation(project(":feature:server:impl"))
-    implementation(project(":feature:now-playing:impl"))
-    implementation(project(":feature:album-details:impl"))
-    implementation(project(":feature:artist-details:impl"))
-    implementation(project(":feature:action-sheet:track:impl"))
-    implementation(project(":feature:action-sheet:album:impl"))
-    implementation(project(":feature:menu:impl"))
-    implementation(project(":feature:settings:impl"))
-    implementation(project(":feature:equalizer:impl"))
-    implementation(project(":feature:confirm-dialog:impl"))
-    implementation(project(":feature:root:impl"))
-    implementation(project(":feature:login:impl"))
-    implementation(project(":feature:register:impl"))
 
     // Common Android
     implementation(libs.androidx.core.ktx)
@@ -119,15 +90,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.preference.ktx)
-    implementation(libs.androidx.palette.ktx)
-
-    // Material
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material)
-
-    // Compose external
-    implementation(libs.reorderable)
 
     // Tests
     testImplementation(libs.junit)
@@ -138,36 +101,10 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    // Navigation | Accompanist
-    implementation(libs.jetbrains.navigation.compose)
-    implementation(libs.kotlinx.serialization.json)
-    implementation(libs.accompanist.permissions)
-
-    // Ktor | HTTP
-    implementation(libs.ktor.client.android)
-    implementation(libs.ktor.client.logging.jvm)
-    implementation(libs.ktor.client.content.negotiation)
-    implementation(libs.ktor.serialization.kotlinx.json)
-    implementation(libs.ktor.client.resources)
-
     // Koin
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
 
-    // Coil
-    implementation(libs.coil.compose)
-    implementation(libs.coil.network.okhttp)
-
-    // Media 3
-    implementation(libs.media3.session)
-    implementation(libs.media3.exoplayer)
-    implementation(libs.media3.datasource.okhttp)
-
-    implementation(libs.kotlinx.coroutines.core)
-
     // Metrica
     implementation(libs.appmetrica.analytics)
-
-    // Immutable collections
-    implementation(libs.kotlinx.collections.immutable)
 }
