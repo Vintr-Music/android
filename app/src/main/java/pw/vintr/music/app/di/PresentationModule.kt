@@ -6,12 +6,8 @@ import pw.vintr.music.app.main.MainViewModel
 import pw.vintr.music.core.navigation.di.navigationModule
 import pw.vintr.music.ui.feature.actionSheet.album.AlbumActionViewModel
 import pw.vintr.music.ui.feature.actionSheet.track.TrackActionViewModel
-import pw.vintr.music.ui.feature.albumDetails.AlbumDetailsViewModel
-import pw.vintr.music.ui.feature.artistDetails.ArtistDetailsViewModel
-import pw.vintr.music.ui.feature.artistTracks.ArtistTracksViewModel
 import pw.vintr.music.ui.feature.dialog.ConfirmViewModel
 import pw.vintr.music.ui.feature.equalizer.EqualizerViewModel
-import pw.vintr.music.ui.feature.library.artist.ArtistListViewModel
 import pw.vintr.music.ui.feature.login.LoginViewModel
 import pw.vintr.music.ui.feature.menu.MenuViewModel
 import pw.vintr.music.ui.feature.register.RegisterViewModel
@@ -54,34 +50,8 @@ val presentationModule = module {
     }
 
     viewModel { RootViewModel(get()) }
-    viewModel { ArtistListViewModel(get()) }
     viewModel { MenuViewModel(get(), get(), get(), get()) }
     viewModel { SettingsViewModel(get()) }
-    viewModel { params ->
-        AlbumDetailsViewModel(
-            album = params.get(),
-            playerInteractor = get(),
-            getAlbumTracksUseCase = get(),
-            favoriteAlbumsInteractor = get(),
-        )
-    }
-    viewModel { params ->
-        ArtistDetailsViewModel(
-            artist = params.get(),
-            getArtistAlbumsUseCase = get(),
-            getShuffledTracksPageUseCase = get(),
-            favoriteArtistsInteractor = get(),
-            playerInteractor = get(),
-        )
-    }
-    viewModel { params ->
-        ArtistTracksViewModel(
-            artist = params.get(),
-            playingSessionId = params.get(),
-            getShuffledTracksPageUseCase = get(),
-            playerInteractor = get(),
-        )
-    }
     viewModel { EqualizerViewModel(get()) }
     viewModel { ConfirmViewModel() }
 

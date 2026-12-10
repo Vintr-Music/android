@@ -1,12 +1,10 @@
 package pw.vintr.music.ui.navigation
 
+import pw.vintr.music.core.navigation.navArgs.serializable.encodeNavArg
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.core.navigation.screen.ScreenWithArgs
 import pw.vintr.music.core.navigation.screen.buildRouteTemplate
-import pw.vintr.music.core.navigation.navArgs.serializable.encodeNavArg
-import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.domain.server.model.ServerInviteModel
-import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionSheetInfo
 
 object Screen {
 
@@ -84,44 +82,4 @@ object Screen {
     data object Equalizer : NavigationScreen {
         override val route: String = "equalizer"
     }
-
-    data class ArtistTracks(
-        val artist: ArtistModel,
-        val playingSessionId: String
-    ) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(
-            ARG_KEY_ARTIST to encodeNavArg(artist),
-            ARG_KEY_PLAYING_SESSION_ID to playingSessionId,
-        )
-    ) {
-        companion object {
-            const val ARG_KEY_ARTIST = "arg-key-artist"
-            const val ARG_KEY_PLAYING_SESSION_ID = "arg-key-playing-session-id"
-            private const val ROUTE_DESTINATION = "artist-tracks"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_ARTIST, ARG_KEY_PLAYING_SESSION_ID)
-            )
-        }
-    }
-
-    data class AlbumActionSheet(
-        val albumActionSheetInfo: AlbumActionSheetInfo,
-    ) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(ARG_KEY_SHEET_INFO to encodeNavArg(albumActionSheetInfo))
-    ) {
-        companion object {
-            const val ARG_KEY_SHEET_INFO = "arg-sheet-info"
-            private const val ROUTE_DESTINATION = "album-actions"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_SHEET_INFO)
-            )
-        }
-    }
-
 }

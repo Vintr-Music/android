@@ -24,43 +24,32 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
-import pw.vintr.music.core.domain.library.model.album.AlbumModel
-import pw.vintr.music.core.domain.library.model.artist.ArtistModel
-import pw.vintr.music.core.ui.tools.compose.StatusBarEffect
-import pw.vintr.music.core.ui.tools.extension.Empty
-import pw.vintr.music.core.navigation.navArgs.getRequiredArg
-import pw.vintr.music.core.navigation.navArgs.getStringArg
-import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
-import pw.vintr.music.artistdetails.presentation.navigation.ArtistDetailsNavigationScreen
-import pw.vintr.music.ui.feature.albumDetails.AlbumDetailsScreen
-import pw.vintr.music.ui.feature.artistDetails.ArtistDetailsScreen
-import pw.vintr.music.ui.feature.artistTracks.ArtistTracksScreen
-import pw.vintr.music.ui.feature.equalizer.EqualizerScreen
-import pw.vintr.music.ui.feature.library.artist.ArtistListScreen
-import pw.vintr.music.playlist.common.presentation.navigation.playlistContentEntries
-import pw.vintr.music.ui.feature.menu.MenuScreen
-import pw.vintr.music.ui.feature.settings.SettingsScreen
-import pw.vintr.music.ui.feature.root.component.NowPlayingLayout
-import pw.vintr.music.core.ui.kit.navbar.AppNavBarItem
-import pw.vintr.music.core.ui.kit.navbar.AppNavigationBar
-import pw.vintr.music.core.ui.kit.sliding.BottomSheetScaffoldState
-import pw.vintr.music.core.ui.kit.sliding.rememberBottomSheetScaffoldState
+import pw.vintr.music.albumdetails.presentation.navigation.albumDetailsEntry
+import pw.vintr.music.artistdetails.presentation.navigation.artistDetailsEntries
+import pw.vintr.music.artistlist.presentation.navigation.artistListEntry
 import pw.vintr.music.core.navigation.navigator.Navigator
 import pw.vintr.music.core.navigation.navigator.NavigatorAction
 import pw.vintr.music.core.navigation.navigator.NavigatorEffect
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
-import pw.vintr.music.core.navigation.navArgs.serializable.serializableNavType
-import pw.vintr.music.artistlist.presentation.navigation.ArtistListNavigationScreen
+import pw.vintr.music.core.ui.kit.navbar.AppNavBarItem
+import pw.vintr.music.core.ui.kit.navbar.AppNavigationBar
+import pw.vintr.music.core.ui.kit.sliding.BottomSheetScaffoldState
+import pw.vintr.music.core.ui.kit.sliding.rememberBottomSheetScaffoldState
+import pw.vintr.music.core.ui.tools.compose.StatusBarEffect
 import pw.vintr.music.favorite.albumfavoritelist.presentation.navigation.albumFavoriteListEntry
 import pw.vintr.music.favorite.artistfavoritelist.presentation.navigation.artistFavoriteListEntry
 import pw.vintr.music.home.presentation.navigation.homeEntry
 import pw.vintr.music.library.presentation.navigation.libraryEntry
+import pw.vintr.music.playlist.common.presentation.navigation.playlistContentEntries
 import pw.vintr.music.search.presentation.navigation.searchEntry
+import pw.vintr.music.ui.feature.equalizer.EqualizerScreen
+import pw.vintr.music.ui.feature.menu.MenuScreen
+import pw.vintr.music.ui.feature.root.component.NowPlayingLayout
+import pw.vintr.music.ui.feature.settings.SettingsScreen
 import pw.vintr.music.ui.navigation.Screen
 
 private const val TRANSITION_DURATION = 300
@@ -191,58 +180,9 @@ fun TabNavigation(
         composable(Screen.Menu.route) { MenuScreen() }
         composable(Screen.Settings.route) { SettingsScreen() }
         composable(Screen.Equalizer.route) { EqualizerScreen() }
-        composable(
-            AlbumDetailsNavigationScreen.routeTemplate,
-            arguments = listOf(
-                navArgument(AlbumDetailsNavigationScreen.ARG_KEY_ALBUM) {
-                    type = serializableNavType<AlbumModel>()
-                }
-            )
-        ) { entry ->
-            val album = entry.arguments.getRequiredArg<AlbumModel>(
-                AlbumDetailsNavigationScreen.ARG_KEY_ALBUM
-            )
-
-            AlbumDetailsScreen(album = album)
-        }
-        composable(
-            route = ArtistDetailsNavigationScreen.routeTemplate,
-            arguments = listOf(
-                navArgument(ArtistDetailsNavigationScreen.ARG_KEY_ARTIST) {
-                    type = serializableNavType<ArtistModel>()
-                }
-            )
-        ) { entry ->
-            val artist = entry.arguments.getRequiredArg<ArtistModel>(
-                ArtistDetailsNavigationScreen.ARG_KEY_ARTIST
-            )
-
-            ArtistDetailsScreen(artist = artist)
-        }
-        composable(
-            route = Screen.ArtistTracks.routeTemplate,
-            arguments = listOf(
-                navArgument(Screen.ArtistTracks.ARG_KEY_ARTIST) {
-                    type = serializableNavType<ArtistModel>()
-                },
-                navArgument(Screen.ArtistTracks.ARG_KEY_PLAYING_SESSION_ID) {
-                    defaultValue = String.Empty
-                }
-            )
-        ) { entry ->
-            val artist = entry.arguments.getRequiredArg<ArtistModel>(
-                Screen.ArtistTracks.ARG_KEY_ARTIST
-            )
-            val playingSessionId = entry.arguments.getStringArg(
-                Screen.ArtistTracks.ARG_KEY_PLAYING_SESSION_ID
-            )
-
-            ArtistTracksScreen(
-                artist = artist,
-                playingSessionId = playingSessionId,
-            )
-        }
-        composable(ArtistListNavigationScreen.route) { ArtistListScreen() }
+        albumDetailsEntry()
+        artistDetailsEntries()
+        artistListEntry()
         playlistContentEntries()
         artistFavoriteListEntry()
         albumFavoriteListEntry()

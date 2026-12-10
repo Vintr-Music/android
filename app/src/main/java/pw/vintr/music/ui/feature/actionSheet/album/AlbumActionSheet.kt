@@ -29,14 +29,16 @@ import pw.vintr.music.R
 import pw.vintr.music.core.ui.tools.compose.ColumnItems
 import pw.vintr.music.core.ui.kit.modifier.dialogContainer
 import pw.vintr.music.core.ui.tools.format.DurationFormat
-import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumAction
-import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionSheetInfo
+import pw.vintr.music.albumactionsheet.domain.model.AlbumAction
+import pw.vintr.music.albumactionsheet.presentation.entity.AlbumActionSheetInfo
 import pw.vintr.music.core.ui.kit.common.ActionSheetInfoParam
 import pw.vintr.music.core.ui.kit.menu.MenuItemIconified
 import pw.vintr.music.core.ui.kit.modifier.artworkContainer
 import pw.vintr.music.core.ui.theme.RubikMedium16
 import pw.vintr.music.core.ui.theme.RubikRegular14
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
+import pw.vintr.music.ui.feature.actionSheet.album.entity.iconRes
+import pw.vintr.music.ui.feature.actionSheet.album.entity.titleRes
 
 @Composable
 fun AlbumActionSheet(

@@ -59,8 +59,9 @@ import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.domain.server.model.ServerInviteModel
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.ui.tools.extension.noRippleClickable
+import pw.vintr.music.albumactionsheet.presentation.entity.AlbumActionSheetInfo
+import pw.vintr.music.albumactionsheet.presentation.navigation.AlbumActionNavigationScreen
 import pw.vintr.music.ui.feature.actionSheet.album.AlbumActionSheet
-import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionSheetInfo
 import pw.vintr.music.core.navigation.dialog.ConfirmDialogData
 import pw.vintr.music.core.navigation.dialog.ConfirmDialogNavigationScreen
 import pw.vintr.music.nowplaying.common.presentation.navigation.nowPlayingSheetEntries
@@ -294,9 +295,9 @@ fun Navigation(
         }
 
         bottomSheet(
-            Screen.AlbumActionSheet.routeTemplate,
+            AlbumActionNavigationScreen.routeTemplate,
             arguments = listOf(
-                navArgument(Screen.AlbumActionSheet.ARG_KEY_SHEET_INFO) {
+                navArgument(AlbumActionNavigationScreen.ARG_KEY_SHEET_INFO) {
                     type = serializableNavType<AlbumActionSheetInfo>()
                 },
             )
@@ -304,7 +305,7 @@ fun Navigation(
             BackHandler { navController.navigateUp() }
 
             val actionSheetInfo = it.arguments.getRequiredArg<AlbumActionSheetInfo>(
-                Screen.AlbumActionSheet.ARG_KEY_SHEET_INFO
+                AlbumActionNavigationScreen.ARG_KEY_SHEET_INFO
             )
             AlbumActionSheet(actionSheetInfo)
         }

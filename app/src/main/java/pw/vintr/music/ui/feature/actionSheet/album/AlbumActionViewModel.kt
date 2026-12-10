@@ -1,9 +1,9 @@
 package pw.vintr.music.ui.feature.actionSheet.album
 
-import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumAction
-import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionResult
+import pw.vintr.music.albumactionsheet.domain.model.AlbumAction
+import pw.vintr.music.albumactionsheet.presentation.entity.AlbumActionResult
 import pw.vintr.music.core.navigation.navigator.NavigatorType
+import pw.vintr.music.core.presentation.base.BaseViewModel
 
 class AlbumActionViewModel : BaseViewModel() {
 
