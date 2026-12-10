@@ -5,7 +5,6 @@ import org.koin.dsl.module
 import pw.vintr.music.app.main.MainViewModel
 import pw.vintr.music.core.navigation.di.navigationModule
 import pw.vintr.music.ui.feature.actionSheet.album.AlbumActionViewModel
-import pw.vintr.music.ui.feature.actionSheet.playlist.PlaylistActionViewModel
 import pw.vintr.music.ui.feature.actionSheet.track.TrackActionViewModel
 import pw.vintr.music.ui.feature.albumDetails.AlbumDetailsViewModel
 import pw.vintr.music.ui.feature.artistDetails.ArtistDetailsViewModel
@@ -13,11 +12,6 @@ import pw.vintr.music.ui.feature.artistTracks.ArtistTracksViewModel
 import pw.vintr.music.ui.feature.dialog.ConfirmViewModel
 import pw.vintr.music.ui.feature.equalizer.EqualizerViewModel
 import pw.vintr.music.ui.feature.library.artist.ArtistListViewModel
-import pw.vintr.music.ui.feature.library.playlist.PlaylistListViewModel
-import pw.vintr.music.ui.feature.library.playlist.addTrack.PlaylistAddTrackViewModel
-import pw.vintr.music.ui.feature.library.playlist.create.PlaylistCreateViewModel
-import pw.vintr.music.ui.feature.library.playlist.details.PlaylistDetailsViewModel
-import pw.vintr.music.ui.feature.library.playlist.edit.PlaylistEditViewModel
 import pw.vintr.music.ui.feature.login.LoginViewModel
 import pw.vintr.music.ui.feature.menu.MenuViewModel
 import pw.vintr.music.ui.feature.nowPlaying.NowPlayingViewModel
@@ -63,32 +57,8 @@ val presentationModule = module {
 
     viewModel { RootViewModel(get()) }
     viewModel { ArtistListViewModel(get()) }
-    viewModel { PlaylistListViewModel(get()) }
-    viewModel { PlaylistCreateViewModel(get(), get(), get()) }
-    viewModel { params ->
-        PlaylistAddTrackViewModel(
-            trackId = params.get(),
-            playlistInteractor = get(),
-            alertInteractor = get(),
-        )
-    }
     viewModel { MenuViewModel(get(), get(), get(), get()) }
     viewModel { SettingsViewModel(get()) }
-    viewModel { params ->
-        PlaylistDetailsViewModel(
-            playlistId = params.get(),
-            playerInteractor = get(),
-            playlistInteractor = get(),
-        )
-    }
-    viewModel { params ->
-        PlaylistEditViewModel(
-            playlistId = params.get(),
-            playlistInteractor = get(),
-            validatePlaylistNameUseCase = get(),
-            validatePlaylistDescriptionUseCase = get(),
-        )
-    }
     viewModel { params ->
         AlbumDetailsViewModel(
             album = params.get(),
@@ -121,5 +91,4 @@ val presentationModule = module {
 
     viewModel { TrackActionViewModel(get()) }
     viewModel { AlbumActionViewModel() }
-    viewModel { PlaylistActionViewModel() }
 }

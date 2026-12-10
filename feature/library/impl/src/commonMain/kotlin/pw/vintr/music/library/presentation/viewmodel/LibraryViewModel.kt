@@ -11,7 +11,7 @@ import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.favorite.albumfavoritelist.presentation.navigation.AlbumFavoriteListNavigationScreen
 import pw.vintr.music.favorite.artistfavoritelist.presentation.navigation.ArtistFavoriteListNavigationScreen
 import pw.vintr.music.library.presentation.model.LibraryScreenData
-import pw.vintr.music.playlist.presentation.navigation.PlaylistListNavigationScreen
+import pw.vintr.music.playlist.list.presentation.navigation.PlaylistListNavigationScreen
 
 class LibraryViewModel(
     private val getArtistListUseCase: GetArtistListUseCase,

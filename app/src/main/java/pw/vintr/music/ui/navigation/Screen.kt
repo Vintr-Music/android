@@ -7,8 +7,6 @@ import pw.vintr.music.core.navigation.navArgs.serializable.encodeNavArg
 import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.domain.server.model.ServerInviteModel
 import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionSheetInfo
-import pw.vintr.music.ui.feature.actionSheet.playlist.entity.PlaylistActionSheetInfo
-import pw.vintr.music.ui.feature.dialog.entity.ConfirmDialogData
 
 object Screen {
 
@@ -87,55 +85,6 @@ object Screen {
         override val route: String = "equalizer"
     }
 
-    data object PlaylistCreate : NavigationScreen {
-        override val route: String = "playlist-create"
-    }
-
-    data class PlaylistAddTrack(val trackId: String) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(ARG_KEY_TRACK_ID to trackId)
-    ) {
-        companion object {
-            const val ARG_KEY_TRACK_ID = "arg-key-track-id"
-            private const val ROUTE_DESTINATION = "playlist-add-track"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_TRACK_ID)
-            )
-        }
-    }
-
-    data class PlaylistDetails(val playlistId: String) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(ARG_KEY_PLAYLIST_ID to playlistId)
-    ) {
-        companion object {
-            const val ARG_KEY_PLAYLIST_ID = "arg-key-playlist-id"
-            private const val ROUTE_DESTINATION = "playlist-details"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_PLAYLIST_ID)
-            )
-        }
-    }
-
-    data class PlaylistEdit(val playlistId: String) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(ARG_KEY_PLAYLIST_ID to playlistId)
-    ) {
-        companion object {
-            const val ARG_KEY_PLAYLIST_ID = "arg-key-playlist-id"
-            private const val ROUTE_DESTINATION = "playlist-edit"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_PLAYLIST_ID)
-            )
-        }
-    }
-
     data class ArtistTracks(
         val artist: ArtistModel,
         val playingSessionId: String
@@ -171,38 +120,6 @@ object Screen {
             val routeTemplate = buildRouteTemplate(
                 ROUTE_DESTINATION,
                 listOf(ARG_KEY_SHEET_INFO)
-            )
-        }
-    }
-
-    data class PlaylistActionSheet(
-        val playlistActionSheetInfo: PlaylistActionSheetInfo,
-    ) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(ARG_KEY_SHEET_INFO to encodeNavArg(playlistActionSheetInfo))
-    ) {
-        companion object {
-            const val ARG_KEY_SHEET_INFO = "arg-sheet-info"
-            private const val ROUTE_DESTINATION = "playlist-actions"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_SHEET_INFO)
-            )
-        }
-    }
-
-    data class ConfirmDialog(val data: ConfirmDialogData) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(ARG_KEY_DATA to encodeNavArg(data))
-    ) {
-        companion object {
-            const val ARG_KEY_DATA = "arg-key-data"
-            private const val ROUTE_DESTINATION = "dialog-confirm"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_DATA)
             )
         }
     }

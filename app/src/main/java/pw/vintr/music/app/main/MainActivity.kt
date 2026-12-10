@@ -61,16 +61,13 @@ import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.ui.tools.extension.noRippleClickable
 import pw.vintr.music.ui.feature.actionSheet.album.AlbumActionSheet
 import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionSheetInfo
-import pw.vintr.music.ui.feature.actionSheet.playlist.PlaylistActionSheet
-import pw.vintr.music.ui.feature.actionSheet.playlist.entity.PlaylistActionSheetInfo
+import pw.vintr.music.core.navigation.dialog.ConfirmDialogData
+import pw.vintr.music.core.navigation.dialog.ConfirmDialogNavigationScreen
+import pw.vintr.music.playlist.common.presentation.navigation.playlistSheetEntries
 import pw.vintr.music.ui.feature.actionSheet.track.TrackActionSheet
 import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 import pw.vintr.music.ui.feature.dialog.ConfirmDialog
-import pw.vintr.music.ui.feature.dialog.entity.ConfirmDialogData
-import pw.vintr.music.ui.feature.library.playlist.addTrack.PlaylistAddTrackScreen
-import pw.vintr.music.ui.feature.library.playlist.create.PlaylistCreateScreen
-import pw.vintr.music.ui.feature.library.playlist.edit.PlaylistEditScreen
 import pw.vintr.music.ui.feature.login.LoginScreen
 import pw.vintr.music.ui.feature.nowPlaying.manageSession.ManageSessionScreen
 import pw.vintr.music.ui.feature.register.RegisterScreen
@@ -312,32 +309,16 @@ fun Navigation(
             AlbumActionSheet(actionSheetInfo)
         }
 
-        bottomSheet(
-            Screen.PlaylistActionSheet.routeTemplate,
-            arguments = listOf(
-                navArgument(Screen.PlaylistActionSheet.ARG_KEY_SHEET_INFO) {
-                    type = serializableNavType<PlaylistActionSheetInfo>()
-                },
-            )
-        ) {
-            BackHandler { navController.navigateUp() }
-
-            val actionSheetInfo = it.arguments.getRequiredArg<PlaylistActionSheetInfo>(
-                Screen.PlaylistActionSheet.ARG_KEY_SHEET_INFO
-            )
-            PlaylistActionSheet(actionSheetInfo)
-        }
-
         extendedDialog(
-            route = Screen.ConfirmDialog.routeTemplate,
+            route = ConfirmDialogNavigationScreen.routeTemplate,
             arguments = listOf(
-                navArgument(Screen.ConfirmDialog.ARG_KEY_DATA) {
+                navArgument(ConfirmDialogNavigationScreen.ARG_KEY_DATA) {
                     type = serializableNavType<ConfirmDialogData>()
                 },
             )
         ) {
             val dialogData = it.arguments.getRequiredArg<ConfirmDialogData>(
-                Screen.ConfirmDialog.ARG_KEY_DATA
+                ConfirmDialogNavigationScreen.ARG_KEY_DATA
             )
             ConfirmDialog(data = dialogData)
         }
@@ -348,38 +329,6 @@ fun Navigation(
             ManageSessionScreen()
         }
 
-        // Playlist actions
-        bottomSheet(Screen.PlaylistCreate.route) {
-            BackHandler { navController.navigateUp() }
-            PlaylistCreateScreen()
-        }
-
-        bottomSheet(
-            Screen.PlaylistAddTrack.routeTemplate,
-            arguments = listOf(
-                navArgument(Screen.PlaylistAddTrack.ARG_KEY_TRACK_ID) {
-                    defaultValue = String.Empty
-                }
-            )
-        ) {
-            BackHandler { navController.navigateUp() }
-            val trackId = it.arguments.getStringArg(Screen.PlaylistAddTrack.ARG_KEY_TRACK_ID)
-
-            PlaylistAddTrackScreen(trackId)
-        }
-
-        bottomSheet(
-            Screen.PlaylistEdit.routeTemplate,
-            arguments = listOf(
-                navArgument(Screen.PlaylistEdit.ARG_KEY_PLAYLIST_ID) {
-                    defaultValue = String.Empty
-                }
-            )
-        ) {
-            BackHandler { navController.navigateUp() }
-            val playlistId = it.arguments.getStringArg(Screen.PlaylistEdit.ARG_KEY_PLAYLIST_ID)
-
-            PlaylistEditScreen(playlistId)
-        }
+        playlistSheetEntries()
     }
 }

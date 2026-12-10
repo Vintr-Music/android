@@ -2,12 +2,8 @@ package pw.vintr.music.app.di
 
 import org.koin.dsl.module
 import pw.vintr.music.core.domain.di.coreDomainModule
-import pw.vintr.music.core.domain.di.interactor
 import pw.vintr.music.core.domain.user.useCase.LogoutUseCase
 import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
-import pw.vintr.music.domain.playlist.interactor.PlaylistInteractor
-import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistDescriptionUseCase
-import pw.vintr.music.domain.playlist.useCase.ValidatePlaylistNameUseCase
 import pw.vintr.music.domain.server.useCase.accessControl.GetServerInviteListUseCase
 import pw.vintr.music.domain.server.useCase.accessControl.GetServerInviteQRUseCase
 import pw.vintr.music.domain.server.useCase.accessControl.GetServerMemberListUseCase
@@ -39,9 +35,4 @@ val domainModule = module {
     single { GetServerInviteListUseCase(get()) }
     single { GetServerMemberListUseCase(get()) }
     single { GetServerInviteQRUseCase() }
-
-    single { ValidatePlaylistNameUseCase() }
-    single { ValidatePlaylistDescriptionUseCase() }
-
-    interactor { PlaylistInteractor(get()) }
 }

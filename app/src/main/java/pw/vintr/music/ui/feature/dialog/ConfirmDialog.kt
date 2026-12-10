@@ -14,7 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.koin.androidx.compose.koinViewModel
 import pw.vintr.music.R
-import pw.vintr.music.ui.feature.dialog.entity.ConfirmDialogData
+import pw.vintr.music.core.navigation.dialog.ConfirmDialogData
 import pw.vintr.music.core.ui.kit.button.ButtonText
 import pw.vintr.music.core.ui.theme.Gilroy20
 import pw.vintr.music.core.ui.theme.RubikRegular14

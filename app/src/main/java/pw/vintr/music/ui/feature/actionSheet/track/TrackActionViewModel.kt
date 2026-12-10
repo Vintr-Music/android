@@ -7,10 +7,10 @@ import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.trackactionsheet.domain.model.TrackAction
-import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackActionResult
+import pw.vintr.music.trackactionsheet.presentation.entity.TrackActionResult
 import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
 import pw.vintr.music.core.navigation.navigator.NavigatorType
-import pw.vintr.music.ui.navigation.Screen
+import pw.vintr.music.playlist.addtrack.presentation.navigation.PlaylistAddTrackNavigationScreen
 
 class TrackActionViewModel(
     private val playerInteractor: PlayerInteractor,
@@ -45,7 +45,7 @@ class TrackActionViewModel(
     fun addToPlaylist(trackModel: TrackModel) {
         navigator.back(NavigatorType.Root)
         navigator.forward(
-            screen = Screen.PlaylistAddTrack(trackModel.md5),
+            screen = PlaylistAddTrackNavigationScreen(trackModel.md5),
             type = NavigatorType.Root
         )
     }

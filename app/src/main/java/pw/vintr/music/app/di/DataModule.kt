@@ -10,8 +10,6 @@ import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
 import pw.vintr.music.core.database.di.coreDatabaseModule
 import pw.vintr.music.core.network.NetworkConfig
 import pw.vintr.music.core.network.di.coreNetworkModule
-import pw.vintr.music.data.playlist.repository.PlaylistRepository
-import pw.vintr.music.data.playlist.source.PlaylistRemoteDataSource
 import pw.vintr.music.data.server.repository.ServerRepository
 import pw.vintr.music.data.server.source.ServerRemoteDataSource
 import pw.vintr.music.favorite.di.favoriteModule
@@ -53,8 +51,4 @@ val dataModule = module {
     // Server
     single { ServerRemoteDataSource(get()) }
     single { ServerRepository(get(), get()) }
-
-    // Playlist
-    single { PlaylistRemoteDataSource(get()) }
-    single { PlaylistRepository(get()) }
 }

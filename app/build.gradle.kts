@@ -95,7 +95,7 @@ dependencies {
     implementation(project(":common:favorite"))
     implementation(project(":feature:favorite:album-favorite-list:impl"))
     implementation(project(":feature:favorite:artist-favorite-list:impl"))
-    implementation(project(":feature:playlist:api"))
+    implementation(project(":feature:playlist:impl"))
     implementation(project(":feature:album-details:api"))
     implementation(project(":feature:artist-details:api"))
     implementation(project(":feature:track-action-sheet:api"))

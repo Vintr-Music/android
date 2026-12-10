@@ -10,10 +10,12 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import pw.vintr.music.core.ui.kit.resource.drawablePainter
 import pw.vintr.music.core.ui.resources.Res
 import pw.vintr.music.core.ui.resources.ic_empty_favorite
@@ -28,18 +30,44 @@ fun EmptyState(
     iconRes: Int? = null,
     text: String = String.Empty,
 ) {
+    EmptyState(
+        modifier = modifier,
+        painter = if (iconRes != null) {
+            drawablePainter(iconRes)
+        } else {
+            painterResource(Res.drawable.ic_empty_favorite)
+        },
+        text = text,
+    )
+}
+
+@Composable
+fun EmptyState(
+    modifier: Modifier = Modifier,
+    icon: DrawableResource,
+    text: String = String.Empty,
+) {
+    EmptyState(
+        modifier = modifier,
+        painter = painterResource(icon),
+        text = text,
+    )
+}
+
+@Composable
+fun EmptyState(
+    modifier: Modifier = Modifier,
+    painter: Painter,
+    text: String = String.Empty,
+) {
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Image(
-            painter = if (iconRes != null) {
-                drawablePainter(iconRes)
-            } else {
-                painterResource(Res.drawable.ic_empty_favorite)
-            },
-            contentDescription = null
+            painter = painter,
+            contentDescription = null,
         )
         Spacer(modifier = Modifier.height(28.dp))
         Text(

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_playlists">Playlists</string>
+    <string name="playlist_create">Create playlist</string>
+    <string name="playlist_empty">Your playlists will appear here</string>
+    <string name="playlist_name">Name</string>
+    <string name="playlist_name_hint">Maximum 30 characters</string>
+    <string name="playlist_description">Description</string>
+    <string name="playlist_description_hint">Not necessary</string>
+    <string name="playlist_new">New playlist</string>
+    <string name="playlist_add">Add to playlist</string>
+    <string name="playlist_delete_track_text">Are you sure you want to delete the track? It will be impossible to undo this</string>
+    <string name="playlist_delete">Delete playlist</string>
+    <string name="playlist_delete_text">Are you sure you want to delete playlist? It will be impossible to undo this</string>
+    <string name="playlist_edit">Edit playlist</string>
+    <string name="playlist_tracks_empty">Add tracks to your playlist and they will appear here</string>
+    <string name="play_next">Play next</string>
+    <string name="add_to_queue">Add to queue</string>
+    <string name="playing_time">Playing time</string>
+    <string name="tracks_count">Tracks count</string>
+    <string name="common_save">Save</string>
+    <string name="common_confirmation">Confirmation</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_cancel">Cancel</string>
+</resources>

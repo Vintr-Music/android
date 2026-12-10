@@ -13,7 +13,7 @@ import pw.vintr.music.core.domain.user.useCase.LogoutUseCase
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.ui.feature.dialog.entity.ConfirmDialogTemplate.openLogoutConfirmDialog
-import pw.vintr.music.ui.feature.dialog.entity.ConfirmResult
+import pw.vintr.music.core.navigation.dialog.ConfirmResult
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.ui.navigation.Screen
 

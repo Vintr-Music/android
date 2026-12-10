@@ -41,8 +41,7 @@ import pw.vintr.music.ui.feature.artistDetails.ArtistDetailsScreen
 import pw.vintr.music.ui.feature.artistTracks.ArtistTracksScreen
 import pw.vintr.music.ui.feature.equalizer.EqualizerScreen
 import pw.vintr.music.ui.feature.library.artist.ArtistListScreen
-import pw.vintr.music.ui.feature.library.playlist.PlaylistListScreen
-import pw.vintr.music.ui.feature.library.playlist.details.PlaylistDetailsScreen
+import pw.vintr.music.playlist.common.presentation.navigation.playlistContentEntries
 import pw.vintr.music.ui.feature.menu.MenuScreen
 import pw.vintr.music.ui.feature.settings.SettingsScreen
 import pw.vintr.music.ui.feature.root.component.NowPlayingLayout
@@ -61,7 +60,6 @@ import pw.vintr.music.favorite.albumfavoritelist.presentation.navigation.albumFa
 import pw.vintr.music.favorite.artistfavoritelist.presentation.navigation.artistFavoriteListEntry
 import pw.vintr.music.home.presentation.navigation.homeEntry
 import pw.vintr.music.library.presentation.navigation.libraryEntry
-import pw.vintr.music.playlist.presentation.navigation.PlaylistListNavigationScreen
 import pw.vintr.music.search.presentation.navigation.searchEntry
 import pw.vintr.music.ui.navigation.Screen
 
@@ -244,21 +242,8 @@ fun TabNavigation(
                 playingSessionId = playingSessionId,
             )
         }
-        composable(
-            route = Screen.PlaylistDetails.routeTemplate,
-            arguments = listOf(
-                navArgument(Screen.PlaylistDetails.ARG_KEY_PLAYLIST_ID) {
-                    defaultValue = String.Empty
-                }
-            )
-        ) {
-            val playlistId = it.arguments
-                ?.getString(Screen.PlaylistDetails.ARG_KEY_PLAYLIST_ID).orEmpty()
-
-            PlaylistDetailsScreen(playlistId = playlistId)
-        }
         composable(ArtistListNavigationScreen.route) { ArtistListScreen() }
-        composable(PlaylistListNavigationScreen.route) { PlaylistListScreen() }
+        playlistContentEntries()
         artistFavoriteListEntry()
         albumFavoriteListEntry()
     }
