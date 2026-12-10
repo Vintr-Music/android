@@ -33,6 +33,7 @@ import pw.vintr.music.library.di.libraryModule
 import pw.vintr.music.menu.di.menuModule
 import pw.vintr.music.nowplaying.common.di.nowPlayingModule
 import pw.vintr.music.playlist.common.di.playlistModule
+import pw.vintr.music.root.di.rootModule
 import pw.vintr.music.server.common.di.serverModule
 import pw.vintr.music.search.di.searchModule
 import pw.vintr.music.settings.di.settingsModule
@@ -70,6 +71,7 @@ class App : Application(), SingletonImageLoader.Factory, KoinComponent {
                     settingsModule,
                     equalizerModule,
                     confirmDialogModule,
+                    rootModule,
                 )
             )
         }

@@ -27,10 +27,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
-import pw.vintr.music.core.ui.kit.resource.drawablePainter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import pw.vintr.music.core.ui.kit.dimen.DimensDp
+import pw.vintr.music.core.ui.kit.resource.drawablePainter
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
 
 @Composable
@@ -67,6 +70,48 @@ fun AppNavBarItem(
     selectedContentColor: Color = VintrMusicExtendedTheme.colors.navBarSelected,
     unselectedContentColor: Color = VintrMusicExtendedTheme.colors.navBarUnselected,
 ) {
+    AppNavBarItem(
+        modifier = modifier,
+        selected = selected,
+        onClick = onClick,
+        painter = drawablePainter(icon),
+        interactionSource = interactionSource,
+        selectedContentColor = selectedContentColor,
+        unselectedContentColor = unselectedContentColor,
+    )
+}
+
+@Composable
+fun AppNavBarItem(
+    modifier: Modifier = Modifier,
+    selected: Boolean,
+    onClick: () -> Unit,
+    icon: DrawableResource,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    selectedContentColor: Color = VintrMusicExtendedTheme.colors.navBarSelected,
+    unselectedContentColor: Color = VintrMusicExtendedTheme.colors.navBarUnselected,
+) {
+    AppNavBarItem(
+        modifier = modifier,
+        selected = selected,
+        onClick = onClick,
+        painter = painterResource(icon),
+        interactionSource = interactionSource,
+        selectedContentColor = selectedContentColor,
+        unselectedContentColor = unselectedContentColor,
+    )
+}
+
+@Composable
+fun AppNavBarItem(
+    modifier: Modifier = Modifier,
+    selected: Boolean,
+    onClick: () -> Unit,
+    painter: Painter,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    selectedContentColor: Color = VintrMusicExtendedTheme.colors.navBarSelected,
+    unselectedContentColor: Color = VintrMusicExtendedTheme.colors.navBarUnselected,
+) {
     val ripple = ripple(bounded = true, color = selectedContentColor)
 
     Box(
@@ -88,9 +133,8 @@ fun AppNavBarItem(
             Modifier.size(24.dp),
             contentAlignment = Alignment.Center,
         ) {
-            // Icon
             Icon(
-                painter = drawablePainter(icon),
+                painter = painter,
                 contentDescription = null,
                 tint = if (selected) selectedContentColor else unselectedContentColor,
             )

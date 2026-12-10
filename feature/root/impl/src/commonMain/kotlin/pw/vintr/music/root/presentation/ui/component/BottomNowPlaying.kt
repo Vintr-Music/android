@@ -1,4 +1,4 @@
-package pw.vintr.music.ui.feature.root.component
+package pw.vintr.music.root.presentation.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

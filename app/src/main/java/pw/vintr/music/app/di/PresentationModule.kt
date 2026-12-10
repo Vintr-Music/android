@@ -8,7 +8,6 @@ import pw.vintr.music.core.navigation.di.navigationModule
 import pw.vintr.music.menu.AppVersion
 import pw.vintr.music.ui.feature.login.LoginViewModel
 import pw.vintr.music.ui.feature.register.RegisterViewModel
-import pw.vintr.music.ui.feature.root.RootViewModel
 
 val presentationModule = module {
     includes(navigationModule)
@@ -18,6 +17,4 @@ val presentationModule = module {
     viewModel { MainViewModel(get(), get(), get(), get(), get(), get(), get()) }
     viewModel { LoginViewModel(get(), get()) }
     viewModel { RegisterViewModel(get(), get()) }
-
-    viewModel { RootViewModel(get()) }
 }

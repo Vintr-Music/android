@@ -1,4 +1,4 @@
-package pw.vintr.music.ui.feature.root.component
+package pw.vintr.music.root.presentation.ui.component
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
@@ -34,7 +34,7 @@ import pw.vintr.music.nowplaying.player.presentation.navigation.nowPlayingPlayer
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun NowPlayingLayout(
+internal fun NowPlayingLayout(
     modifier: Modifier = Modifier,
     state: PlayerStateHolderModel,
     onControlClick: () -> Unit,

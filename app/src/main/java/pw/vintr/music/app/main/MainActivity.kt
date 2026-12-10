@@ -51,10 +51,11 @@ import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.ui.tools.extension.noRippleClickable
 import pw.vintr.music.nowplaying.common.presentation.navigation.nowPlayingSheetEntries
 import pw.vintr.music.playlist.common.presentation.navigation.playlistSheetEntries
+import pw.vintr.music.root.presentation.navigation.RootNavigationScreen
+import pw.vintr.music.root.presentation.navigation.rootEntry
 import pw.vintr.music.trackactionsheet.presentation.navigation.trackActionSheetEntry
 import pw.vintr.music.ui.feature.login.LoginScreen
 import pw.vintr.music.ui.feature.register.RegisterScreen
-import pw.vintr.music.ui.feature.root.RootScreen
 import pw.vintr.music.server.common.presentation.navigation.serverContentEntries
 import pw.vintr.music.server.common.presentation.navigation.serverSheetEntries
 import pw.vintr.music.server.selection.presentation.navigation.ServerSelectionNavigationScreen
@@ -108,7 +109,7 @@ class MainActivity : ComponentActivity() {
                             Navigation(
                                 navController = navController,
                                 rootScreen = when (initialState.value) {
-                                    AppInitialState.Authorized -> Screen.Root
+                                    AppInitialState.Authorized -> RootNavigationScreen
                                     AppInitialState.Login -> Screen.Login
                                     AppInitialState.ServerSelection -> ServerSelectionNavigationScreen()
                                 }
@@ -207,7 +208,7 @@ fun Navigation(
         serverContentEntries()
 
         // Root, bottom sheets, dialogs
-        composable(Screen.Root.route) { RootScreen() }
+        rootEntry()
         trackActionSheetEntry()
         albumActionSheetEntry()
         confirmDialogEntry()

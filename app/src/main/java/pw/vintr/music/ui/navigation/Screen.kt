@@ -11,8 +11,4 @@ object Screen {
     data object Register : NavigationScreen {
         override val route: String = "register"
     }
-
-    data object Root : NavigationScreen {
-        override val route: String = "root"
-    }
 }

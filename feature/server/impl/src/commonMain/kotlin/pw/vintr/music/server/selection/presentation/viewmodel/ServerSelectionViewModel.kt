@@ -16,12 +16,8 @@ import pw.vintr.music.server.common.domain.usecase.list.GetServerListUseCase
 import pw.vintr.music.server.common.domain.usecase.selection.GetSelectedServerUseCase
 import pw.vintr.music.server.common.domain.usecase.selection.SelectServerUseCase
 import pw.vintr.music.server.connectnew.presentation.navigation.ConnectNewServerNavigationScreen
-import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
+import pw.vintr.music.root.presentation.navigation.RootNavigationScreen
 import pw.vintr.music.server.connectnew.presentation.viewmodel.ConnectNewServerResult
-
-private object AppRootNavigationScreen : NavigationScreen {
-    override val route: String = "root"
-}
 
 internal class ServerSelectionViewModel(
     private val getServerListUseCase: GetServerListUseCase,
@@ -68,7 +64,7 @@ internal class ServerSelectionViewModel(
                 state.selection?.let { server ->
                     playerInteractor.destroySession()
                     selectServerUseCase.invoke(server)
-                    navigator.replaceAll(AppRootNavigationScreen, type = NavigatorType.Root)
+                    navigator.replaceAll(RootNavigationScreen, type = NavigatorType.Root)
                 }
             }
         }

@@ -1,7 +1,5 @@
-package pw.vintr.music.ui.feature.root
+package pw.vintr.music.root.presentation.ui
 
-import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
@@ -25,8 +23,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.albumdetails.presentation.navigation.albumDetailsEntry
 import pw.vintr.music.artistdetails.presentation.navigation.artistDetailsEntries
 import pw.vintr.music.artistlist.presentation.navigation.artistListEntry
@@ -39,24 +37,27 @@ import pw.vintr.music.core.ui.kit.navbar.AppNavBarItem
 import pw.vintr.music.core.ui.kit.navbar.AppNavigationBar
 import pw.vintr.music.core.ui.kit.sliding.BottomSheetScaffoldState
 import pw.vintr.music.core.ui.kit.sliding.rememberBottomSheetScaffoldState
+import pw.vintr.music.core.ui.tools.compose.PlatformBackHandler
 import pw.vintr.music.core.ui.tools.compose.StatusBarEffect
+import pw.vintr.music.equalizer.presentation.navigation.equalizerEntry
 import pw.vintr.music.favorite.albumfavoritelist.presentation.navigation.albumFavoriteListEntry
 import pw.vintr.music.favorite.artistfavoritelist.presentation.navigation.artistFavoriteListEntry
-import pw.vintr.music.equalizer.presentation.navigation.equalizerEntry
 import pw.vintr.music.home.presentation.navigation.homeEntry
 import pw.vintr.music.library.presentation.navigation.libraryEntry
 import pw.vintr.music.menu.presentation.navigation.menuEntry
 import pw.vintr.music.playlist.common.presentation.navigation.playlistContentEntries
+import pw.vintr.music.root.presentation.navigation.Tab
+import pw.vintr.music.root.presentation.ui.component.NowPlayingLayout
+import pw.vintr.music.root.presentation.viewmodel.RootViewModel
 import pw.vintr.music.search.presentation.navigation.searchEntry
 import pw.vintr.music.settings.presentation.navigation.settingsEntry
-import pw.vintr.music.ui.feature.root.component.NowPlayingLayout
 
 private const val TRANSITION_DURATION = 300
 
 @Composable
 @OptIn(ExperimentalMaterialApi::class)
-fun RootScreen(
-    viewModel: RootViewModel = koinViewModel()
+internal fun RootScreen(
+    viewModel: RootViewModel = koinViewModel(),
 ) {
     StatusBarEffect()
 
@@ -65,7 +66,6 @@ fun RootScreen(
     val playerState = viewModel.playerStateFlow.collectAsState()
     val scaffoldState = rememberBottomSheetScaffoldState()
 
-    // Restore navigator type in case of "warm start"
     LaunchedEffect(key1 = true) {
         val navBackStackEntry = navController.currentBackStackEntry
         val currentDestination = navBackStackEntry?.destination
@@ -91,7 +91,7 @@ fun RootScreen(
                 navController = navController,
                 startDestination = Tab.Home.route,
                 enterTransition = { EnterTransition.None },
-                exitTransition = { ExitTransition.None }
+                exitTransition = { ExitTransition.None },
             ) {
                 tabs.value.forEach { tab ->
                     composable(tab.route) {
@@ -116,7 +116,7 @@ fun RootScreen(
 
                     AppNavBarItem(
                         selected = isSelected,
-                        icon = tab.iconRes,
+                        icon = tab.icon,
                         onClick = {
                             if (isSelected) {
                                 viewModel.backToTabStart(tab.navigatorType)
@@ -124,17 +124,17 @@ fun RootScreen(
                                 navController.openTab(tab)
                                 viewModel.setNavigatorType(tab.navigatorType)
                             }
-                        }
+                        },
                     )
                 }
             }
-        }
+        },
     )
 }
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun TabNavigation(
+private fun TabNavigation(
     modifier: Modifier = Modifier,
     rootScreen: NavigationScreen,
     navigatorType: NavigatorType,
@@ -143,7 +143,7 @@ fun TabNavigation(
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val activity = LocalActivity.current
+    val finishApp = rememberFinishApp()
     val coroutineScope = rememberCoroutineScope()
 
     fun closeNowPlaying() {
@@ -158,12 +158,11 @@ fun TabNavigation(
             if (action is NavigatorAction.CloseNowPlaying) {
                 closeNowPlaying()
             }
-        }
+        },
     )
 
-    // Root back handler
-    BackHandler(enabled = navBackStackEntry?.destination?.route == rootScreen.route) {
-        activity?.finish()
+    PlatformBackHandler(enabled = navBackStackEntry?.destination?.route == rootScreen.route) {
+        finishApp()
     }
 
     NavHost(
@@ -171,7 +170,7 @@ fun TabNavigation(
         navController = navController,
         startDestination = rootScreen.route,
         enterTransition = { fadeIn(animationSpec = tween(TRANSITION_DURATION)) },
-        exitTransition = { fadeOut(animationSpec = tween(TRANSITION_DURATION)) }
+        exitTransition = { fadeOut(animationSpec = tween(TRANSITION_DURATION)) },
     ) {
         homeEntry()
         searchEntry()
@@ -187,8 +186,9 @@ fun TabNavigation(
         albumFavoriteListEntry()
     }
 
-    // Scaffold bottom sheet back handler
-    BackHandler(enabled = scaffoldState.bottomSheetState.isExpanded) { closeNowPlaying() }
+    PlatformBackHandler(enabled = scaffoldState.bottomSheetState.isExpanded) {
+        closeNowPlaying()
+    }
 }
 
 private fun NavController.openTab(tab: Tab) {

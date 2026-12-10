@@ -11,6 +11,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":feature:server:api"))
+            implementation(project(":feature:root:api"))
             implementation(project(":core:data"))
             implementation(project(":core:network"))
             implementation(project(":core:tools"))
