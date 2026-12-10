@@ -1,14 +1,17 @@
-package pw.vintr.music.ui.feature.library
-import pw.vintr.music.artistdetails.presentation.navigation.ArtistDetailsNavigationScreen
+package pw.vintr.music.library.presentation.viewmodel
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import pw.vintr.music.R
+import pw.vintr.music.artistdetails.presentation.navigation.ArtistDetailsNavigationScreen
+import pw.vintr.music.artistlist.presentation.navigation.ArtistListNavigationScreen
 import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.core.domain.library.useCase.GetArtistListUseCase
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.ui.navigation.Screen
+import pw.vintr.music.favorite.presentation.navigation.AlbumFavoriteListNavigationScreen
+import pw.vintr.music.favorite.presentation.navigation.ArtistFavoriteListNavigationScreen
+import pw.vintr.music.library.presentation.model.LibraryScreenData
+import pw.vintr.music.playlist.presentation.navigation.PlaylistListNavigationScreen
 
 class LibraryViewModel(
     private val getArtistListUseCase: GetArtistListUseCase,
@@ -44,37 +47,22 @@ class LibraryViewModel(
     )
 
     fun openFavoriteArtists() {
-        navigator.forward(Screen.ArtistFavoriteList)
+        navigator.forward(ArtistFavoriteListNavigationScreen)
     }
 
     fun openFavoriteAlbums() {
-        navigator.forward(Screen.AlbumFavoriteList)
+        navigator.forward(AlbumFavoriteListNavigationScreen)
     }
 
     fun openPlaylists() {
-        navigator.forward(Screen.PlaylistList)
+        navigator.forward(PlaylistListNavigationScreen)
     }
 
     fun openAllArtists() {
-        navigator.forward(Screen.ArtistList)
+        navigator.forward(ArtistListNavigationScreen)
     }
 
     fun openArtist(artist: ArtistModel) {
         navigator.forward(ArtistDetailsNavigationScreen(artist))
     }
-}
-
-data class LibraryScreenData(
-    val personalLibraryItems: List<PersonalLibraryItem> = listOf(
-        PersonalLibraryItem.ARTISTS,
-        PersonalLibraryItem.ALBUMS,
-        PersonalLibraryItem.PLAYLISTS,
-    ),
-    val artists: List<ArtistModel>,
-)
-
-enum class PersonalLibraryItem(val iconRes: Int, val titleRes: Int) {
-    ARTISTS(iconRes = R.drawable.ic_artist, R.string.library_artists),
-    ALBUMS(iconRes = R.drawable.ic_album, R.string.library_albums),
-    PLAYLISTS(iconRes = R.drawable.ic_playlist, R.string.library_playlists)
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_personal">Ваша медиатека</string>
+    <string name="library_artists">Исполнители</string>
+    <string name="library_albums">Альбомы</string>
+    <string name="library_playlists">Плейлисты</string>
+    <string name="all_artists">Все исполнители</string>
+</resources>

@@ -1,4 +1,4 @@
-package pw.vintr.music.ui.feature.library
+package pw.vintr.music.library.presentation.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,7 +16,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material3.Icon
+import androidx.compose.material.Icon
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,19 +25,27 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import org.koin.androidx.compose.koinViewModel
-import pw.vintr.music.R
-import pw.vintr.music.core.ui.kit.layout.PullRefreshLayout
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
+import pw.vintr.music.core.ui.kit.layout.PullRefreshLayout
 import pw.vintr.music.core.ui.kit.library.ArtistView
-import pw.vintr.music.core.ui.kit.menu.MenuItemIconified
+import pw.vintr.music.core.ui.kit.menu.MenuItem
+import pw.vintr.music.core.ui.resources.Res as CoreUiRes
+import pw.vintr.music.core.ui.resources.ic_artist
+import pw.vintr.music.core.ui.resources.ic_forward
+import pw.vintr.music.core.ui.resources.ic_library
 import pw.vintr.music.core.ui.theme.Gilroy12
 import pw.vintr.music.core.ui.theme.Gilroy14
 import pw.vintr.music.core.ui.theme.RubikMedium16
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
+import pw.vintr.music.feature.library.impl.resources.Res
+import pw.vintr.music.feature.library.impl.resources.all_artists
+import pw.vintr.music.feature.library.impl.resources.library_personal
+import pw.vintr.music.library.presentation.model.PersonalLibraryItem
+import pw.vintr.music.library.presentation.viewmodel.LibraryViewModel
 
 private const val MENU_ITEM_LIBRARY = "item-library"
 private const val MENU_ITEM_ALL_ARTISTS = "item-artists"
@@ -78,23 +86,25 @@ fun LibraryScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // Library title
                     item(
                         key = MENU_ITEM_LIBRARY,
                         span = { GridItemSpan(currentLineSpan = 6) }
                     ) {
-                        MenuItemIconified(
-                            modifier = Modifier
-                                .padding(vertical = 8.dp),
-                            title = stringResource(id = R.string.library_personal),
+                        MenuItem(
+                            modifier = Modifier.padding(vertical = 8.dp),
+                            title = stringResource(Res.string.library_personal),
                             titleStyle = RubikMedium16,
-                            iconRes = R.drawable.ic_library,
-                            iconSize = 20.dp,
-                            iconTint = VintrMusicExtendedTheme.colors.textRegular
+                            leading = {
+                                Icon(
+                                    modifier = Modifier.size(20.dp),
+                                    painter = painterResource(CoreUiRes.drawable.ic_library),
+                                    tint = VintrMusicExtendedTheme.colors.textRegular,
+                                    contentDescription = null,
+                                )
+                            },
                         )
                     }
 
-                    // Personal library header
                     items(
                         items = screenData.personalLibraryItems,
                         span = { GridItemSpan(currentLineSpan = 3) },
@@ -126,45 +136,49 @@ fun LibraryScreen(
                         ) {
                             Icon(
                                 modifier = Modifier.size(20.dp),
-                                painter = painterResource(id = item.iconRes),
+                                painter = painterResource(item.iconRes),
                                 tint = VintrMusicExtendedTheme.colors.textRegular,
                                 contentDescription = null
                             )
                             Text(
-                                text = stringResource(id = item.titleRes),
+                                text = stringResource(item.titleRes),
                                 style = Gilroy14,
                                 color = VintrMusicExtendedTheme.colors.textRegular,
                             )
                         }
                     }
 
-                    // All artists header
                     item(
                         key = MENU_ITEM_ALL_ARTISTS,
                         span = { GridItemSpan(currentLineSpan = 6) }
                     ) {
-                        MenuItemIconified(
+                        MenuItem(
                             modifier = Modifier
                                 .padding(top = 16.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .clickable { viewModel.openAllArtists() }
                                 .padding(vertical = 8.dp),
-                            title = stringResource(id = R.string.all_artists),
+                            title = stringResource(Res.string.all_artists),
                             titleStyle = RubikMedium16,
-                            iconRes = R.drawable.ic_artist,
-                            iconSize = 20.dp,
-                            iconTint = VintrMusicExtendedTheme.colors.textRegular,
+                            leading = {
+                                Icon(
+                                    modifier = Modifier.size(20.dp),
+                                    painter = painterResource(CoreUiRes.drawable.ic_artist),
+                                    tint = VintrMusicExtendedTheme.colors.textRegular,
+                                    contentDescription = null,
+                                )
+                            },
                             trailing = {
                                 Icon(
                                     modifier = Modifier.size(20.dp),
-                                    painter = painterResource(id = R.drawable.ic_forward),
+                                    painter = painterResource(CoreUiRes.drawable.ic_forward),
                                     tint = VintrMusicExtendedTheme.colors.textRegular,
                                     contentDescription = null
                                 )
                             }
                         )
                     }
-                    // All artists
+
                     items(
                         items = screenData.artists,
                         span = { GridItemSpan(currentLineSpan = 2) },

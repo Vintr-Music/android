@@ -75,10 +75,6 @@ object Screen {
         override val route: String = "root"
     }
 
-    data object Library : NavigationScreen {
-        override val route: String = "library"
-    }
-
     data object Menu : NavigationScreen {
         override val route: String = "menu"
     }
@@ -89,22 +85,6 @@ object Screen {
 
     data object Equalizer : NavigationScreen {
         override val route: String = "equalizer"
-    }
-
-    data object ArtistList : NavigationScreen {
-        override val route: String = "all-artists"
-    }
-
-    data object PlaylistList : NavigationScreen {
-        override val route: String = "all-playlists"
-    }
-
-    data object ArtistFavoriteList : NavigationScreen {
-        override val route: String = "favorite-artists"
-    }
-
-    data object AlbumFavoriteList : NavigationScreen {
-        override val route: String = "favorite-albums"
     }
 
     data object PlaylistCreate : NavigationScreen {

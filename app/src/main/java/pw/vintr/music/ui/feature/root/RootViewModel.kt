@@ -11,6 +11,7 @@ import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.home.presentation.navigation.HomeNavigationScreen
+import pw.vintr.music.library.presentation.navigation.LibraryNavigationScreen
 import pw.vintr.music.search.presentation.navigation.SearchNavigationScreen
 import pw.vintr.music.ui.navigation.Screen
 
@@ -44,7 +45,7 @@ sealed class Tab(
         route = "library",
         iconRes = R.drawable.ic_library_tab,
         navigatorType = TabNavigator.Library,
-        rootScreen = Screen.Library
+        rootScreen = LibraryNavigationScreen
     )
     data object Menu : Tab(
         route = "menu",

@@ -40,7 +40,6 @@ import pw.vintr.music.ui.feature.albumDetails.AlbumDetailsScreen
 import pw.vintr.music.ui.feature.artistDetails.ArtistDetailsScreen
 import pw.vintr.music.ui.feature.artistTracks.ArtistTracksScreen
 import pw.vintr.music.ui.feature.equalizer.EqualizerScreen
-import pw.vintr.music.ui.feature.library.LibraryScreen
 import pw.vintr.music.ui.feature.library.favorite.albumFavoriteList.AlbumFavoriteListScreen
 import pw.vintr.music.ui.feature.library.favorite.artistFavoriteList.ArtistFavoriteListScreen
 import pw.vintr.music.ui.feature.library.artist.ArtistListScreen
@@ -59,7 +58,12 @@ import pw.vintr.music.core.navigation.navigator.NavigatorEffect
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.core.navigation.navArgs.serializable.serializableNavType
+import pw.vintr.music.artistlist.presentation.navigation.ArtistListNavigationScreen
+import pw.vintr.music.favorite.presentation.navigation.AlbumFavoriteListNavigationScreen
+import pw.vintr.music.favorite.presentation.navigation.ArtistFavoriteListNavigationScreen
 import pw.vintr.music.home.presentation.navigation.homeEntry
+import pw.vintr.music.library.presentation.navigation.libraryEntry
+import pw.vintr.music.playlist.presentation.navigation.PlaylistListNavigationScreen
 import pw.vintr.music.search.presentation.navigation.searchEntry
 import pw.vintr.music.ui.navigation.Screen
 
@@ -187,7 +191,7 @@ fun TabNavigation(
     ) {
         homeEntry()
         searchEntry()
-        composable(Screen.Library.route) { LibraryScreen() }
+        libraryEntry()
         composable(Screen.Menu.route) { MenuScreen() }
         composable(Screen.Settings.route) { SettingsScreen() }
         composable(Screen.Equalizer.route) { EqualizerScreen() }
@@ -255,10 +259,10 @@ fun TabNavigation(
 
             PlaylistDetailsScreen(playlistId = playlistId)
         }
-        composable(Screen.ArtistList.route) { ArtistListScreen() }
-        composable(Screen.PlaylistList.route) { PlaylistListScreen() }
-        composable(Screen.ArtistFavoriteList.route) { ArtistFavoriteListScreen() }
-        composable(Screen.AlbumFavoriteList.route) { AlbumFavoriteListScreen() }
+        composable(ArtistListNavigationScreen.route) { ArtistListScreen() }
+        composable(PlaylistListNavigationScreen.route) { PlaylistListScreen() }
+        composable(ArtistFavoriteListNavigationScreen.route) { ArtistFavoriteListScreen() }
+        composable(AlbumFavoriteListNavigationScreen.route) { AlbumFavoriteListScreen() }
     }
 
     // Scaffold bottom sheet back handler
