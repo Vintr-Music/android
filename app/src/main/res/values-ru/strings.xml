@@ -45,12 +45,6 @@
     <string name="invites">Приглашения</string>
     <string name="members">Участники</string>
 
-    <string name="selected_server">Выбранный сервер</string>
-    <string name="settings">Настройки</string>
-    <string name="settings_description">Кастомизация и интеграции</string>
-    <string name="settings_speaker_notification_title">Предупреждать об использовании динамиков</string>
-    <string name="settings_speaker_notification_message">Перед воспроизведением приложение оповестит о том, что наушники не подключены</string>
-
     <string name="welcome_title_morning">Доброе утро</string>
     <string name="welcome_title_day">Добрый день</string>
     <string name="welcome_title_evening">Добрый вечер</string>
@@ -63,19 +57,8 @@
     <string name="search_albums_title">Альбомы</string>
     <string name="search_tracks_title">Треки</string>
 
-    <string name="about_title">О приложении</string>
-
-    <string name="settings_playback_section">Воспроизведение</string>
-    <string name="equalizer">Эквалайзер</string>
-    <string name="equalizer_description">Ручная настройка и пресеты</string>
-    <string name="use_equalizer">Использовать эквалайзер</string>
-    <string name="manual_tuning">Ручная настройка</string>
     <string name="visualization">Визуализация</string>
     <string name="visualization_description">Потребуется разрешение на запись аудио</string>
-
-    <string name="confirm_logout_title">Выйти из аккаунта?</string>
-    <string name="confirm_logout_description">Все настройки сохранятся</string>
-    <string name="logout">Выйти</string>
 
     <string name="headphones_not_connected_message">Нашуники не подключены, воспроизведение будет осуществляться с помощью встроенных дианмиков устройства</string>
     <string name="now_playing">Сейчас играет</string>

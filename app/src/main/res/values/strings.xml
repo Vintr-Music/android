@@ -47,12 +47,6 @@
     <string name="members">Members</string>
     <string name="member_login_template" translatable="false">\@%1s</string>
 
-    <string name="selected_server">Selected server</string>
-    <string name="settings">Settings</string>
-    <string name="settings_description">Customization and integrations</string>
-    <string name="settings_speaker_notification_title">Warn about using speakers</string>
-    <string name="settings_speaker_notification_message">Before playback, the application will notify you that the headphones are not connected</string>
-
     <string name="welcome_title_morning">Good morning</string>
     <string name="welcome_title_day">Good afternoon</string>
     <string name="welcome_title_evening">Good evening</string>
@@ -65,23 +59,10 @@
     <string name="search_albums_title">Albums</string>
     <string name="search_tracks_title">Tracks</string>
 
-    <string name="about_title">Settings</string>
-    <string name="about_description" translatable="false">Vintr Music %1s</string>
-
-    <string name="settings_playback_section">Playback</string>
-    <string name="equalizer">Equalizer</string>
-    <string name="equalizer_description">Manual tuning and presets</string>
-    <string name="use_equalizer">Use equalizer</string>
-    <string name="manual_tuning">Manual tuning</string>
-
     <string name="hz" translatable="false">Hz</string>
     <string name="khz" translatable="false">kHz</string>
     <string name="visualization">Visualization</string>
     <string name="visualization_description">Audio record permission is needed</string>
-
-    <string name="confirm_logout_title">Log out of your account?</string>
-    <string name="confirm_logout_description">All your settings will be saved</string>
-    <string name="logout">Log out</string>
 
     <string name="headphones_not_connected_message">Headphones are not connected, playback will be carried out using the device’s built-in speakers</string>
     <string name="now_playing">Now playing</string>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Settings</string>
+    <string name="settings_playback_section">Playback</string>
+    <string name="equalizer">Equalizer</string>
+    <string name="equalizer_description">Manual tuning and presets</string>
+    <string name="settings_speaker_notification_title">Warn about using speakers</string>
+    <string name="settings_speaker_notification_message">Before playback, the application will notify you that the headphones are not connected</string>
+</resources>

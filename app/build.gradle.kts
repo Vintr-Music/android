@@ -103,6 +103,9 @@ dependencies {
     implementation(project(":feature:artist-details:impl"))
     implementation(project(":feature:action-sheet:track:impl"))
     implementation(project(":feature:action-sheet:album:impl"))
+    implementation(project(":feature:menu:impl"))
+    implementation(project(":feature:settings:impl"))
+    implementation(project(":feature:equalizer:impl"))
 
     // Common Android
     implementation(libs.androidx.core.ktx)

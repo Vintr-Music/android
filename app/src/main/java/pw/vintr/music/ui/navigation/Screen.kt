@@ -15,16 +15,4 @@ object Screen {
     data object Root : NavigationScreen {
         override val route: String = "root"
     }
-
-    data object Menu : NavigationScreen {
-        override val route: String = "menu"
-    }
-
-    data object Settings : NavigationScreen {
-        override val route: String = "settings"
-    }
-
-    data object Equalizer : NavigationScreen {
-        override val route: String = "equalizer"
-    }
 }

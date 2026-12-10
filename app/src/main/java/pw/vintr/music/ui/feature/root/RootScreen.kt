@@ -42,15 +42,14 @@ import pw.vintr.music.core.ui.kit.sliding.rememberBottomSheetScaffoldState
 import pw.vintr.music.core.ui.tools.compose.StatusBarEffect
 import pw.vintr.music.favorite.albumfavoritelist.presentation.navigation.albumFavoriteListEntry
 import pw.vintr.music.favorite.artistfavoritelist.presentation.navigation.artistFavoriteListEntry
+import pw.vintr.music.equalizer.presentation.navigation.equalizerEntry
 import pw.vintr.music.home.presentation.navigation.homeEntry
 import pw.vintr.music.library.presentation.navigation.libraryEntry
+import pw.vintr.music.menu.presentation.navigation.menuEntry
 import pw.vintr.music.playlist.common.presentation.navigation.playlistContentEntries
 import pw.vintr.music.search.presentation.navigation.searchEntry
-import pw.vintr.music.ui.feature.equalizer.EqualizerScreen
-import pw.vintr.music.ui.feature.menu.MenuScreen
+import pw.vintr.music.settings.presentation.navigation.settingsEntry
 import pw.vintr.music.ui.feature.root.component.NowPlayingLayout
-import pw.vintr.music.ui.feature.settings.SettingsScreen
-import pw.vintr.music.ui.navigation.Screen
 
 private const val TRANSITION_DURATION = 300
 
@@ -177,9 +176,9 @@ fun TabNavigation(
         homeEntry()
         searchEntry()
         libraryEntry()
-        composable(Screen.Menu.route) { MenuScreen() }
-        composable(Screen.Settings.route) { SettingsScreen() }
-        composable(Screen.Equalizer.route) { EqualizerScreen() }
+        menuEntry()
+        settingsEntry()
+        equalizerEntry()
         albumDetailsEntry()
         artistDetailsEntries()
         artistListEntry()

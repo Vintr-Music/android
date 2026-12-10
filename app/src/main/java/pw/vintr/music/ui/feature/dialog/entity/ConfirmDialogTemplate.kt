@@ -10,25 +10,6 @@ import pw.vintr.music.core.navigation.navigator.NavigatorType
 
 object ConfirmDialogTemplate {
 
-    fun Navigator.openLogoutConfirmDialog(onLogout: () -> Unit): ResultListenerHandler {
-        return forwardWithResult<ConfirmResult>(
-            screen = ConfirmDialogNavigationScreen(
-                data = ConfirmDialogData.Resource(
-                    titleRes = R.string.confirm_logout_title,
-                    messageRes = R.string.confirm_logout_description,
-                    acceptTextRes = R.string.logout,
-                    declineTextRes = R.string.common_cancel,
-                ),
-            ),
-            type = NavigatorType.Root,
-            resultKey = ConfirmResult.KEY,
-        ) {
-            if (it == ConfirmResult.ACCEPT) {
-                onLogout()
-            }
-        }
-    }
-
     fun Navigator.openSpeakerPlayConfirmDialog(onPlay: () -> Unit): ResultListenerHandler {
         return forwardWithResult<ConfirmResult>(
             screen = ConfirmDialogNavigationScreen(

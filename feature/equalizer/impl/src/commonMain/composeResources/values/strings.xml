@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="equalizer">Equalizer</string>
+    <string name="use_equalizer">Use equalizer</string>
+    <string name="manual_tuning">Manual tuning</string>
+</resources>
