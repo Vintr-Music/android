@@ -1,10 +1,12 @@
 package pw.vintr.music.data.playlist.dto.record
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class PlaylistRecordCreateDto(
-    @SerializedName("playlistId")
+    @SerialName("playlistId")
     val playlistId: String,
-    @SerializedName("trackId")
-    val trackId: String
+    @SerialName("trackId")
+    val trackId: String,
 )

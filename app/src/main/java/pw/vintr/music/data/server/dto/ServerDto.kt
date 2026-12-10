@@ -1,14 +1,16 @@
 package pw.vintr.music.data.server.dto
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class ServerDto(
-    @SerializedName("_id")
+    @SerialName("_id")
     val id: String,
-    @SerializedName("name")
+    @SerialName("name")
     val name: String,
-    @SerializedName("owner")
+    @SerialName("owner")
     val owner: String,
-    @SerializedName("users")
-    val users: List<String>,
+    @SerialName("users")
+    val users: List<String> = emptyList(),
 )

@@ -1,16 +1,18 @@
 package pw.vintr.music.data.server.dto
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class ServerInviteDto(
-    @SerializedName("_id")
+    @SerialName("_id")
     val id: String,
-    @SerializedName("server")
+    @SerialName("server")
     val server: ServerDto,
-    @SerializedName("code")
+    @SerialName("code")
     val code: Int,
-    @SerializedName("isUnlimited")
+    @SerialName("isUnlimited")
     val isUnlimited: Boolean,
-    @SerializedName("expiry")
-    val expiry: String?
+    @SerialName("expiry")
+    val expiry: String? = null,
 )

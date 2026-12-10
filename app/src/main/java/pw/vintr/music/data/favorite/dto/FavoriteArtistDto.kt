@@ -1,8 +1,10 @@
 package pw.vintr.music.data.favorite.dto
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class FavoriteArtistDto(
-    @SerializedName("artist")
+    @SerialName("artist")
     val artist: String,
 )

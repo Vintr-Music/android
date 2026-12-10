@@ -1,4 +1,5 @@
 package pw.vintr.music.ui.feature.artistTracks
+import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -17,7 +18,7 @@ import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.presentation.extension.withLoaded
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
+import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.ui.navigation.Screen
 
@@ -129,7 +130,7 @@ class ArtistTracksViewModel(
 
     fun openTrackAction(track: TrackModel) {
         navigator.forward(
-            Screen.TrackActionSheet(
+            TrackActionNavigationScreen(
                 trackModel = track,
                 allowedActions = TrackAction.actionsExceptAlbumNavigate
             ),

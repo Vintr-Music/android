@@ -1,11 +1,12 @@
 package pw.vintr.music.ui.feature.actionSheet.track
+import pw.vintr.music.artistdetails.presentation.navigation.ArtistDetailsNavigationScreen
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
 import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
+import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackActionResult
 import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
 import pw.vintr.music.core.navigation.navigator.NavigatorType
@@ -23,7 +24,7 @@ class TrackActionViewModel(
 
     fun openArtist(trackModel: TrackModel) {
         navigator.closeNowPlaying()
-        navigator.forward(Screen.ArtistDetails(trackModel.metadata.artists.first()))
+        navigator.forward(ArtistDetailsNavigationScreen(trackModel.metadata.artists.first()))
         navigator.back(NavigatorType.Root)
     }
 

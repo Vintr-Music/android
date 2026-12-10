@@ -89,7 +89,10 @@ dependencies {
     implementation(project(":core:audio"))
     implementation(project(":core:tools"))
     implementation(project(":feature:home:impl"))
+    implementation(project(":feature:search:impl"))
     implementation(project(":feature:album-details:api"))
+    implementation(project(":feature:artist-details:api"))
+    implementation(project(":feature:track-action-sheet:api"))
 
     // Common Android
     implementation(libs.androidx.core.ktx)
@@ -127,7 +130,7 @@ dependencies {
     implementation(libs.ktor.client.android)
     implementation(libs.ktor.client.logging.jvm)
     implementation(libs.ktor.client.content.negotiation)
-    implementation(libs.ktor.serialization.gson)
+    implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.ktor.client.resources)
 
     // Koin

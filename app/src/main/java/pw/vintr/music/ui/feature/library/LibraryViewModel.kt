@@ -1,4 +1,5 @@
 package pw.vintr.music.ui.feature.library
+import pw.vintr.music.artistdetails.presentation.navigation.ArtistDetailsNavigationScreen
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -59,7 +60,7 @@ class LibraryViewModel(
     }
 
     fun openArtist(artist: ArtistModel) {
-        navigator.forward(Screen.ArtistDetails(artist))
+        navigator.forward(ArtistDetailsNavigationScreen(artist))
     }
 }
 

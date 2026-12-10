@@ -64,7 +64,8 @@ import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionSheetInfo
 import pw.vintr.music.ui.feature.actionSheet.playlist.PlaylistActionSheet
 import pw.vintr.music.ui.feature.actionSheet.playlist.entity.PlaylistActionSheetInfo
 import pw.vintr.music.ui.feature.actionSheet.track.TrackActionSheet
-import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
+import pw.vintr.music.trackactionsheet.domain.model.TrackAction
+import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 import pw.vintr.music.ui.feature.dialog.ConfirmDialog
 import pw.vintr.music.ui.feature.dialog.entity.ConfirmDialogData
 import pw.vintr.music.ui.feature.library.playlist.addTrack.PlaylistAddTrackScreen
@@ -271,12 +272,12 @@ fun Navigation(
         // Root, bottom sheets, dialogs
         composable(Screen.Root.route) { RootScreen() }
         bottomSheet(
-            Screen.TrackActionSheet.routeTemplate,
+            TrackActionNavigationScreen.routeTemplate,
             arguments = listOf(
-                navArgument(Screen.TrackActionSheet.ARG_KEY_TRACK) {
+                navArgument(TrackActionNavigationScreen.ARG_KEY_TRACK) {
                     type = serializableNavType<TrackModel>()
                 },
-                navArgument(Screen.TrackActionSheet.ARG_KEY_ACTIONS) {
+                navArgument(TrackActionNavigationScreen.ARG_KEY_ACTIONS) {
                     type = serializableListNavType<TrackAction>()
                 }
             )
@@ -284,10 +285,10 @@ fun Navigation(
             BackHandler { navController.navigateUp() }
 
             val trackModel = it.arguments.getRequiredArg<TrackModel>(
-                Screen.TrackActionSheet.ARG_KEY_TRACK
+                TrackActionNavigationScreen.ARG_KEY_TRACK
             )
             val allowedOptions = it.arguments.getRequiredArgList<TrackAction>(
-                Screen.TrackActionSheet.ARG_KEY_ACTIONS
+                TrackActionNavigationScreen.ARG_KEY_ACTIONS
             )
             TrackActionSheet(
                 trackModel = trackModel,

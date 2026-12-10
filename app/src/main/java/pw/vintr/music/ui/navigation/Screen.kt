@@ -5,11 +5,9 @@ import pw.vintr.music.core.navigation.screen.ScreenWithArgs
 import pw.vintr.music.core.navigation.screen.buildRouteTemplate
 import pw.vintr.music.core.navigation.navArgs.serializable.encodeNavArg
 import pw.vintr.music.core.domain.library.model.artist.ArtistModel
-import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.domain.server.model.ServerInviteModel
 import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionSheetInfo
 import pw.vintr.music.ui.feature.actionSheet.playlist.entity.PlaylistActionSheetInfo
-import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
 import pw.vintr.music.ui.feature.dialog.entity.ConfirmDialogData
 
 object Screen {
@@ -75,10 +73,6 @@ object Screen {
 
     data object Root : NavigationScreen {
         override val route: String = "root"
-    }
-
-    data object Search : NavigationScreen {
-        override val route: String = "search"
     }
 
     data object Library : NavigationScreen {
@@ -162,21 +156,6 @@ object Screen {
         }
     }
 
-    data class ArtistDetails(val artist: ArtistModel) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(ARG_KEY_ARTIST to encodeNavArg(artist))
-    ) {
-        companion object {
-            const val ARG_KEY_ARTIST = "arg-key-artist"
-            private const val ROUTE_DESTINATION = "artist-details"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_ARTIST)
-            )
-        }
-    }
-
     data class ArtistTracks(
         val artist: ArtistModel,
         val playingSessionId: String
@@ -195,31 +174,6 @@ object Screen {
             val routeTemplate = buildRouteTemplate(
                 ROUTE_DESTINATION,
                 listOf(ARG_KEY_ARTIST, ARG_KEY_PLAYING_SESSION_ID)
-            )
-        }
-    }
-
-    data class TrackActionSheet(
-        val trackModel: TrackModel,
-        val allowedActions: List<TrackAction> = listOf(
-            TrackAction.GO_TO_ALBUM,
-            TrackAction.GO_TO_ARTIST,
-        ),
-    ) : ScreenWithArgs(
-        destination = ROUTE_DESTINATION,
-        args = mapOf(
-            ARG_KEY_TRACK to encodeNavArg(trackModel),
-            ARG_KEY_ACTIONS to encodeNavArg(allowedActions),
-        )
-    ) {
-        companion object {
-            const val ARG_KEY_TRACK = "arg-track-model"
-            const val ARG_KEY_ACTIONS = "arg-actions"
-            private const val ROUTE_DESTINATION = "track-actions"
-
-            val routeTemplate = buildRouteTemplate(
-                ROUTE_DESTINATION,
-                listOf(ARG_KEY_TRACK, ARG_KEY_ACTIONS)
             )
         }
     }

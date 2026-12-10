@@ -35,6 +35,7 @@ import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.navigation.navArgs.getRequiredArg
 import pw.vintr.music.core.navigation.navArgs.getStringArg
 import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
+import pw.vintr.music.artistdetails.presentation.navigation.ArtistDetailsNavigationScreen
 import pw.vintr.music.ui.feature.albumDetails.AlbumDetailsScreen
 import pw.vintr.music.ui.feature.artistDetails.ArtistDetailsScreen
 import pw.vintr.music.ui.feature.artistTracks.ArtistTracksScreen
@@ -46,7 +47,6 @@ import pw.vintr.music.ui.feature.library.artist.ArtistListScreen
 import pw.vintr.music.ui.feature.library.playlist.PlaylistListScreen
 import pw.vintr.music.ui.feature.library.playlist.details.PlaylistDetailsScreen
 import pw.vintr.music.ui.feature.menu.MenuScreen
-import pw.vintr.music.ui.feature.search.SearchScreen
 import pw.vintr.music.ui.feature.settings.SettingsScreen
 import pw.vintr.music.ui.feature.root.component.NowPlayingLayout
 import pw.vintr.music.core.ui.kit.navbar.AppNavBarItem
@@ -60,6 +60,7 @@ import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.core.navigation.navArgs.serializable.serializableNavType
 import pw.vintr.music.home.presentation.navigation.homeEntry
+import pw.vintr.music.search.presentation.navigation.searchEntry
 import pw.vintr.music.ui.navigation.Screen
 
 private const val TRANSITION_DURATION = 300
@@ -185,7 +186,7 @@ fun TabNavigation(
         exitTransition = { fadeOut(animationSpec = tween(TRANSITION_DURATION)) }
     ) {
         homeEntry()
-        composable(Screen.Search.route) { SearchScreen() }
+        searchEntry()
         composable(Screen.Library.route) { LibraryScreen() }
         composable(Screen.Menu.route) { MenuScreen() }
         composable(Screen.Settings.route) { SettingsScreen() }
@@ -205,15 +206,15 @@ fun TabNavigation(
             AlbumDetailsScreen(album = album)
         }
         composable(
-            route = Screen.ArtistDetails.routeTemplate,
+            route = ArtistDetailsNavigationScreen.routeTemplate,
             arguments = listOf(
-                navArgument(Screen.ArtistDetails.ARG_KEY_ARTIST) {
+                navArgument(ArtistDetailsNavigationScreen.ARG_KEY_ARTIST) {
                     type = serializableNavType<ArtistModel>()
                 }
             )
         ) { entry ->
             val artist = entry.arguments.getRequiredArg<ArtistModel>(
-                Screen.ArtistDetails.ARG_KEY_ARTIST
+                ArtistDetailsNavigationScreen.ARG_KEY_ARTIST
             )
 
             ArtistDetailsScreen(artist = artist)
@@ -221,7 +222,7 @@ fun TabNavigation(
         composable(
             route = Screen.ArtistTracks.routeTemplate,
             arguments = listOf(
-                navArgument(Screen.ArtistDetails.ARG_KEY_ARTIST) {
+                navArgument(Screen.ArtistTracks.ARG_KEY_ARTIST) {
                     type = serializableNavType<ArtistModel>()
                 },
                 navArgument(Screen.ArtistTracks.ARG_KEY_PLAYING_SESSION_ID) {
@@ -230,7 +231,7 @@ fun TabNavigation(
             )
         ) { entry ->
             val artist = entry.arguments.getRequiredArg<ArtistModel>(
-                Screen.ArtistDetails.ARG_KEY_ARTIST
+                Screen.ArtistTracks.ARG_KEY_ARTIST
             )
             val playingSessionId = entry.arguments.getStringArg(
                 Screen.ArtistTracks.ARG_KEY_PLAYING_SESSION_ID

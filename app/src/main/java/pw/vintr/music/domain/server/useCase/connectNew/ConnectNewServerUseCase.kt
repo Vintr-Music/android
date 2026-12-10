@@ -1,6 +1,6 @@
 package pw.vintr.music.domain.server.useCase.connectNew
 
-import com.google.gson.Gson
+import kotlinx.serialization.json.Json
 import pw.vintr.music.data.server.dto.ConnectNewServerRequestDto
 import pw.vintr.music.data.server.repository.ServerRepository
 import pw.vintr.music.domain.server.model.ServerModel
@@ -22,8 +22,7 @@ class ConnectNewServerUseCase(
     }
 
     suspend operator fun invoke(qrData: String): ServerModel {
-        val decodedData = Gson()
-            .fromJson(qrData, ConnectNewServerRequestDto::class.java)
+        val decodedData = Json.decodeFromString<ConnectNewServerRequestDto>(qrData)
 
         return serverRepository
             .connectNewServer(decodedData)

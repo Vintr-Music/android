@@ -11,32 +11,11 @@
 -dontwarn org.slf4j.impl.StaticMDCBinder
 -dontwarn org.slf4j.impl.StaticMarkerBinder
 
-# Gson — Signature is required for generic types like PageDto<TrackDto>
+# kotlinx.serialization
 -keepattributes Signature
 -keepattributes *Annotation*
 -keepattributes EnclosingMethod
 -keepattributes InnerClasses
-
--keep class com.google.gson.** { *; }
--keep class * implements com.google.gson.TypeAdapter
--keep class * implements com.google.gson.TypeAdapterFactory
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
--keep class com.google.gson.reflect.TypeToken { *; }
--keep class * extends com.google.gson.reflect.TypeToken
-
-# Keep @SerializedName fields (and their declaring classes)
--keepclassmembers,allowobfuscation class * {
-  @com.google.gson.annotations.SerializedName <fields>;
-}
-
-# PageDto has no @SerializedName — R8 was stripping data/count (Gson uses reflection).
-# Keep all network/DTO models that Gson binds reflectively.
--keep class pw.vintr.music.core.data.pagination.PageDto { <fields>; }
--keep class pw.vintr.music.core.data.**Dto { <fields>; }
--keep class pw.vintr.music.core.data.**.**Dto { <fields>; }
--keep class pw.vintr.music.data.**.**Dto { <fields>; }
--keep class pw.vintr.music.data.**Dto { <fields>; }
 
 # Kotlin / R8
 -keep class kotlin.** { *; }

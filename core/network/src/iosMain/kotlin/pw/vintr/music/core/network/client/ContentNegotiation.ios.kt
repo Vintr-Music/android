@@ -11,6 +11,7 @@ actual fun HttpClientConfig<*>.installContentNegotiation() {
             Json {
                 ignoreUnknownKeys = true
                 isLenient = true
+                encodeDefaults = true
             }
         )
     }

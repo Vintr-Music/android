@@ -1,4 +1,5 @@
 package pw.vintr.music.ui.feature.library.playlist.details
+import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -23,7 +24,7 @@ import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.ui.feature.actionSheet.playlist.entity.PlaylistAction
 import pw.vintr.music.ui.feature.actionSheet.playlist.entity.PlaylistActionResult
 import pw.vintr.music.ui.feature.actionSheet.playlist.entity.PlaylistActionSheetInfo
-import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
+import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackActionResult
 import pw.vintr.music.ui.feature.dialog.entity.ConfirmDialogTemplate.openDeletePlaylistConfirmDialog
 import pw.vintr.music.ui.feature.dialog.entity.ConfirmDialogTemplate.openDeleteTrackConfirmDialog
@@ -156,7 +157,7 @@ class PlaylistDetailsViewModel(
     fun openTrackAction(record: PlaylistRecordModel) {
         handleResult(TrackActionResult.KEY) {
             navigator.forwardWithResult<TrackActionResult>(
-                screen = Screen.TrackActionSheet(
+                screen = TrackActionNavigationScreen(
                     trackModel = record.track,
                     allowedActions = listOf(
                         TrackAction.GO_TO_ALBUM,

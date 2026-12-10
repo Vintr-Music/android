@@ -7,6 +7,7 @@ plugins {
 
 compose.resources {
     packageOfResClass = "pw.vintr.music.core.domain.resources"
+    publicResClass = true
 }
 
 kotlin {

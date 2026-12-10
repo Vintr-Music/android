@@ -1,4 +1,5 @@
 package pw.vintr.music.ui.feature.nowPlaying
+import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,7 +13,7 @@ import pw.vintr.music.core.audio.player.domain.model.config.PlayerShuffleMode
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerProgressModel
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
 import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
+import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.ui.navigation.Screen
 
@@ -115,7 +116,7 @@ class NowPlayingViewModel(
 
     fun openTrackAction(trackModel: TrackModel) {
         navigator.forward(
-            screen = Screen.TrackActionSheet(
+            screen = TrackActionNavigationScreen(
                 trackModel = trackModel,
                 allowedActions = listOf(
                     TrackAction.GO_TO_ALBUM,

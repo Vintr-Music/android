@@ -29,6 +29,7 @@ import pw.vintr.music.core.ui.theme.Gilroy11
 import pw.vintr.music.core.ui.theme.Gilroy24
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
 import pw.vintr.music.core.ui.resources.Res as CoreUiRes
+import pw.vintr.music.core.ui.resources.ic_shuffle
 import pw.vintr.music.feature.home.impl.resources.Res
 import pw.vintr.music.feature.home.impl.resources.music_flow_shuffle
 import pw.vintr.music.feature.home.impl.resources.music_flow_title

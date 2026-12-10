@@ -27,7 +27,6 @@ import pw.vintr.music.ui.feature.nowPlaying.NowPlayingViewModel
 import pw.vintr.music.ui.feature.nowPlaying.manageSession.ManageSessionViewModel
 import pw.vintr.music.ui.feature.register.RegisterViewModel
 import pw.vintr.music.ui.feature.root.RootViewModel
-import pw.vintr.music.ui.feature.search.SearchViewModel
 import pw.vintr.music.ui.feature.server.accessControl.ServerAccessControlViewModel
 import pw.vintr.music.ui.feature.server.accessControl.invite.ServerInviteListViewModel
 import pw.vintr.music.ui.feature.server.accessControl.invite.details.ServerInviteDetailsViewModel
@@ -66,7 +65,6 @@ val presentationModule = module {
     }
 
     viewModel { RootViewModel(get()) }
-    viewModel { SearchViewModel(get(), get(), get()) }
     viewModel { LibraryViewModel(get()) }
     viewModel { ArtistListViewModel(get()) }
     viewModel { PlaylistListViewModel(get()) }

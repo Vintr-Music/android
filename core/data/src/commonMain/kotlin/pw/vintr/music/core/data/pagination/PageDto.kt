@@ -1,10 +1,12 @@
 package pw.vintr.music.core.data.pagination
 
-/**
- * Gson binds [data]/[count] by field name. Keep those names in release via ProGuard
- * (`PageDto` has no `@SerializedName` because this type lives in commonMain).
- */
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class PageDto<T>(
-    val data: List<T>,
-    val count: Int,
+    @SerialName("data")
+    val data: List<T> = emptyList(),
+    @SerialName("count")
+    val count: Int = 0,
 )

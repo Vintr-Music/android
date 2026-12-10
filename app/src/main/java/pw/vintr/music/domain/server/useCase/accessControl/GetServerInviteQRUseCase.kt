@@ -2,10 +2,11 @@ package pw.vintr.music.domain.server.useCase.accessControl
 
 import android.graphics.Bitmap
 import android.graphics.Color
-import com.google.gson.Gson
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.Dimension
 import com.google.zxing.qrcode.QRCodeWriter
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import pw.vintr.music.data.server.dto.ConnectNewServerRequestDto
 import pw.vintr.music.domain.server.model.ServerInviteModel
 import kotlin.coroutines.resume
@@ -19,7 +20,7 @@ class GetServerInviteQRUseCase {
         inviteModel: ServerInviteModel,
         dimension: Dimension = Dimension(1000, 1000)
     ): Bitmap = suspendCoroutine {
-        val inviteJson = Gson().toJson(
+        val inviteJson = Json.encodeToString(
             ConnectNewServerRequestDto(
                 serverName = inviteModel.server.name,
                 code = inviteModel.code.toString(),

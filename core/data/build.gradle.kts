@@ -1,5 +1,6 @@
 plugins {
     id("vintr.kmp.library")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -13,10 +14,8 @@ kotlin {
             implementation(project(":core:database"))
             implementation(project(":core:tools"))
             implementation(libs.koin.core)
-        }
-        androidMain.dependencies {
             implementation(libs.ktor.client.core)
-            implementation(libs.ktor.serialization.gson)
+            implementation(libs.kotlinx.serialization.json)
         }
     }
 }

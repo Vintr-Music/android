@@ -1,4 +1,5 @@
 package pw.vintr.music.ui.feature.library.favorite.artistFavoriteList
+import pw.vintr.music.artistdetails.presentation.navigation.ArtistDetailsNavigationScreen
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.mapLatest
@@ -32,6 +33,6 @@ class ArtistFavoriteListViewModel(
     }
 
     fun onArtistClick(artist: ArtistModel) {
-        navigator.forward(Screen.ArtistDetails(artist))
+        navigator.forward(ArtistDetailsNavigationScreen(artist))
     }
 }

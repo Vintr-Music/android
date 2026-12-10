@@ -16,6 +16,7 @@ compose.resources {
         .replace(':', '.')
         .replace('-', '.')
     packageOfResClass = "pw.vintr.music.$modulePackage.resources"
+    publicResClass = true
 }
 
 extensions.configure<KotlinMultiplatformExtension>("kotlin") {

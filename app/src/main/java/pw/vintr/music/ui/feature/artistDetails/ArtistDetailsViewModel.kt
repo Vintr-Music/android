@@ -1,4 +1,5 @@
 package pw.vintr.music.ui.feature.artistDetails
+import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -22,7 +23,7 @@ import pw.vintr.music.core.presentation.extension.updateLoaded
 import pw.vintr.music.core.presentation.extension.withLoaded
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
+import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.ui.navigation.Screen
@@ -159,7 +160,7 @@ class ArtistDetailsViewModel(
 
     fun openTrackAction(track: TrackModel) {
         navigator.forward(
-            Screen.TrackActionSheet(
+            TrackActionNavigationScreen(
                 trackModel = track,
                 allowedActions = TrackAction.actionsExceptAlbumNavigate
             ),

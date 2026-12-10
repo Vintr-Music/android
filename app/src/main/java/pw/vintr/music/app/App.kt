@@ -21,6 +21,7 @@ import pw.vintr.music.app.di.dataModule
 import pw.vintr.music.app.di.domainModule
 import pw.vintr.music.app.di.presentationModule
 import pw.vintr.music.home.di.homeModule
+import pw.vintr.music.search.di.searchModule
 
 class App : Application(), SingletonImageLoader.Factory, KoinComponent {
 
@@ -31,7 +32,7 @@ class App : Application(), SingletonImageLoader.Factory, KoinComponent {
         GlobalContext.startKoin {
             androidLogger()
             androidContext(this@App)
-            modules(listOf(dataModule, domainModule, presentationModule, audioAppModule, homeModule))
+            modules(listOf(dataModule, domainModule, presentationModule, audioAppModule, homeModule, searchModule))
         }
 
         // App Metrica activate

@@ -2,6 +2,9 @@
 <resources>
     <string name="common_data_error">Error data loading</string>
     <string name="common_retry">Retry</string>
+    <string name="artists_title">Artists</string>
+    <string name="albums_title">Albums</string>
+    <string name="tracks_title">Tracks</string>
     <string name="hz">Hz</string>
     <string name="khz">kHz</string>
 </resources>

@@ -30,7 +30,9 @@ import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.ui.tools.compose.ColumnItems
 import pw.vintr.music.core.ui.kit.modifier.dialogContainer
 import pw.vintr.music.tools.extension.toStringRes
-import pw.vintr.music.ui.feature.actionSheet.track.entity.TrackAction
+import pw.vintr.music.trackactionsheet.domain.model.TrackAction
+import pw.vintr.music.ui.feature.actionSheet.track.entity.iconRes
+import pw.vintr.music.ui.feature.actionSheet.track.entity.titleRes
 import pw.vintr.music.core.ui.kit.common.ActionSheetInfoParam
 import pw.vintr.music.core.ui.kit.menu.MenuItemIconified
 import pw.vintr.music.core.ui.kit.modifier.artworkContainer

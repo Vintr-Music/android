@@ -24,8 +24,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
 import pw.vintr.music.core.ui.kit.resource.drawablePainter
 import pw.vintr.music.core.ui.resources.Res
@@ -45,6 +48,7 @@ fun AppTextField(
     hint: String = String.Empty,
     label: String = String.Empty,
     leadingIconRes: Int? = null,
+    leadingIcon: DrawableResource? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     singleLine: Boolean = true,
     enabled: Boolean = true,
@@ -54,6 +58,12 @@ fun AppTextField(
     actionOnDone: ((String) -> Unit)? = null,
     visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
+    val leadingPainter: Painter? = when {
+        leadingIcon != null -> painterResource(leadingIcon)
+        leadingIconRes != null -> drawablePainter(leadingIconRes)
+        else -> null
+    }
+
     val localFocusManager = LocalFocusManager.current
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -106,10 +116,10 @@ fun AppTextField(
                     modifier = Modifier.padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    leadingIconRes?.let { res ->
+                    leadingPainter?.let { painter ->
                         Icon(
                             modifier = Modifier.size(20.dp),
-                            painter = drawablePainter(res),
+                            painter = painter,
                             tint = LocalVintrColors.current.textFieldHint,
                             contentDescription = null
                         )
