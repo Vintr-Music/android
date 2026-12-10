@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_confirm">Confirm</string>
+    <string name="select_server">Select server</string>
+    <string name="add_new_server">Add new server</string>
+    <string name="add_server">Add server</string>
+    <string name="servers">Servers</string>
+    <string name="point_camera_at_qr">Point your camera at the QR code</string>
+    <string name="select_qr_image">Select image with QR code</string>
+    <string name="qr_not_found_in_image">No QR code found in the selected image</string>
+    <string name="server_make_connection">Connect</string>
+    <string name="server_name_title">Server name</string>
+    <string name="server_name_hint">Max 32 symbols</string>
+    <string name="invite_code_title">Invite code</string>
+    <string name="invite_code_hint">8 numbers</string>
+    <string name="server_add_by_qr">Scan QR</string>
+    <string name="server_add_by_manual">Enter manual</string>
+    <string name="access_control">Access control</string>
+    <string name="invite_unlimited">Unlimited invitation</string>
+    <string name="invite_one_time">One-time invitation</string>
+    <string name="invite_code">Code: %1$s</string>
+    <string name="invite_no_expiration">Valid indefinitely</string>
+    <string name="invite_until">Valid until: %1$s</string>
+    <string name="invites">Invites</string>
+    <string name="members">Members</string>
+    <string name="member_login_template" translatable="false">\@%1$s</string>
+    <string name="selected_server">Selected server</string>
+</resources>

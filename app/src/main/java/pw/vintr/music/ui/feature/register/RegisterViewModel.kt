@@ -9,6 +9,7 @@ import pw.vintr.music.core.domain.alert.model.CommonError
 import pw.vintr.music.core.domain.user.useCase.RegisterUseCase
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.presentation.base.BaseViewModel
+import pw.vintr.music.server.selection.presentation.navigation.ServerSelectionNavigationScreen
 import pw.vintr.music.ui.navigation.Screen
 
 class RegisterViewModel(
@@ -60,7 +61,7 @@ class RegisterViewModel(
     }
 
     private fun openSelectServer() {
-        navigator.replaceAll(Screen.SelectServer())
+        navigator.replaceAll(ServerSelectionNavigationScreen())
     }
 }
 

@@ -9,6 +9,7 @@ import pw.vintr.music.core.domain.alert.model.LoginError
 import pw.vintr.music.core.domain.user.useCase.AuthorizeUseCase
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.presentation.base.BaseViewModel
+import pw.vintr.music.server.selection.presentation.navigation.ServerSelectionNavigationScreen
 import pw.vintr.music.ui.navigation.Screen
 
 class LoginViewModel(
@@ -56,7 +57,7 @@ class LoginViewModel(
     }
 
     private fun openSelectServer() {
-        navigator.replaceAll(Screen.SelectServer())
+        navigator.replaceAll(ServerSelectionNavigationScreen())
     }
 }
 

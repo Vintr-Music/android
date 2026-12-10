@@ -5,8 +5,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
-import pw.vintr.music.domain.server.model.ServerModel
-import pw.vintr.music.domain.server.useCase.selection.GetSelectedServerUseCase
+import pw.vintr.music.server.accesscontrol.presentation.navigation.ServerAccessControlNavigationScreen
+import pw.vintr.music.server.common.domain.model.ServerModel
+import pw.vintr.music.server.common.domain.usecase.selection.GetSelectedServerUseCase
+import pw.vintr.music.server.selection.presentation.navigation.ServerSelectionNavigationScreen
 import pw.vintr.music.core.domain.user.model.UserModel
 import pw.vintr.music.core.domain.user.useCase.GetProfileUseCase
 import pw.vintr.music.core.domain.user.useCase.LogoutUseCase
@@ -48,12 +50,12 @@ class MenuViewModel(
 
     fun openServerSelection() {
         navigator.switchNavigatorType(NavigatorType.Root)
-        navigator.forward(Screen.SelectServer(usePrimaryMountToolbar = false))
+        navigator.forward(ServerSelectionNavigationScreen(usePrimaryMountToolbar = false))
     }
 
     fun openAccessControl(server: ServerModel) {
         navigator.switchNavigatorType(NavigatorType.Root)
-        navigator.forward(Screen.ServerAccessControl(server.id))
+        navigator.forward(ServerAccessControlNavigationScreen(server.id))
     }
 
     fun openSettings() {

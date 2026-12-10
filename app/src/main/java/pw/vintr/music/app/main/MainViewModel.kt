@@ -9,7 +9,7 @@ import pw.vintr.music.core.domain.alert.interactor.AlertInteractor
 import pw.vintr.music.core.domain.alert.model.AlertState
 import pw.vintr.music.core.domain.primaryLoader.PrimaryLoaderInteractor
 import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
-import pw.vintr.music.domain.server.useCase.selection.GetIsServerSelectedUseCase
+import pw.vintr.music.server.common.domain.usecase.selection.GetIsServerSelectedUseCase
 import pw.vintr.music.core.domain.user.useCase.GetAuthorizeStateUseCase
 import pw.vintr.music.core.audio.visualizer.domain.interactor.VisualizerInteractor
 import pw.vintr.music.core.presentation.base.BaseViewModel

@@ -43,10 +43,8 @@ import pw.vintr.music.core.navigation.navigator.Navigator
 import pw.vintr.music.core.navigation.navigator.NavigatorEffect
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
-import pw.vintr.music.core.navigation.navArgs.getBooleanArg
 import pw.vintr.music.core.navigation.navArgs.getRequiredArg
 import pw.vintr.music.core.navigation.navArgs.getRequiredArgList
-import pw.vintr.music.core.navigation.navArgs.getStringArg
 import pw.vintr.music.core.navigation.navArgs.serializable.serializableListNavType
 import pw.vintr.music.core.navigation.navArgs.serializable.serializableNavType
 import pw.vintr.music.core.navigation.navGraph.bottomSheet
@@ -56,7 +54,6 @@ import pw.vintr.music.core.ui.kit.alert.Alert
 import pw.vintr.music.core.ui.theme.Bee1
 import pw.vintr.music.core.ui.theme.VintrMusicTheme
 import pw.vintr.music.core.domain.library.model.track.TrackModel
-import pw.vintr.music.domain.server.model.ServerInviteModel
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.ui.tools.extension.noRippleClickable
 import pw.vintr.music.albumactionsheet.presentation.entity.AlbumActionSheetInfo
@@ -73,10 +70,9 @@ import pw.vintr.music.ui.feature.dialog.ConfirmDialog
 import pw.vintr.music.ui.feature.login.LoginScreen
 import pw.vintr.music.ui.feature.register.RegisterScreen
 import pw.vintr.music.ui.feature.root.RootScreen
-import pw.vintr.music.ui.feature.server.accessControl.ServerAccessControlScreen
-import pw.vintr.music.ui.feature.server.accessControl.invite.details.ServerInviteDetailsBottomSheet
-import pw.vintr.music.ui.feature.server.selection.ServerSelectionScreen
-import pw.vintr.music.ui.feature.server.selection.connectNew.ConnectNewServerScreen
+import pw.vintr.music.server.common.presentation.navigation.serverContentEntries
+import pw.vintr.music.server.common.presentation.navigation.serverSheetEntries
+import pw.vintr.music.server.selection.presentation.navigation.ServerSelectionNavigationScreen
 import pw.vintr.music.ui.navigation.Screen
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -129,7 +125,7 @@ class MainActivity : ComponentActivity() {
                                 rootScreen = when (initialState.value) {
                                     AppInitialState.Authorized -> Screen.Root
                                     AppInitialState.Login -> Screen.Login
-                                    AppInitialState.ServerSelection -> Screen.SelectServer()
+                                    AppInitialState.ServerSelection -> ServerSelectionNavigationScreen()
                                 }
                             )
                         }
@@ -223,49 +219,7 @@ fun Navigation(
         // Login flow
         composable(Screen.Login.route) { LoginScreen() }
         composable(Screen.Register.route) { RegisterScreen() }
-        composable(
-            Screen.SelectServer.routeTemplate,
-            arguments = listOf(
-                navArgument(Screen.SelectServer.ARG_IS_INITIALIZE_MODE) { defaultValue = true }
-            )
-        ) {
-            val isInitializeMode = it.arguments.getBooleanArg(
-                Screen.SelectServer.ARG_IS_INITIALIZE_MODE,
-                default = true
-            )
-
-            ServerSelectionScreen(isInitializeMode = isInitializeMode)
-        }
-
-        // Server flow
-        composable(Screen.ConnectNewServer.route) { ConnectNewServerScreen() }
-        composable(
-            Screen.ServerAccessControl.routeTemplate,
-            arguments = listOf(
-                navArgument(Screen.ServerAccessControl.ARG_KEY_SERVER_ID) {
-                    defaultValue = String.Empty
-                }
-            )
-        ) {
-            val serverId = it.arguments.getStringArg(Screen.ServerAccessControl.ARG_KEY_SERVER_ID)
-
-            ServerAccessControlScreen(serverId = serverId)
-        }
-        bottomSheet(
-            Screen.ServerInviteDetails.routeTemplate,
-            arguments = listOf(
-                navArgument(Screen.ServerInviteDetails.ARG_KEY_SERVER_INVITE) {
-                    type = serializableNavType<ServerInviteModel>()
-                }
-            )
-        ) {
-            BackHandler { navController.navigateUp() }
-
-            val invite = it.arguments.getRequiredArg<ServerInviteModel>(
-                Screen.ServerInviteDetails.ARG_KEY_SERVER_INVITE,
-            )
-            ServerInviteDetailsBottomSheet(invite = invite)
-        }
+        serverContentEntries()
 
         // Root, bottom sheets, dialogs
         composable(Screen.Root.route) { RootScreen() }
@@ -326,5 +280,6 @@ fun Navigation(
 
         nowPlayingSheetEntries()
         playlistSheetEntries()
+        serverSheetEntries()
     }
 }

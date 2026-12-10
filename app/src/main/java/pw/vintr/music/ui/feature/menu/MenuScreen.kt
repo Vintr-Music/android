@@ -33,7 +33,7 @@ import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
 import pw.vintr.music.core.ui.kit.menu.MenuItemIconified
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.modifier.cardContainer
-import pw.vintr.music.ui.feature.server.component.ServerItem
+import pw.vintr.music.server.common.presentation.ui.component.ServerItem
 import pw.vintr.music.core.ui.theme.Bee0
 import pw.vintr.music.core.ui.theme.Gilroy16
 import pw.vintr.music.core.ui.theme.Gilroy32

@@ -97,6 +97,7 @@ dependencies {
     implementation(project(":feature:favorite:album-favorite-list:impl"))
     implementation(project(":feature:favorite:artist-favorite-list:impl"))
     implementation(project(":feature:playlist:impl"))
+    implementation(project(":feature:server:impl"))
     implementation(project(":feature:now-playing:impl"))
     implementation(project(":feature:album-details:impl"))
     implementation(project(":feature:artist-details:impl"))
@@ -156,15 +157,6 @@ dependencies {
     implementation(libs.media3.datasource.okhttp)
 
     implementation(libs.kotlinx.coroutines.core)
-
-    // Camera X
-    implementation(libs.camera.core)
-    implementation(libs.camera.camera2)
-    implementation(libs.camera.view)
-    implementation(libs.camera.lifecycle)
-
-    // ZXing Scanner
-    implementation(libs.zxing.core)
 
     // Metrica
     implementation(libs.appmetrica.analytics)

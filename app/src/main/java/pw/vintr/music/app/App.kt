@@ -29,6 +29,7 @@ import pw.vintr.music.home.di.homeModule
 import pw.vintr.music.library.di.libraryModule
 import pw.vintr.music.nowplaying.common.di.nowPlayingModule
 import pw.vintr.music.playlist.common.di.playlistModule
+import pw.vintr.music.server.common.di.serverModule
 import pw.vintr.music.search.di.searchModule
 
 class App : Application(), SingletonImageLoader.Factory, KoinComponent {
@@ -50,6 +51,7 @@ class App : Application(), SingletonImageLoader.Factory, KoinComponent {
                     searchModule,
                     libraryModule,
                     playlistModule,
+                    serverModule,
                     nowPlayingModule,
                     artistListModule,
                     albumDetailsModule,
