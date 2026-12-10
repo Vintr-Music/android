@@ -13,4 +13,4 @@ keystore.properties
 .kotlin/
 /.kotlin/errors
 /.kotlin/sessions
-/app/release/
+/android-app/release/

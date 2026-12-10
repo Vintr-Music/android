@@ -17,7 +17,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "VintrMusic"
 
-include("app")
+include("android-app")
 include("core:ui")
 include("core:navigation")
 include("core:domain")
