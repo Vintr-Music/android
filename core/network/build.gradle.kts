@@ -20,7 +20,9 @@ kotlin {
             implementation(libs.ktor.client.android)
         }
         jvmMain.dependencies {
-            implementation(libs.ktor.client.java)
+            // OkHttp: avoids JDK HttpClient Expect:100-continue EOF and CIO intermittent 404s
+            // against Express with connection: close under concurrent requests.
+            implementation(libs.ktor.client.okhttp)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)

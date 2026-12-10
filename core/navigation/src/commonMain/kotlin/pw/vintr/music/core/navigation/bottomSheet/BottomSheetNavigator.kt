@@ -60,10 +60,14 @@ class BottomSheetNavigatorSheetState(private val sheetState: ModalBottomSheetSta
  *
  * Vendored/adapted for Compose Multiplatform — platform instances are created via
  * [createBottomSheetNavigator].
+ *
+ * Name is passed to [Navigator] explicitly: on non-Android targets `@Navigator.Name` is
+ * ignored and the default would be the class simple name with a "Navigator" suffix stripped
+ * (e.g. `JvmBottomSheet`), which breaks [bottomSheet] lookups by [NAME].
  */
 abstract class BottomSheetNavigator(
-    val sheetState: ModalBottomSheetState
-) : Navigator<BottomSheetNavigator.Destination>() {
+    val sheetState: ModalBottomSheetState,
+) : Navigator<BottomSheetNavigator.Destination>(NAME) {
 
     companion object {
         const val NAME = "BottomSheetNavigator"

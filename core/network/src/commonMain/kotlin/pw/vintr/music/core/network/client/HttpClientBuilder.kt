@@ -2,6 +2,7 @@ package pw.vintr.music.core.network.client
 
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.DefaultRequest
+import io.ktor.client.plugins.HttpRequestRetry
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
@@ -12,17 +13,28 @@ import io.ktor.http.HttpHeaders
 import pw.vintr.music.core.data.server.source.ServerPreferencesDataSource
 import pw.vintr.music.core.data.user.source.UserPreferencesDataSource
 import pw.vintr.music.core.network.NetworkConfig
+import pw.vintr.music.core.network.engine.HttpClientEngineSetup
+import pw.vintr.music.core.network.engine.NoOpHttpClientEngineSetup
 import pw.vintr.music.core.network.engine.platformHttpClientEngineFactory
 
 class HttpClientBuilder(
     private val userPreferencesDataSource: UserPreferencesDataSource,
     private val serverPreferencesDataSource: ServerPreferencesDataSource,
+    private val engineSetup: HttpClientEngineSetup = NoOpHttpClientEngineSetup,
 ) {
 
     fun build(): HttpClient = HttpClient(platformHttpClientEngineFactory()) {
+        engineSetup.apply(this)
+
         expectSuccess = true
 
         installContentNegotiation()
+
+        install(HttpRequestRetry) {
+            retryOnServerErrors(maxRetries = 2)
+            retryOnException(maxRetries = 2, retryOnTimeout = true)
+            exponentialDelay()
+        }
 
         install(Logging) {
             logger = object : Logger {

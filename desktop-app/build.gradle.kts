@@ -17,6 +17,7 @@ kotlin {
             implementation(compose.material3)
             implementation(compose.ui)
             implementation(project(":feature:app"))
+            implementation(libs.kotlinx.coroutines.swing)
         }
     }
 }

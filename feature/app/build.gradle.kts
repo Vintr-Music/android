@@ -51,8 +51,10 @@ kotlin {
             implementation(libs.accompanist.permissions)
         }
         jvmMain.dependencies {
-            implementation(libs.coil.network.ktor3)
-            implementation(libs.ktor.client.java)
+            implementation(libs.coil.network.okhttp)
+            implementation(libs.ktor.client.okhttp)
+            // Registers Dispatchers.Main for BaseInteractor / BaseViewModel on desktop.
+            implementation(libs.kotlinx.coroutines.swing)
         }
         iosMain.dependencies {
             implementation(libs.coil.network.ktor3)
