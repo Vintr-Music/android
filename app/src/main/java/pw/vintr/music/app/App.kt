@@ -23,6 +23,7 @@ import pw.vintr.music.app.di.presentationModule
 import pw.vintr.music.albumdetails.di.albumDetailsModule
 import pw.vintr.music.artistdetails.di.artistDetailsModule
 import pw.vintr.music.artistlist.di.artistListModule
+import pw.vintr.music.albumactionsheet.di.albumActionSheetModule
 import pw.vintr.music.favorite.albumfavoritelist.di.albumFavoriteListModule
 import pw.vintr.music.favorite.artistfavoritelist.di.artistFavoriteListModule
 import pw.vintr.music.home.di.homeModule
@@ -31,6 +32,7 @@ import pw.vintr.music.nowplaying.common.di.nowPlayingModule
 import pw.vintr.music.playlist.common.di.playlistModule
 import pw.vintr.music.server.common.di.serverModule
 import pw.vintr.music.search.di.searchModule
+import pw.vintr.music.trackactionsheet.di.trackActionSheetModule
 
 class App : Application(), SingletonImageLoader.Factory, KoinComponent {
 
@@ -58,6 +60,8 @@ class App : Application(), SingletonImageLoader.Factory, KoinComponent {
                     artistDetailsModule,
                     albumFavoriteListModule,
                     artistFavoriteListModule,
+                    trackActionSheetModule,
+                    albumActionSheetModule,
                 )
             )
         }

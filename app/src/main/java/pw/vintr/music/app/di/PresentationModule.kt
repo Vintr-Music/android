@@ -4,8 +4,6 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import pw.vintr.music.app.main.MainViewModel
 import pw.vintr.music.core.navigation.di.navigationModule
-import pw.vintr.music.ui.feature.actionSheet.album.AlbumActionViewModel
-import pw.vintr.music.ui.feature.actionSheet.track.TrackActionViewModel
 import pw.vintr.music.ui.feature.dialog.ConfirmViewModel
 import pw.vintr.music.ui.feature.equalizer.EqualizerViewModel
 import pw.vintr.music.ui.feature.login.LoginViewModel
@@ -26,7 +24,4 @@ val presentationModule = module {
     viewModel { SettingsViewModel(get()) }
     viewModel { EqualizerViewModel(get()) }
     viewModel { ConfirmViewModel() }
-
-    viewModel { TrackActionViewModel(get()) }
-    viewModel { AlbumActionViewModel() }
 }

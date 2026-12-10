@@ -3,6 +3,8 @@
     <string name="common_confirm">Подтвердить</string>
     <string name="common_data_error">Ошибка загрузки данных</string>
     <string name="common_retry">Повторить</string>
+    <string name="common_no">Нет</string>
+    <string name="common_yes">Да</string>
     <string name="common_cancel">Отмена</string>
     <string name="common_ok">Ок</string>
     <string name="common_attention">Внимание!</string>
@@ -68,13 +70,6 @@
     <string name="equalizer_description">Ручная настройка и пресеты</string>
     <string name="use_equalizer">Использовать эквалайзер</string>
     <string name="manual_tuning">Ручная настройка</string>
-    <string name="bitrate_value">%s Кб/c</string>
-    <string name="bitrate">Битрейт</string>
-    <string name="codec">Кодек</string>
-    <string name="common_no">Нет</string>
-    <string name="common_yes">Да</string>
-    <string name="open_album">Перейти к альбому</string>
-    <string name="open_artist">Перейти к исполнителю</string>
     <string name="visualization">Визуализация</string>
     <string name="visualization_description">Потребуется разрешение на запись аудио</string>
 
@@ -84,11 +79,6 @@
 
     <string name="headphones_not_connected_message">Нашуники не подключены, воспроизведение будет осуществляться с помощью встроенных дианмиков устройства</string>
     <string name="now_playing">Сейчас играет</string>
-    <string name="play_next">Играть следующим</string>
-    <string name="add_to_queue">Добавить в очередь</string>
-
-    <string name="playing_time">Время воспроизведения</string>
-    <string name="tracks_count">Количество треков</string>
 
     <string name="all_artists">Все исполнители</string>
     <string name="favorite_artists">Избранные исполнители</string>
@@ -103,9 +93,6 @@
     <string name="playlist_description">Описание</string>
     <string name="playlist_description_hint">Необязательно</string>
     <string name="playlist_new">Новый плейлист</string>
-    <string name="playlist_add">Добавить в плейлист</string>
-    <string name="playlist_delete_track">Удалить из плейлиста</string>
-    <string name="playlist_delete_track_text">Вы действительно хотите удалить трек? Отменить это будет невозможно</string>
     <string name="playlist_delete">Удалить плейлист</string>
     <string name="playlist_delete_text">Вы действительно хотите удалить плейлист? Отменить это будет невозможно</string>
     <string name="playlist_edit">Редактировать плейлист</string>

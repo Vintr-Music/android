@@ -11,7 +11,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":feature:playlist:api"))
-            implementation(project(":feature:track-action-sheet:api"))
+            implementation(project(":feature:action-sheet:track:api"))
             implementation(project(":core:data"))
             implementation(project(":core:domain"))
             implementation(project(":core:network"))

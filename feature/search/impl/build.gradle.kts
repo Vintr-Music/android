@@ -12,7 +12,7 @@ kotlin {
             api(project(":feature:search:api"))
             implementation(project(":feature:album-details:api"))
             implementation(project(":feature:artist-details:api"))
-            implementation(project(":feature:track-action-sheet:api"))
+            implementation(project(":feature:action-sheet:track:api"))
             implementation(project(":core:audio"))
             implementation(project(":core:database"))
             implementation(project(":core:tools"))

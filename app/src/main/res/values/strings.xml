@@ -76,14 +76,6 @@
 
     <string name="hz" translatable="false">Hz</string>
     <string name="khz" translatable="false">kHz</string>
-    <string name="bitrate_value">%s kbps</string>
-    <string name="bitrate">Bitrate</string>
-    <string name="codec">Codec</string>
-    <string name="lossless" translatable="false">Lossless</string>
-
-    <string name="open_album">Go to album</string>
-    <string name="open_artist">Go to artist</string>
-
     <string name="visualization">Visualization</string>
     <string name="visualization_description">Audio record permission is needed</string>
 
@@ -93,11 +85,6 @@
 
     <string name="headphones_not_connected_message">Headphones are not connected, playback will be carried out using the device’s built-in speakers</string>
     <string name="now_playing">Now playing</string>
-    <string name="play_next">Play next</string>
-    <string name="add_to_queue">Add to queue</string>
-
-    <string name="playing_time">Playing time</string>
-    <string name="tracks_count">Tracks count</string>
 
     <string name="all_artists">All artists</string>
     <string name="favorite_artists">Favorite artists</string>
@@ -112,9 +99,6 @@
     <string name="playlist_description">Description</string>
     <string name="playlist_description_hint">Not necessary</string>
     <string name="playlist_new">New playlist</string>
-    <string name="playlist_add">Add to playlist</string>
-    <string name="playlist_delete_track">Delete from playlist</string>
-    <string name="playlist_delete_track_text">Are you sure you want to delete the track? It will be impossible to undo this</string>
     <string name="playlist_delete">Delete playlist</string>
     <string name="playlist_delete_text">Are you sure you want to delete playlist? It will be impossible to undo this</string>
     <string name="playlist_edit">Edit playlist</string>

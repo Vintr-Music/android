@@ -11,7 +11,7 @@ kotlin {
         commonMain.dependencies {
             api(project(":feature:artist-details:api"))
             implementation(project(":feature:album-details:api"))
-            implementation(project(":feature:track-action-sheet:api"))
+            implementation(project(":feature:action-sheet:track:api"))
             implementation(project(":common:favorite"))
             implementation(project(":core:audio"))
             implementation(libs.koin.core)

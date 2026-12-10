@@ -2,7 +2,6 @@ package pw.vintr.music.app.main
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -38,34 +37,26 @@ import com.google.accompanist.permissions.rememberPermissionState
 import kotlinx.coroutines.delay
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.compose.koinInject
+import pw.vintr.music.albumactionsheet.presentation.navigation.albumActionSheetEntry
 import pw.vintr.music.core.navigation.bottomSheet.ModalBottomSheetLayout
 import pw.vintr.music.core.navigation.navigator.Navigator
 import pw.vintr.music.core.navigation.navigator.NavigatorEffect
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.core.navigation.navArgs.getRequiredArg
-import pw.vintr.music.core.navigation.navArgs.getRequiredArgList
-import pw.vintr.music.core.navigation.navArgs.serializable.serializableListNavType
 import pw.vintr.music.core.navigation.navArgs.serializable.serializableNavType
-import pw.vintr.music.core.navigation.navGraph.bottomSheet
 import pw.vintr.music.core.navigation.navGraph.extendedDialog
 import pw.vintr.music.core.navigation.bottomSheet.rememberBottomSheetNavigator
 import pw.vintr.music.core.ui.kit.alert.Alert
 import pw.vintr.music.core.ui.theme.Bee1
 import pw.vintr.music.core.ui.theme.VintrMusicTheme
-import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.core.ui.tools.extension.noRippleClickable
-import pw.vintr.music.albumactionsheet.presentation.entity.AlbumActionSheetInfo
-import pw.vintr.music.albumactionsheet.presentation.navigation.AlbumActionNavigationScreen
-import pw.vintr.music.ui.feature.actionSheet.album.AlbumActionSheet
 import pw.vintr.music.core.navigation.dialog.ConfirmDialogData
 import pw.vintr.music.core.navigation.dialog.ConfirmDialogNavigationScreen
 import pw.vintr.music.nowplaying.common.presentation.navigation.nowPlayingSheetEntries
 import pw.vintr.music.playlist.common.presentation.navigation.playlistSheetEntries
-import pw.vintr.music.ui.feature.actionSheet.track.TrackActionSheet
-import pw.vintr.music.trackactionsheet.domain.model.TrackAction
-import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
+import pw.vintr.music.trackactionsheet.presentation.navigation.trackActionSheetEntry
 import pw.vintr.music.ui.feature.dialog.ConfirmDialog
 import pw.vintr.music.ui.feature.login.LoginScreen
 import pw.vintr.music.ui.feature.register.RegisterScreen
@@ -223,46 +214,8 @@ fun Navigation(
 
         // Root, bottom sheets, dialogs
         composable(Screen.Root.route) { RootScreen() }
-        bottomSheet(
-            TrackActionNavigationScreen.routeTemplate,
-            arguments = listOf(
-                navArgument(TrackActionNavigationScreen.ARG_KEY_TRACK) {
-                    type = serializableNavType<TrackModel>()
-                },
-                navArgument(TrackActionNavigationScreen.ARG_KEY_ACTIONS) {
-                    type = serializableListNavType<TrackAction>()
-                }
-            )
-        ) {
-            BackHandler { navController.navigateUp() }
-
-            val trackModel = it.arguments.getRequiredArg<TrackModel>(
-                TrackActionNavigationScreen.ARG_KEY_TRACK
-            )
-            val allowedOptions = it.arguments.getRequiredArgList<TrackAction>(
-                TrackActionNavigationScreen.ARG_KEY_ACTIONS
-            )
-            TrackActionSheet(
-                trackModel = trackModel,
-                allowedActions = allowedOptions
-            )
-        }
-
-        bottomSheet(
-            AlbumActionNavigationScreen.routeTemplate,
-            arguments = listOf(
-                navArgument(AlbumActionNavigationScreen.ARG_KEY_SHEET_INFO) {
-                    type = serializableNavType<AlbumActionSheetInfo>()
-                },
-            )
-        ) {
-            BackHandler { navController.navigateUp() }
-
-            val actionSheetInfo = it.arguments.getRequiredArg<AlbumActionSheetInfo>(
-                AlbumActionNavigationScreen.ARG_KEY_SHEET_INFO
-            )
-            AlbumActionSheet(actionSheetInfo)
-        }
+        trackActionSheetEntry()
+        albumActionSheetEntry()
 
         extendedDialog(
             route = ConfirmDialogNavigationScreen.routeTemplate,

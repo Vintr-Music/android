@@ -1,18 +1,18 @@
-package pw.vintr.music.ui.feature.actionSheet.track
-import pw.vintr.music.artistdetails.presentation.navigation.ArtistDetailsNavigationScreen
+package pw.vintr.music.trackactionsheet.presentation.viewmodel
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import pw.vintr.music.core.domain.library.model.track.TrackModel
+import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
+import pw.vintr.music.artistdetails.presentation.navigation.ArtistDetailsNavigationScreen
 import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
+import pw.vintr.music.core.domain.library.model.track.TrackModel
+import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.presentation.base.BaseViewModel
+import pw.vintr.music.playlist.addtrack.presentation.navigation.PlaylistAddTrackNavigationScreen
 import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.trackactionsheet.presentation.entity.TrackActionResult
-import pw.vintr.music.albumdetails.presentation.navigation.AlbumDetailsNavigationScreen
-import pw.vintr.music.core.navigation.navigator.NavigatorType
-import pw.vintr.music.playlist.addtrack.presentation.navigation.PlaylistAddTrackNavigationScreen
 
-class TrackActionViewModel(
+internal class TrackActionViewModel(
     private val playerInteractor: PlayerInteractor,
 ) : BaseViewModel() {
 
@@ -46,7 +46,7 @@ class TrackActionViewModel(
         navigator.back(NavigatorType.Root)
         navigator.forward(
             screen = PlaylistAddTrackNavigationScreen(trackModel.md5),
-            type = NavigatorType.Root
+            type = NavigatorType.Root,
         )
     }
 
@@ -54,7 +54,7 @@ class TrackActionViewModel(
         navigator.back(
             type = NavigatorType.Root,
             resultKey = TrackActionResult.KEY,
-            result = TrackActionResult(TrackAction.DELETE_FROM_PLAYLIST)
+            result = TrackActionResult(TrackAction.DELETE_FROM_PLAYLIST),
         )
     }
 }

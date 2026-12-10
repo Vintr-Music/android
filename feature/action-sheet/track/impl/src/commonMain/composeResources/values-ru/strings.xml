@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="codec">Кодек</string>
+    <string name="bitrate">Битрейт</string>
+    <string name="bitrate_value">%1$s кбит/с</string>
+    <string name="common_yes">Да</string>
+    <string name="common_no">Нет</string>
+    <string name="open_album">Перейти к альбому</string>
+    <string name="open_artist">Перейти к исполнителю</string>
+    <string name="play_next">Играть следующим</string>
+    <string name="add_to_queue">Добавить в очередь</string>
+    <string name="playlist_add">Добавить в плейлист</string>
+    <string name="playlist_delete_track">Удалить из плейлиста</string>
+</resources>

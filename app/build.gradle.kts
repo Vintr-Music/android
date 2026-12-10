@@ -101,8 +101,8 @@ dependencies {
     implementation(project(":feature:now-playing:impl"))
     implementation(project(":feature:album-details:impl"))
     implementation(project(":feature:artist-details:impl"))
-    implementation(project(":feature:track-action-sheet:api"))
-    implementation(project(":feature:album-action-sheet:api"))
+    implementation(project(":feature:action-sheet:track:impl"))
+    implementation(project(":feature:action-sheet:album:impl"))
 
     // Common Android
     implementation(libs.androidx.core.ktx)

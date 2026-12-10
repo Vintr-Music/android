@@ -1,4 +1,4 @@
-package pw.vintr.music.ui.feature.actionSheet.album
+package pw.vintr.music.albumactionsheet.presentation.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -12,36 +12,42 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import org.koin.androidx.compose.koinViewModel
-import pw.vintr.music.R
-import pw.vintr.music.core.ui.tools.compose.ColumnItems
-import pw.vintr.music.core.ui.kit.modifier.dialogContainer
-import pw.vintr.music.core.ui.tools.format.DurationFormat
+import coil3.size.Size
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.albumactionsheet.domain.model.AlbumAction
 import pw.vintr.music.albumactionsheet.presentation.entity.AlbumActionSheetInfo
+import pw.vintr.music.albumactionsheet.presentation.entity.iconRes
+import pw.vintr.music.albumactionsheet.presentation.entity.titleRes
+import pw.vintr.music.albumactionsheet.presentation.viewmodel.AlbumActionViewModel
 import pw.vintr.music.core.ui.kit.common.ActionSheetInfoParam
-import pw.vintr.music.core.ui.kit.menu.MenuItemIconified
+import pw.vintr.music.core.ui.kit.menu.MenuItem
 import pw.vintr.music.core.ui.kit.modifier.artworkContainer
+import pw.vintr.music.core.ui.kit.modifier.dialogContainer
 import pw.vintr.music.core.ui.theme.RubikMedium16
 import pw.vintr.music.core.ui.theme.RubikRegular14
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
-import pw.vintr.music.ui.feature.actionSheet.album.entity.iconRes
-import pw.vintr.music.ui.feature.actionSheet.album.entity.titleRes
+import pw.vintr.music.core.ui.tools.compose.ColumnItems
+import pw.vintr.music.core.ui.tools.format.DurationFormat
+import pw.vintr.music.feature.action.sheet.album.impl.resources.Res
+import pw.vintr.music.feature.action.sheet.album.impl.resources.playing_time
+import pw.vintr.music.feature.action.sheet.album.impl.resources.tracks_count
 
 @Composable
-fun AlbumActionSheet(
+internal fun AlbumActionSheet(
     actionSheetInfo: AlbumActionSheetInfo,
     allowedActions: List<AlbumAction> = listOf(
         AlbumAction.PLAY_NEXT,
@@ -52,13 +58,11 @@ fun AlbumActionSheet(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .dialogContainer()
+            .dialogContainer(),
     ) {
-        // Album main info
         Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             BoxWithConstraints(
                 modifier = Modifier
@@ -67,73 +71,67 @@ fun AlbumActionSheet(
             ) {
                 AsyncImage(
                     modifier = Modifier.fillMaxSize(),
-                    model = ImageRequest.Builder(LocalContext.current)
+                    model = ImageRequest.Builder(LocalPlatformContext.current)
                         .data(actionSheetInfo.album.artworkUrl)
-                        .size(
-                            width = constraints.maxWidth,
-                            height = constraints.maxHeight
-                        )
+                        .size(Size(constraints.maxWidth, constraints.maxHeight))
                         .crossfade(enable = true)
                         .build(),
                     contentScale = ContentScale.Crop,
-                    contentDescription = null
+                    contentDescription = null,
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
-            Column(
-                modifier = Modifier.weight(1f)
-            ) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = actionSheetInfo.album.name,
                     style = RubikMedium16,
-                    color = VintrMusicExtendedTheme.colors.textRegular
+                    color = VintrMusicExtendedTheme.colors.textRegular,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = actionSheetInfo.album.artistAndYear,
                     style = RubikRegular14,
-                    color = VintrMusicExtendedTheme.colors.textSecondary
+                    color = VintrMusicExtendedTheme.colors.textSecondary,
                 )
             }
         }
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Album meta info
         ActionSheetInfoParam(
-            title = stringResource(id = R.string.playing_time),
+            title = stringResource(Res.string.playing_time),
             value = DurationFormat.formatSeconds(actionSheetInfo.playDurationMillis),
         )
         Spacer(modifier = Modifier.height(8.dp))
         ActionSheetInfoParam(
-            title = stringResource(id = R.string.tracks_count),
+            title = stringResource(Res.string.tracks_count),
             value = actionSheetInfo.tracksCount.toString(),
         )
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Actions
         ColumnItems(
             items = allowedActions,
-            spacing = 8.dp
-        ) {
-            MenuItemIconified(
+            spacing = 8.dp,
+        ) { action ->
+            MenuItem(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
                     .clickable {
-                        when (it) {
-                            AlbumAction.PLAY_NEXT -> {
-                                viewModel.playNext()
-                            }
-                            AlbumAction.ADD_TO_QUEUE -> {
-                                viewModel.addToQueue()
-                            }
+                        when (action) {
+                            AlbumAction.PLAY_NEXT -> viewModel.playNext()
+                            AlbumAction.ADD_TO_QUEUE -> viewModel.addToQueue()
                         }
                     }
                     .padding(vertical = 8.dp),
-                title = stringResource(id = it.titleRes),
+                title = stringResource(action.titleRes),
                 titleStyle = RubikMedium16,
-                iconRes = it.iconRes,
-                iconSize = 20.dp,
-                iconTint = VintrMusicExtendedTheme.colors.textRegular
+                leading = {
+                    Icon(
+                        modifier = Modifier.size(20.dp),
+                        painter = painterResource(action.iconRes),
+                        tint = VintrMusicExtendedTheme.colors.textRegular,
+                        contentDescription = null,
+                    )
+                },
             )
         }
     }
