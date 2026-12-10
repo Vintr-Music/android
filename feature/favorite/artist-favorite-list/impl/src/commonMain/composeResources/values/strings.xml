@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="favorite_artists">Favorite artists</string>
+    <string name="favorite_artists_empty">Favorite artists will appear here</string>
+</resources>

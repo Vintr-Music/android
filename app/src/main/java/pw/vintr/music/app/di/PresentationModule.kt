@@ -13,8 +13,6 @@ import pw.vintr.music.ui.feature.artistTracks.ArtistTracksViewModel
 import pw.vintr.music.ui.feature.dialog.ConfirmViewModel
 import pw.vintr.music.ui.feature.equalizer.EqualizerViewModel
 import pw.vintr.music.ui.feature.library.artist.ArtistListViewModel
-import pw.vintr.music.ui.feature.library.favorite.albumFavoriteList.AlbumFavoriteListViewModel
-import pw.vintr.music.ui.feature.library.favorite.artistFavoriteList.ArtistFavoriteListViewModel
 import pw.vintr.music.ui.feature.library.playlist.PlaylistListViewModel
 import pw.vintr.music.ui.feature.library.playlist.addTrack.PlaylistAddTrackViewModel
 import pw.vintr.music.ui.feature.library.playlist.create.PlaylistCreateViewModel
@@ -74,8 +72,6 @@ val presentationModule = module {
             alertInteractor = get(),
         )
     }
-    viewModel { ArtistFavoriteListViewModel(get()) }
-    viewModel { AlbumFavoriteListViewModel(get()) }
     viewModel { MenuViewModel(get(), get(), get(), get()) }
     viewModel { SettingsViewModel(get()) }
     viewModel { params ->

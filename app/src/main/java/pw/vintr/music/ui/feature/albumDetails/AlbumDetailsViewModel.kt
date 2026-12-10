@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import pw.vintr.music.domain.favorite.FavoriteAlbumsInteractor
+import pw.vintr.music.favorite.domain.FavoriteAlbumsInteractor
 import pw.vintr.music.core.domain.library.model.album.AlbumModel
 import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.domain.library.useCase.GetAlbumTracksUseCase

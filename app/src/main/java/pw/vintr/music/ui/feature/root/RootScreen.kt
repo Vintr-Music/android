@@ -40,8 +40,6 @@ import pw.vintr.music.ui.feature.albumDetails.AlbumDetailsScreen
 import pw.vintr.music.ui.feature.artistDetails.ArtistDetailsScreen
 import pw.vintr.music.ui.feature.artistTracks.ArtistTracksScreen
 import pw.vintr.music.ui.feature.equalizer.EqualizerScreen
-import pw.vintr.music.ui.feature.library.favorite.albumFavoriteList.AlbumFavoriteListScreen
-import pw.vintr.music.ui.feature.library.favorite.artistFavoriteList.ArtistFavoriteListScreen
 import pw.vintr.music.ui.feature.library.artist.ArtistListScreen
 import pw.vintr.music.ui.feature.library.playlist.PlaylistListScreen
 import pw.vintr.music.ui.feature.library.playlist.details.PlaylistDetailsScreen
@@ -59,8 +57,8 @@ import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.navigation.screen.Screen as NavigationScreen
 import pw.vintr.music.core.navigation.navArgs.serializable.serializableNavType
 import pw.vintr.music.artistlist.presentation.navigation.ArtistListNavigationScreen
-import pw.vintr.music.favorite.presentation.navigation.AlbumFavoriteListNavigationScreen
-import pw.vintr.music.favorite.presentation.navigation.ArtistFavoriteListNavigationScreen
+import pw.vintr.music.favorite.albumfavoritelist.presentation.navigation.albumFavoriteListEntry
+import pw.vintr.music.favorite.artistfavoritelist.presentation.navigation.artistFavoriteListEntry
 import pw.vintr.music.home.presentation.navigation.homeEntry
 import pw.vintr.music.library.presentation.navigation.libraryEntry
 import pw.vintr.music.playlist.presentation.navigation.PlaylistListNavigationScreen
@@ -261,8 +259,8 @@ fun TabNavigation(
         }
         composable(ArtistListNavigationScreen.route) { ArtistListScreen() }
         composable(PlaylistListNavigationScreen.route) { PlaylistListScreen() }
-        composable(ArtistFavoriteListNavigationScreen.route) { ArtistFavoriteListScreen() }
-        composable(AlbumFavoriteListNavigationScreen.route) { AlbumFavoriteListScreen() }
+        artistFavoriteListEntry()
+        albumFavoriteListEntry()
     }
 
     // Scaffold bottom sheet back handler

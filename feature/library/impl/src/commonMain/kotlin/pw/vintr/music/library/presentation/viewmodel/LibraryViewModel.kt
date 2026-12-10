@@ -8,8 +8,8 @@ import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.core.domain.library.useCase.GetArtistListUseCase
 import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.favorite.presentation.navigation.AlbumFavoriteListNavigationScreen
-import pw.vintr.music.favorite.presentation.navigation.ArtistFavoriteListNavigationScreen
+import pw.vintr.music.favorite.albumfavoritelist.presentation.navigation.AlbumFavoriteListNavigationScreen
+import pw.vintr.music.favorite.artistfavoritelist.presentation.navigation.ArtistFavoriteListNavigationScreen
 import pw.vintr.music.library.presentation.model.LibraryScreenData
 import pw.vintr.music.playlist.presentation.navigation.PlaylistListNavigationScreen
 
