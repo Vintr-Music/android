@@ -18,7 +18,7 @@ import pw.vintr.music.playlist.common.domain.interactor.PlaylistInteractor
 import pw.vintr.music.playlist.common.domain.model.PlaylistModel
 import pw.vintr.music.playlist.create.presentation.navigation.PlaylistCreateNavigationScreen
 
-class PlaylistAddTrackViewModel(
+internal class PlaylistAddTrackViewModel(
     private val trackId: String,
     private val playlistInteractor: PlaylistInteractor,
     private val alertInteractor: AlertInteractor,
@@ -115,7 +115,7 @@ class PlaylistAddTrackViewModel(
     }
 }
 
-data class PlaylistInteractionItem(
+internal data class PlaylistInteractionItem(
     val playlist: PlaylistModel,
     val containsTargetTrack: Boolean,
     val isLoading: Boolean,

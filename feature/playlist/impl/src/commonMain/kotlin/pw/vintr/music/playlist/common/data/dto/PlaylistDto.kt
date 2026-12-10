@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class PlaylistDto(
+internal data class PlaylistDto(
     @SerialName("id")
     val id: String,
     @SerialName("owner")

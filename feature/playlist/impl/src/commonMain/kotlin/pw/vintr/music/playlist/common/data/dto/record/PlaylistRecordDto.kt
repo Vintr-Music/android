@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import pw.vintr.music.core.data.library.dto.track.TrackDto
 
 @Serializable
-data class PlaylistRecordDto(
+internal data class PlaylistRecordDto(
     @SerialName("id")
     val id: String,
     @SerialName("playlistId")

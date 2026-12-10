@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class PlaylistRecordUpdateDto(
+internal data class PlaylistRecordUpdateDto(
     @SerialName("trackId")
     val trackId: String,
     @SerialName("ordinal")

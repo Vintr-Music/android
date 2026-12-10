@@ -24,6 +24,7 @@ import pw.vintr.music.favorite.albumfavoritelist.di.albumFavoriteListModule
 import pw.vintr.music.favorite.artistfavoritelist.di.artistFavoriteListModule
 import pw.vintr.music.home.di.homeModule
 import pw.vintr.music.library.di.libraryModule
+import pw.vintr.music.nowplaying.common.di.nowPlayingModule
 import pw.vintr.music.playlist.common.di.playlistModule
 import pw.vintr.music.search.di.searchModule
 
@@ -46,6 +47,7 @@ class App : Application(), SingletonImageLoader.Factory, KoinComponent {
                     searchModule,
                     libraryModule,
                     playlistModule,
+                    nowPlayingModule,
                     albumFavoriteListModule,
                     artistFavoriteListModule,
                 )

@@ -4,7 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import pw.vintr.music.core.database.cacheDomain.search.SearchHistoryDao
 import pw.vintr.music.core.database.cacheDomain.search.entity.SearchHistoryCacheObject
 
-class SearchHistoryCacheDataSource(
+internal class SearchHistoryCacheDataSource(
     private val searchHistoryDao: SearchHistoryDao,
 ) {
 

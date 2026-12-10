@@ -21,14 +21,16 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
-import pw.vintr.music.ui.feature.nowPlaying.NowPlayingScreen
 import pw.vintr.music.core.ui.kit.dimen.DimensDp
-import pw.vintr.music.ui.common.player.BottomNowPlaying
 import pw.vintr.music.core.ui.kit.sliding.BottomSheetScaffold
 import pw.vintr.music.core.ui.kit.sliding.BottomSheetScaffoldState
 import pw.vintr.music.core.ui.kit.sliding.rememberBottomSheetScaffoldState
+import pw.vintr.music.nowplaying.player.presentation.navigation.NowPlayingNavigationScreen
+import pw.vintr.music.nowplaying.player.presentation.navigation.nowPlayingPlayerEntry
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
@@ -42,6 +44,7 @@ fun NowPlayingLayout(
     content: @Composable (Modifier) -> Unit,
 ) {
     val coroutineScope = rememberCoroutineScope()
+    val nowPlayingNavController = rememberNavController()
 
     val bottomInset = with(LocalDensity.current) {
         WindowInsets.navigationBars.getBottom(density = this).toDp()
@@ -52,7 +55,6 @@ fun NowPlayingLayout(
 
     val absoluteNavBarHeightDp = DimensDp.bottomNavigationHeight + bottomInset
 
-    // Now playing dimens
     val showNowPlaying = state.currentTrack != null
     val miniNowPlayingHeight = animateDpAsState(
         targetValue = if (showNowPlaying) {
@@ -60,10 +62,9 @@ fun NowPlayingLayout(
         } else {
             absoluteNavBarHeightDp
         },
-        label = "Now playing collapsed height"
+        label = "Now playing collapsed height",
     )
 
-    // Progress
     val boundedProgress = scaffoldState.bottomSheetState.progress
         .coerceIn(0f, 1f)
     val expandProgress = if (scaffoldState.bottomSheetState.isExpanded) {
@@ -79,19 +80,22 @@ fun NowPlayingLayout(
             scaffoldState = scaffoldState,
             sheetContent = {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 ) {
                     Box(
                         modifier = Modifier
                             .alpha(expandProgress)
-                            .fillMaxSize()
+                            .fillMaxSize(),
                     ) {
-                        NowPlayingScreen()
+                        NavHost(
+                            navController = nowPlayingNavController,
+                            startDestination = NowPlayingNavigationScreen.route,
+                        ) {
+                            nowPlayingPlayerEntry()
+                        }
                     }
                     BottomNowPlaying(
-                        modifier = Modifier
-                            .alpha(collapseProgress),
+                        modifier = Modifier.alpha(collapseProgress),
                         state = state,
                         onClick = {
                             coroutineScope.launch {
@@ -116,8 +120,8 @@ fun NowPlayingLayout(
                                 miniNowPlayingHeight.value
                             } else {
                                 keyboardInset
-                            }
-                        )
+                            },
+                        ),
                 )
             },
         )

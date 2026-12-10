@@ -17,7 +17,7 @@ import pw.vintr.music.playlist.common.domain.model.PlaylistRecordModel
 import pw.vintr.music.playlist.common.domain.usecase.ValidatePlaylistDescriptionUseCase
 import pw.vintr.music.playlist.common.domain.usecase.ValidatePlaylistNameUseCase
 
-class PlaylistEditViewModel(
+internal class PlaylistEditViewModel(
     private val playlistId: String,
     private val playlistInteractor: PlaylistInteractor,
     private val validatePlaylistNameUseCase: ValidatePlaylistNameUseCase,
@@ -117,7 +117,7 @@ class PlaylistEditViewModel(
     }
 }
 
-data class PlaylistEditScreenData(
+internal data class PlaylistEditScreenData(
     val savedPlaylist: PlaylistModel,
     val name: String,
     val description: String,

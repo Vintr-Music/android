@@ -68,7 +68,7 @@ import pw.vintr.music.feature.playlist.impl.resources.playlist_new
 import pw.vintr.music.playlist.addtrack.presentation.viewmodel.PlaylistAddTrackViewModel
 
 @Composable
-fun PlaylistAddTrackScreen(
+internal fun PlaylistAddTrackScreen(
     trackId: String,
     viewModel: PlaylistAddTrackViewModel = koinViewModel {
         parametersOf(trackId)

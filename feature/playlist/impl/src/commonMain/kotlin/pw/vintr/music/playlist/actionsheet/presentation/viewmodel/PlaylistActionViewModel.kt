@@ -5,7 +5,7 @@ import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.playlist.actionsheet.domain.model.PlaylistAction
 import pw.vintr.music.playlist.actionsheet.presentation.entity.PlaylistActionResult
 
-class PlaylistActionViewModel : BaseViewModel() {
+internal class PlaylistActionViewModel : BaseViewModel() {
 
     fun playNext() {
         navigator.back(

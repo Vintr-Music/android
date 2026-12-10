@@ -70,7 +70,7 @@ private const val COLUMN_COUNT = 3
 private const val SPACING_DP = 20
 
 @Composable
-fun SearchScreen(viewModel: SearchViewModel = koinViewModel()) {
+internal fun SearchScreen(viewModel: SearchViewModel = koinViewModel()) {
     Column(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)

@@ -6,7 +6,7 @@ import pw.vintr.music.home.data.mapper.toModel
 import pw.vintr.music.home.domain.model.MainPageItemModel
 import pw.vintr.music.home.domain.repository.MainPageRepository
 
-class MainPageRepositoryImpl(
+internal class MainPageRepositoryImpl(
     private val mainPageRemoteDataSource: MainPageRemoteDataSource,
     private val baseUrlProvider: MediaServerBaseUrlProvider,
 ) : MainPageRepository {

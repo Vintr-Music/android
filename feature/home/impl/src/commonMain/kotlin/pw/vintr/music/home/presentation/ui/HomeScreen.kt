@@ -39,7 +39,7 @@ import pw.vintr.music.home.presentation.viewmodel.HomeViewModel
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun HomeScreen(
+internal fun HomeScreen(
     viewModel: HomeViewModel = koinViewModel()
 ) {
     val coroutineScope = rememberCoroutineScope()

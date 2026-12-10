@@ -16,7 +16,7 @@ import pw.vintr.music.playlist.common.data.dto.PlaylistUpdateRecordsDto
 import pw.vintr.music.playlist.common.data.dto.record.PlaylistRecordCreateDto
 import pw.vintr.music.playlist.common.data.dto.record.PlaylistRecordDto
 
-class PlaylistRemoteDataSource(private val client: HttpClient) {
+internal class PlaylistRemoteDataSource(private val client: HttpClient) {
 
     suspend fun getPlaylists(containsTrackId: String? = null): List<PlaylistDto> = client.get {
         url("api/playlist/list")

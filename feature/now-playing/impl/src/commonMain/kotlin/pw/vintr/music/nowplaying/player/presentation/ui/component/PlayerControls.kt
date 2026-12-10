@@ -1,4 +1,4 @@
-package pw.vintr.music.ui.common.player
+package pw.vintr.music.nowplaying.player.presentation.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,9 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import pw.vintr.music.R
 import pw.vintr.music.core.audio.player.domain.model.config.PlayerRepeatMode
 import pw.vintr.music.core.audio.player.domain.model.config.PlayerShuffleMode
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
@@ -28,14 +26,17 @@ import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
 import pw.vintr.music.core.ui.resources.Res
+import pw.vintr.music.core.ui.resources.ic_repeat
+import pw.vintr.music.core.ui.resources.ic_repeat_single
 import pw.vintr.music.core.ui.resources.ic_shuffle
+import pw.vintr.music.core.ui.resources.ic_skip_backward
+import pw.vintr.music.core.ui.resources.ic_skip_forward
 import pw.vintr.music.core.ui.theme.Bee0
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
 
 @Composable
-@Preview(widthDp = 400)
-fun PlayerControls(
-    playerState: PlayerStateHolderModel = PlayerStateHolderModel(),
+internal fun PlayerControls(
+    playerState: PlayerStateHolderModel,
     shape: Shape = RoundedCornerShape(20.dp),
     onBackward: () -> Unit = {},
     onChangePlayerState: () -> Unit = {},
@@ -53,28 +54,27 @@ fun PlayerControls(
             .border(
                 1.dp,
                 VintrMusicExtendedTheme.colors.playerSliderStroke,
-                shape
+                shape,
             )
             .padding(vertical = 20.dp),
         contentAlignment = Alignment.Center,
     ) {
-        val width = with (LocalDensity.current) {
+        val width = with(LocalDensity.current) {
             constraints.maxWidth
                 .toDp()
                 .coerceAtMost(340.dp)
         }
 
         Row(
-            modifier = Modifier
-                .width(width),
+            modifier = Modifier.width(width),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ButtonSimpleIcon(
-                iconRes = when (playerState.repeatMode) {
+                icon = when (playerState.repeatMode) {
                     PlayerRepeatMode.OFF,
-                    PlayerRepeatMode.ON_SESSION -> R.drawable.ic_repeat
-                    PlayerRepeatMode.ON_SINGLE -> R.drawable.ic_repeat_single
+                    PlayerRepeatMode.ON_SESSION -> Res.drawable.ic_repeat
+                    PlayerRepeatMode.ON_SINGLE -> Res.drawable.ic_repeat_single
                 },
                 size = 40.dp,
                 iconModifier = Modifier.size(28.dp),
@@ -86,21 +86,21 @@ fun PlayerControls(
                 onClick = { onSetNextRepeatMode(playerState.repeatMode) },
             )
             ButtonSimpleIcon(
-                iconRes = R.drawable.ic_skip_backward,
+                icon = Res.drawable.ic_skip_backward,
                 size = 40.dp,
                 iconModifier = Modifier.size(28.dp),
-                onClick = { onBackward() }
+                onClick = { onBackward() },
             )
             ButtonPlayerState(
                 isPlaying = playerState.status == PlayerStatusModel.PLAYING,
                 isLoading = playerState.status == PlayerStatusModel.LOADING,
-                onClick = { onChangePlayerState() }
+                onClick = { onChangePlayerState() },
             )
             ButtonSimpleIcon(
-                iconRes = R.drawable.ic_skip_forward,
+                icon = Res.drawable.ic_skip_forward,
                 size = 40.dp,
                 iconModifier = Modifier.size(28.dp),
-                onClick = { onForward() }
+                onClick = { onForward() },
             )
             ButtonSimpleIcon(
                 icon = Res.drawable.ic_shuffle,

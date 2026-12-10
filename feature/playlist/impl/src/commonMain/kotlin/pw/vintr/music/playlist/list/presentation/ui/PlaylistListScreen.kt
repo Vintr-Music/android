@@ -45,7 +45,7 @@ import pw.vintr.music.playlist.list.presentation.viewmodel.PlaylistListViewModel
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun PlaylistListScreen(
+internal fun PlaylistListScreen(
     viewModel: PlaylistListViewModel = koinViewModel(),
 ) {
     val screenState = viewModel.screenState.collectAsState()

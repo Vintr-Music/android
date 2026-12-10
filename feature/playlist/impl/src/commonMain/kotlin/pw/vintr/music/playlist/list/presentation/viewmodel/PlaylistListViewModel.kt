@@ -12,7 +12,7 @@ import pw.vintr.music.playlist.common.domain.model.PlaylistModel
 import pw.vintr.music.playlist.create.presentation.navigation.PlaylistCreateNavigationScreen
 import pw.vintr.music.playlist.details.presentation.navigation.PlaylistDetailsNavigationScreen
 
-class PlaylistListViewModel(
+internal class PlaylistListViewModel(
     private val playlistInteractor: PlaylistInteractor,
 ) : BaseViewModel() {
 

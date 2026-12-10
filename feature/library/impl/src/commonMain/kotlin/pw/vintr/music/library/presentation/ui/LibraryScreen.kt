@@ -52,7 +52,7 @@ private const val MENU_ITEM_ALL_ARTISTS = "item-artists"
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun LibraryScreen(
+internal fun LibraryScreen(
     viewModel: LibraryViewModel = koinViewModel()
 ) {
     Box(

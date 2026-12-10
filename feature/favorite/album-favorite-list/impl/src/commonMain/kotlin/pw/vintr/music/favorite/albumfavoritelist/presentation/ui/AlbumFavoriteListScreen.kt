@@ -33,7 +33,7 @@ import pw.vintr.music.favorite.albumfavoritelist.presentation.viewmodel.AlbumFav
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun AlbumFavoriteListScreen(
+internal fun AlbumFavoriteListScreen(
     viewModel: AlbumFavoriteListViewModel = koinViewModel()
 ) {
     Scaffold(

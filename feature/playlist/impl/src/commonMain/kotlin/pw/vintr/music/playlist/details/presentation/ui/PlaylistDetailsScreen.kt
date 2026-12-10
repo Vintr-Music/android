@@ -51,7 +51,7 @@ import pw.vintr.music.feature.playlist.impl.resources.playlist_tracks_empty
 import pw.vintr.music.playlist.details.presentation.viewmodel.PlaylistDetailsViewModel
 
 @Composable
-fun PlaylistDetailsScreen(
+internal fun PlaylistDetailsScreen(
     playlistId: String,
     viewModel: PlaylistDetailsViewModel = koinViewModel { parametersOf(playlistId) },
 ) {

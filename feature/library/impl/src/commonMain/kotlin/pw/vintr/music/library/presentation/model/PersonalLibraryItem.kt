@@ -11,7 +11,7 @@ import pw.vintr.music.feature.library.impl.resources.library_albums
 import pw.vintr.music.feature.library.impl.resources.library_artists
 import pw.vintr.music.feature.library.impl.resources.library_playlists
 
-enum class PersonalLibraryItem(
+internal enum class PersonalLibraryItem(
     val iconRes: DrawableResource,
     val titleRes: StringResource,
 ) {

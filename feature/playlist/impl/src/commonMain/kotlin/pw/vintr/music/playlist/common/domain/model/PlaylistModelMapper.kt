@@ -2,7 +2,7 @@ package pw.vintr.music.playlist.common.domain.model
 
 import pw.vintr.music.playlist.common.data.dto.PlaylistDto
 
-fun PlaylistDto.toModel() = PlaylistModel(
+internal fun PlaylistDto.toModel() = PlaylistModel(
     id = id,
     owner = owner,
     name = name,

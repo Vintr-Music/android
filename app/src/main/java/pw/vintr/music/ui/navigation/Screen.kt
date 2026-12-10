@@ -124,7 +124,4 @@ object Screen {
         }
     }
 
-    data object ManageSession : NavigationScreen {
-        override val route: String = "manage-session"
-    }
 }

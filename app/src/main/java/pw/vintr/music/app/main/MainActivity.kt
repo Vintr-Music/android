@@ -63,13 +63,13 @@ import pw.vintr.music.ui.feature.actionSheet.album.AlbumActionSheet
 import pw.vintr.music.ui.feature.actionSheet.album.entity.AlbumActionSheetInfo
 import pw.vintr.music.core.navigation.dialog.ConfirmDialogData
 import pw.vintr.music.core.navigation.dialog.ConfirmDialogNavigationScreen
+import pw.vintr.music.nowplaying.common.presentation.navigation.nowPlayingSheetEntries
 import pw.vintr.music.playlist.common.presentation.navigation.playlistSheetEntries
 import pw.vintr.music.ui.feature.actionSheet.track.TrackActionSheet
 import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 import pw.vintr.music.ui.feature.dialog.ConfirmDialog
 import pw.vintr.music.ui.feature.login.LoginScreen
-import pw.vintr.music.ui.feature.nowPlaying.manageSession.ManageSessionScreen
 import pw.vintr.music.ui.feature.register.RegisterScreen
 import pw.vintr.music.ui.feature.root.RootScreen
 import pw.vintr.music.ui.feature.server.accessControl.ServerAccessControlScreen
@@ -323,12 +323,7 @@ fun Navigation(
             ConfirmDialog(data = dialogData)
         }
 
-        // Session management
-        bottomSheet(Screen.ManageSession.route) {
-            BackHandler { navController.navigateUp() }
-            ManageSessionScreen()
-        }
-
+        nowPlayingSheetEntries()
         playlistSheetEntries()
     }
 }

@@ -39,7 +39,7 @@ import pw.vintr.music.feature.playlist.impl.resources.playlist_new
 import pw.vintr.music.playlist.create.presentation.viewmodel.PlaylistCreateViewModel
 
 @Composable
-fun PlaylistCreateScreen(
+internal fun PlaylistCreateScreen(
     viewModel: PlaylistCreateViewModel = koinViewModel(),
 ) {
     Scaffold(

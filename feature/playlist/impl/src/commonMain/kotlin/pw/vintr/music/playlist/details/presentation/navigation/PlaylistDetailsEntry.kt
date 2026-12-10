@@ -6,7 +6,7 @@ import androidx.navigation.navArgument
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.playlist.details.presentation.ui.PlaylistDetailsScreen
 
-fun NavGraphBuilder.playlistDetailsEntry() {
+internal fun NavGraphBuilder.playlistDetailsEntry() {
     composable(
         route = PlaylistDetailsNavigationScreen.routeTemplate,
         arguments = listOf(

@@ -1,6 +1,6 @@
 package pw.vintr.music.home.domain.model
 
-enum class MainPageWelcomeModel {
+internal enum class MainPageWelcomeModel {
     MORNING,
     DAY,
     EVENING;

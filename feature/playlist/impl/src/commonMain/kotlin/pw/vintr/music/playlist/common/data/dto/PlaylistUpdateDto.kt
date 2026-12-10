@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class PlaylistUpdateDto(
+internal data class PlaylistUpdateDto(
     @SerialName("playlistId")
     val id: String,
     @SerialName("name")

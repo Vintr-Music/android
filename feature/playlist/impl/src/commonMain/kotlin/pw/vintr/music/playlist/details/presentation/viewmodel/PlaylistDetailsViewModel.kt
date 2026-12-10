@@ -40,7 +40,7 @@ import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.trackactionsheet.presentation.entity.TrackActionResult
 import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 
-class PlaylistDetailsViewModel(
+internal class PlaylistDetailsViewModel(
     private val playlistId: String,
     private val playerInteractor: PlayerInteractor,
     private val playlistInteractor: PlaylistInteractor,
@@ -292,7 +292,7 @@ class PlaylistDetailsViewModel(
     }
 }
 
-data class PlaylistDetailsScreenData(
+internal data class PlaylistDetailsScreenData(
     val playlist: PlaylistModel,
     val records: List<PlaylistRecordModel>,
 ) {
@@ -301,7 +301,7 @@ data class PlaylistDetailsScreenData(
     val subtitle = playlist.description
 }
 
-data class PlaylistPlayingState(
+internal data class PlaylistPlayingState(
     val playingTrack: TrackModel? = null,
     val playerStatus: PlayerStatusModel = PlayerStatusModel.IDLE,
 )

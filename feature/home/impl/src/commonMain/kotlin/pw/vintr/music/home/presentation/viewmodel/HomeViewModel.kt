@@ -25,7 +25,7 @@ import pw.vintr.music.home.presentation.mapper.toPresentationModel
 import pw.vintr.music.home.presentation.model.FlowPlayingState
 import pw.vintr.music.home.presentation.model.HomeScreenPresentationModel
 
-class HomeViewModel(
+internal class HomeViewModel(
     private val getMainPageContentUseCase: GetMainPageContentUseCase,
     private val getShuffledTracksPageUseCase: GetShuffledTracksPageUseCase,
     private val playerInteractor: PlayerInteractor,

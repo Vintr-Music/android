@@ -7,7 +7,7 @@ import pw.vintr.music.core.navigation.navGraph.bottomSheet
 import pw.vintr.music.core.ui.tools.extension.Empty
 import pw.vintr.music.playlist.addtrack.presentation.ui.PlaylistAddTrackScreen
 
-fun NavGraphBuilder.playlistAddTrackEntry() {
+internal fun NavGraphBuilder.playlistAddTrackEntry() {
     bottomSheet(
         route = PlaylistAddTrackNavigationScreen.routeTemplate,
         arguments = listOf(

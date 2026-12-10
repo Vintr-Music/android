@@ -55,7 +55,7 @@ private const val KEY_NAME = "name"
 private const val KEY_DESCRIPTION = "description"
 
 @Composable
-fun PlaylistEditScreen(
+internal fun PlaylistEditScreen(
     playlistId: String,
     viewModel: PlaylistEditViewModel = koinViewModel { parametersOf(playlistId) },
 ) {

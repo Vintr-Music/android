@@ -18,7 +18,7 @@ import pw.vintr.music.playlist.common.domain.model.PlaylistModel
 import pw.vintr.music.playlist.common.domain.model.PlaylistRecordModel
 import pw.vintr.music.playlist.common.domain.model.toModel
 
-class PlaylistInteractor(
+internal class PlaylistInteractor(
     private val playlistRepository: PlaylistRepository,
 ) : BaseInteractor() {
 

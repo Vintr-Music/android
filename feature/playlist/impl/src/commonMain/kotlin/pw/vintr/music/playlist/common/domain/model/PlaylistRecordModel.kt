@@ -5,14 +5,14 @@ import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.network.NetworkConfig
 import pw.vintr.music.playlist.common.data.dto.record.PlaylistRecordDto
 
-data class PlaylistRecordModel(
+internal data class PlaylistRecordModel(
     val id: String,
     val playlistId: String,
     val ordinal: Int,
     val track: TrackModel,
 )
 
-fun PlaylistRecordDto.toModel() = PlaylistRecordModel(
+internal fun PlaylistRecordDto.toModel() = PlaylistRecordModel(
     id = id,
     playlistId = playlistId,
     ordinal = ordinal,

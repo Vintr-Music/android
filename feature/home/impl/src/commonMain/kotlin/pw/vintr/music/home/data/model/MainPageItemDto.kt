@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import pw.vintr.music.core.data.library.dto.album.AlbumDto
 
 @Serializable
-data class MainPageItemDto(
+internal data class MainPageItemDto(
     @SerialName("artist")
     val artist: String,
     @SerialName("albums")

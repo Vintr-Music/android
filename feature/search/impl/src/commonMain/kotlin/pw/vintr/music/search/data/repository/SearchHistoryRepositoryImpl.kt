@@ -6,7 +6,7 @@ import pw.vintr.music.search.data.source.SearchHistoryCacheDataSource
 import pw.vintr.music.search.data.mapper.toQueries
 import pw.vintr.music.search.domain.repository.SearchHistoryRepository
 
-class SearchHistoryRepositoryImpl(
+internal class SearchHistoryRepositoryImpl(
     private val searchHistoryCacheDataSource: SearchHistoryCacheDataSource,
 ) : SearchHistoryRepository {
 

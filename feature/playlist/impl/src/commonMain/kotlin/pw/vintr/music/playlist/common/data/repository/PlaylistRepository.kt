@@ -6,7 +6,7 @@ import pw.vintr.music.playlist.common.data.dto.PlaylistUpdateRecordsDto
 import pw.vintr.music.playlist.common.data.dto.record.PlaylistRecordCreateDto
 import pw.vintr.music.playlist.common.data.source.PlaylistRemoteDataSource
 
-class PlaylistRepository(private val remoteDataSource: PlaylistRemoteDataSource) {
+internal class PlaylistRepository(private val remoteDataSource: PlaylistRemoteDataSource) {
 
     suspend fun getPlaylists(containsTrackId: String? = null) = remoteDataSource
         .getPlaylists(containsTrackId)

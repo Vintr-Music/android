@@ -6,7 +6,7 @@ import pw.vintr.music.feature.home.impl.resources.welcome_title_day
 import pw.vintr.music.feature.home.impl.resources.welcome_title_evening
 import pw.vintr.music.feature.home.impl.resources.welcome_title_morning
 
-enum class MainPageWelcomePresentationModel(
+internal enum class MainPageWelcomePresentationModel(
     val titleRes: StringResource,
 ) {
     MORNING(titleRes = Res.string.welcome_title_morning),

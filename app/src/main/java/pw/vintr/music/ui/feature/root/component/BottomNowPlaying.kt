@@ -1,4 +1,4 @@
-package pw.vintr.music.ui.common.player
+package pw.vintr.music.ui.feature.root.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,9 +25,10 @@ import pw.vintr.music.core.ui.kit.separator.LineSeparator
 import pw.vintr.music.core.ui.theme.RubikMedium16
 import pw.vintr.music.core.ui.theme.RubikRegular14
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
+import pw.vintr.music.player.presentation.ui.PlayerStatePager
 
 @Composable
-fun BottomNowPlaying(
+internal fun BottomNowPlaying(
     modifier: Modifier = Modifier,
     state: PlayerStateHolderModel,
     onClick: () -> Unit = {},
@@ -41,13 +42,12 @@ fun BottomNowPlaying(
             .fillMaxWidth()
             .height(60.dp)
             .clickable { onClick() }
-            .background(MaterialTheme.colorScheme.background)
+            .background(MaterialTheme.colorScheme.background),
     ) {
         LineSeparator()
         Spacer(modifier = Modifier.weight(1f))
         Row(
-            modifier = modifier
-                .fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (state.currentTrack != null) {
@@ -84,7 +84,7 @@ fun BottomNowPlaying(
             ButtonPlayerStateIcon(
                 isPlaying = playerStatus == PlayerStatusModel.PLAYING,
                 isLoading = playerStatus == PlayerStatusModel.LOADING,
-                onClick = { onControlClick() }
+                onClick = { onControlClick() },
             )
             Spacer(modifier = Modifier.width(20.dp))
         }

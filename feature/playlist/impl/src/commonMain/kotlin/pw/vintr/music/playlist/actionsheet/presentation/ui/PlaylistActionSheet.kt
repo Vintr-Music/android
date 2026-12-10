@@ -56,7 +56,7 @@ import pw.vintr.music.playlist.actionsheet.presentation.entity.PlaylistActionShe
 import pw.vintr.music.playlist.actionsheet.presentation.viewmodel.PlaylistActionViewModel
 
 @Composable
-fun PlaylistActionSheet(
+internal fun PlaylistActionSheet(
     actionSheetInfo: PlaylistActionSheetInfo,
     allowedActions: List<PlaylistAction> = listOf(
         PlaylistAction.PLAY_NEXT,

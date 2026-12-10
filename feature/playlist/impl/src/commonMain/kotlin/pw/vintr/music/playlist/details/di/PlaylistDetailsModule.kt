@@ -4,7 +4,7 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import pw.vintr.music.playlist.details.presentation.viewmodel.PlaylistDetailsViewModel
 
-val playlistDetailsModule = module {
+internal val playlistDetailsModule = module {
     viewModel { params ->
         PlaylistDetailsViewModel(
             playlistId = params.get(),

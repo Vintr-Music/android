@@ -1,6 +1,6 @@
 package pw.vintr.music.playlist.common.domain.usecase
 
-class ValidatePlaylistDescriptionUseCase {
+internal class ValidatePlaylistDescriptionUseCase {
 
     companion object {
         private const val PLAYLIST_DESCRIPTION_MAX_LENGTH = 500

@@ -10,7 +10,7 @@ import pw.vintr.music.core.presentation.base.BaseViewModel
 import pw.vintr.music.core.presentation.base.mapToScreenState
 import pw.vintr.music.favorite.domain.FavoriteArtistsInteractor
 
-class ArtistFavoriteListViewModel(
+internal class ArtistFavoriteListViewModel(
     private val favoriteArtistsInteractor: FavoriteArtistsInteractor,
 ) : BaseViewModel() {
 

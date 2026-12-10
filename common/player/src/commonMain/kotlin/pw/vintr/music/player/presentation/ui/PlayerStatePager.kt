@@ -1,4 +1,4 @@
-package pw.vintr.music.ui.common.player
+package pw.vintr.music.player.presentation.ui
 
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -12,8 +12,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
+import pw.vintr.music.core.domain.library.model.track.TrackModel
 import kotlin.math.absoluteValue
 
 @Composable
@@ -26,7 +26,7 @@ fun PlayerStatePager(
 ) {
     val pagerState = rememberPagerState(
         initialPage = state.currentTrackIndex,
-        pageCount = { state.session.tracks.size }
+        pageCount = { state.session.tracks.size },
     )
 
     var isUserScroll by remember { mutableStateOf(false) }
@@ -37,7 +37,6 @@ fun PlayerStatePager(
         }
     }
 
-    // Sync pager state with player state when track changes
     LaunchedEffect(state.currentTrackIndex) {
         val currentTrackIndex = state.currentTrackIndex
         val currentPage = pagerState.settledPage
@@ -48,7 +47,6 @@ fun PlayerStatePager(
         }
     }
 
-    // Handle user-initiated page changes
     LaunchedEffect(pagerState) {
         snapshotFlow { pagerState.settledPage }.collect { page ->
             if (isUserScroll) {
@@ -66,10 +64,6 @@ fun PlayerStatePager(
         pageSpacing = pageSpacing,
     ) { page ->
         val track = state.session.tracks[page]
-
-        pageContent(
-            track,
-            openPercentage,
-        )
+        pageContent(track, openPercentage)
     }
 }

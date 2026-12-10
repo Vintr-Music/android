@@ -14,8 +14,6 @@ import pw.vintr.music.ui.feature.equalizer.EqualizerViewModel
 import pw.vintr.music.ui.feature.library.artist.ArtistListViewModel
 import pw.vintr.music.ui.feature.login.LoginViewModel
 import pw.vintr.music.ui.feature.menu.MenuViewModel
-import pw.vintr.music.ui.feature.nowPlaying.NowPlayingViewModel
-import pw.vintr.music.ui.feature.nowPlaying.manageSession.ManageSessionViewModel
 import pw.vintr.music.ui.feature.register.RegisterViewModel
 import pw.vintr.music.ui.feature.root.RootViewModel
 import pw.vintr.music.ui.feature.server.accessControl.ServerAccessControlViewModel
@@ -84,10 +82,8 @@ val presentationModule = module {
             playerInteractor = get(),
         )
     }
-    viewModel { NowPlayingViewModel(get()) }
     viewModel { EqualizerViewModel(get()) }
     viewModel { ConfirmViewModel() }
-    viewModel { ManageSessionViewModel(get()) }
 
     viewModel { TrackActionViewModel(get()) }
     viewModel { AlbumActionViewModel() }

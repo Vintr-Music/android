@@ -11,7 +11,7 @@ import pw.vintr.music.playlist.common.domain.interactor.PlaylistInteractor
 import pw.vintr.music.playlist.common.domain.usecase.ValidatePlaylistDescriptionUseCase
 import pw.vintr.music.playlist.common.domain.usecase.ValidatePlaylistNameUseCase
 
-class PlaylistCreateViewModel(
+internal class PlaylistCreateViewModel(
     private val playlistInteractor: PlaylistInteractor,
     private val validatePlaylistNameUseCase: ValidatePlaylistNameUseCase,
     private val validatePlaylistDescriptionUseCase: ValidatePlaylistDescriptionUseCase,
@@ -53,7 +53,7 @@ class PlaylistCreateViewModel(
     }
 }
 
-data class PlaylistCreateScreenState(
+internal data class PlaylistCreateScreenState(
     val name: String = String.Empty,
     val description: String = String.Empty,
     val isCreating: Boolean = false,

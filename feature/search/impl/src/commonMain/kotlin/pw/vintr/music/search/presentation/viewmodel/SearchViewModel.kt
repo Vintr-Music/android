@@ -23,7 +23,7 @@ import pw.vintr.music.search.presentation.model.SearchContentState
 import pw.vintr.music.trackactionsheet.domain.model.TrackAction
 import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 
-class SearchViewModel(
+internal class SearchViewModel(
     private val searchLibraryUseCase: SearchLibraryUseCase,
     private val playerInteractor: PlayerInteractor,
     private val searchHistoryInteractor: SearchHistoryInteractor,

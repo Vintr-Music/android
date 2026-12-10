@@ -1,23 +1,23 @@
-package pw.vintr.music.ui.feature.nowPlaying
-import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
+package pw.vintr.music.nowplaying.player.presentation.viewmodel
 
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.audio.player.domain.interactor.PlayerInteractor
 import pw.vintr.music.core.audio.player.domain.model.config.PlayerRepeatMode
 import pw.vintr.music.core.audio.player.domain.model.config.PlayerShuffleMode
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerProgressModel
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
-import pw.vintr.music.core.presentation.base.BaseViewModel
-import pw.vintr.music.trackactionsheet.domain.model.TrackAction
+import pw.vintr.music.core.domain.library.model.track.TrackModel
 import pw.vintr.music.core.navigation.navigator.NavigatorType
-import pw.vintr.music.ui.navigation.Screen
+import pw.vintr.music.core.presentation.base.BaseViewModel
+import pw.vintr.music.nowplaying.managesession.presentation.navigation.ManageSessionNavigationScreen
+import pw.vintr.music.trackactionsheet.domain.model.TrackAction
+import pw.vintr.music.trackactionsheet.presentation.navigation.TrackActionNavigationScreen
 
-class NowPlayingViewModel(
+internal class NowPlayingViewModel(
     private val playerInteractor: PlayerInteractor,
 ) : BaseViewModel() {
 
@@ -34,24 +34,16 @@ class NowPlayingViewModel(
 
     val playerProgressFlow = combine(
         playerInteractor.playProgressState,
-        seekProgress
+        seekProgress,
     ) { playerProgress, seekSnapshot ->
         val isLoading = playerProgress.isLoading
         val seekCurrentMedia = seekSnapshot.seekMediaId == playerProgress.mediaId
 
         val progress = when {
-            seekSnapshot.isSeeking -> {
-                seekSnapshot.value
-            }
-            playerProgress.isOnStart -> {
-                playerProgress.progress
-            }
-            isLoading && seekCurrentMedia -> {
-                seekSnapshot.value
-            }
-            else -> {
-                playerProgress.progress
-            }
+            seekSnapshot.isSeeking -> seekSnapshot.value
+            playerProgress.isOnStart -> playerProgress.progress
+            isLoading && seekCurrentMedia -> seekSnapshot.value
+            else -> playerProgress.progress
         }
 
         playerProgress.copy(progress = progress)
@@ -85,7 +77,6 @@ class NowPlayingViewModel(
             PlayerRepeatMode.ON_SINGLE -> PlayerRepeatMode.OFF
             PlayerRepeatMode.ON_SESSION -> PlayerRepeatMode.ON_SINGLE
         }
-
         playerInteractor.setRepeatMode(nextMode)
     }
 
@@ -94,7 +85,6 @@ class NowPlayingViewModel(
             PlayerShuffleMode.OFF -> PlayerShuffleMode.ON
             PlayerShuffleMode.ON -> PlayerShuffleMode.OFF
         }
-
         playerInteractor.setShuffleMode(nextMode)
     }
 
@@ -124,14 +114,14 @@ class NowPlayingViewModel(
                     TrackAction.ADD_TO_PLAYLIST,
                 ),
             ),
-            type = NavigatorType.Root
+            type = NavigatorType.Root,
         )
     }
 
     fun openManageSession() {
         navigator.forward(
-            screen = Screen.ManageSession,
-            type = NavigatorType.Root
+            screen = ManageSessionNavigationScreen,
+            type = NavigatorType.Root,
         )
     }
 }

@@ -8,7 +8,7 @@ import pw.vintr.music.core.navigation.navGraph.bottomSheet
 import pw.vintr.music.playlist.actionsheet.presentation.entity.PlaylistActionSheetInfo
 import pw.vintr.music.playlist.actionsheet.presentation.ui.PlaylistActionSheet
 
-fun NavGraphBuilder.playlistActionSheetEntry() {
+internal fun NavGraphBuilder.playlistActionSheetEntry() {
     bottomSheet(
         route = PlaylistActionNavigationScreen.routeTemplate,
         arguments = listOf(
