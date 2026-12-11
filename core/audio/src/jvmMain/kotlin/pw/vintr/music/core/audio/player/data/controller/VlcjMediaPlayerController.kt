@@ -3,6 +3,8 @@ package pw.vintr.music.core.audio.player.data.controller
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import pw.vintr.music.core.audio.player.data.engine.AuthenticatedMediaProxy
+import pw.vintr.music.core.audio.player.data.engine.VlcjPlaybackAuthOptions
 import pw.vintr.music.core.audio.player.data.engine.VlcjPlaybackCore
 import pw.vintr.music.core.audio.player.domain.controller.MediaPlayerController
 import pw.vintr.music.core.audio.player.domain.controller.PlaybackMediaItem
@@ -10,11 +12,17 @@ import pw.vintr.music.core.audio.player.domain.model.config.PlayerRepeatMode
 import pw.vintr.music.core.audio.player.domain.model.config.PlayerShuffleMode
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.base.MediaPlayerEventAdapter
+import java.util.logging.Level
+import java.util.logging.Logger
 import kotlin.random.Random
 
 class VlcjMediaPlayerController(
     private val playbackCore: VlcjPlaybackCore,
+    private val playbackAuthOptions: VlcjPlaybackAuthOptions,
+    private val mediaProxy: AuthenticatedMediaProxy,
 ) : MediaPlayerController {
+
+    private val logger = Logger.getLogger(VlcjMediaPlayerController::class.java.name)
 
     private val eventSink = MutableSharedFlow<Unit>(extraBufferCapacity = 64)
     override val events: Flow<Unit> = eventSink.asSharedFlow()
@@ -22,6 +30,8 @@ class VlcjMediaPlayerController(
     private val mediaItems = mutableListOf<PlaybackMediaItem>()
     private var currentIndex: Int = -1
     private var buffering = false
+    private var hasPlaybackError = false
+    private var hasReachedPlaying = false
 
     override var repeatMode: PlayerRepeatMode = PlayerRepeatMode.OFF
     override var shuffleMode: PlayerShuffleMode = PlayerShuffleMode.OFF
@@ -29,6 +39,8 @@ class VlcjMediaPlayerController(
     private val mediaPlayerListener = object : MediaPlayerEventAdapter() {
         override fun playing(mediaPlayer: MediaPlayer) {
             buffering = false
+            hasPlaybackError = false
+            hasReachedPlaying = true
             emitEvent()
         }
 
@@ -42,11 +54,40 @@ class VlcjMediaPlayerController(
         }
 
         override fun finished(mediaPlayer: MediaPlayer) {
-            mediaPlayer.submit { handleTrackEnded() }
+            mediaPlayer.submit {
+                // m4a over broken HTTP seek often "finishes" instantly without ever playing.
+                // Do not cascade through the whole session in that case.
+                if (!hasReachedPlaying) {
+                    buffering = false
+                    hasPlaybackError = true
+                    logPlaybackFailure(mediaPlayer, reason = "finished before playing (likely demux/seek failure)")
+                    emitEvent()
+                    return@submit
+                }
+                handleTrackEnded()
+            }
         }
 
         override fun buffering(mediaPlayer: MediaPlayer, newCache: Float) {
-            buffering = true
+            buffering = newCache < 100f
+            if (buffering) {
+                hasPlaybackError = false
+            }
+            emitEvent()
+        }
+
+        override fun lengthChanged(mediaPlayer: MediaPlayer, newLength: Long) {
+            if (newLength > 0L) {
+                buffering = false
+                hasPlaybackError = false
+            }
+            emitEvent()
+        }
+
+        override fun error(mediaPlayer: MediaPlayer) {
+            buffering = false
+            hasPlaybackError = true
+            logPlaybackFailure(mediaPlayer, reason = "mediaPlayer.error event")
             emitEvent()
         }
 
@@ -57,6 +98,7 @@ class VlcjMediaPlayerController(
 
     override suspend fun connect() {
         if (!playbackCore.initialize()) return
+        mediaProxy.ensureStarted()
         playbackCore.withPlayer { player ->
             player.events().addMediaPlayerEventListener(mediaPlayerListener)
         }
@@ -68,9 +110,11 @@ class VlcjMediaPlayerController(
             player.events().removeMediaPlayerEventListener(mediaPlayerListener)
         }
         playbackCore.release()
+        mediaProxy.stop()
         mediaItems.clear()
         currentIndex = -1
         buffering = false
+        hasPlaybackError = false
     }
 
     override fun setMediaItems(items: List<PlaybackMediaItem>, startIndex: Int, startPositionMs: Long) {
@@ -189,7 +233,10 @@ class VlcjMediaPlayerController(
         get() = playbackCore.mediaPlayer?.status()?.isPlaying == true
 
     override val isLoading: Boolean
-        get() = buffering || (playbackCore.isAvailable && mediaItems.isNotEmpty() && duration <= 0L && isPlaying.not())
+        get() = !hasPlaybackError && (
+            buffering ||
+                (playbackCore.isAvailable && mediaItems.isNotEmpty() && duration <= 0L && isPlaying.not())
+            )
 
     override val mediaItemCount: Int
         get() = mediaItems.size
@@ -197,13 +244,66 @@ class VlcjMediaPlayerController(
     private fun playIndex(index: Int, positionMs: Long) {
         val item = mediaItems.getOrNull(index) ?: return
         currentIndex = index
+        buffering = true
+        hasPlaybackError = false
+        hasReachedPlaying = false
+        playbackCore.clearNativeLogBuffer()
         playbackCore.withPlayer { player ->
             player.controls().stop()
-            player.media().play(item.uri)
-            if (positionMs > 0L) {
+            // LibVLC cannot send Bearer headers reliably — stream via Range-capable localhost proxy.
+            val playableUri = mediaProxy.proxyUrl(item.mediaId, item.uri)
+            val demuxOptions = mediaProxy.demuxOptionsFor(item.uri)
+            logger.log(
+                Level.INFO,
+                "Starting VLC mediaId=${item.mediaId}; ${playbackAuthOptions.describeAuthPresence()}; " +
+                    "playableUri=$playableUri; demux=${demuxOptions.toList()}; upstream=${item.uri}",
+            )
+            val started = player.media().play(playableUri, *demuxOptions)
+            if (!started) {
+                buffering = false
+                hasPlaybackError = true
+                logPlaybackFailure(player, reason = "media().play returned false")
+            } else if (positionMs > 0L) {
                 player.controls().setTime(positionMs)
             }
         }
+    }
+
+    private fun logPlaybackFailure(mediaPlayer: MediaPlayer, reason: String) {
+        val item = mediaItems.getOrNull(currentIndex)
+        val status = runCatching {
+            val s = mediaPlayer.status()
+            "state=${s.state()}, playable=${s.isPlayable}, length=${s.length()}"
+        }.getOrElse { "status unavailable: ${it.message}" }
+        val nativeLogs = playbackCore.snapshotNativeLogs()
+        val httpProbe = item?.uri?.let(playbackAuthOptions::diagnoseHttp) ?: "no uri"
+        logger.log(
+            Level.WARNING,
+            buildString {
+                append("VLC playback error (")
+                append(reason)
+                append("): mediaId=")
+                append(item?.mediaId)
+                append("; ")
+                append(playbackAuthOptions.describeAuthPresence())
+                append("; ")
+                append(status)
+                append("; uri=")
+                append(item?.uri)
+                append("; probe=")
+                append(httpProbe)
+                if (nativeLogs.isEmpty()) {
+                    append("; nativeLogs=<empty>")
+                } else {
+                    append("; nativeLogs=\n")
+                    nativeLogs.forEach { line ->
+                        append("  ")
+                        append(line)
+                        append('\n')
+                    }
+                }
+            },
+        )
     }
 
     private fun handleTrackEnded() {

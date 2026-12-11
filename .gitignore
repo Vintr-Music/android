@@ -14,3 +14,6 @@ keystore.properties
 /.kotlin/errors
 /.kotlin/sessions
 /android-app/release/
+
+# Portable LibVLC downloaded by :desktop-app:ensureVlcNatives
+/desktop-app/desktopLibs/

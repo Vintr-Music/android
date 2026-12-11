@@ -23,7 +23,9 @@ kotlin {
             implementation(libs.androidx.core.ktx)
         }
         jvmMain.dependencies {
+            implementation(project(":core:network"))
             implementation(libs.vlcj)
+            implementation(libs.okhttp)
         }
     }
 }
