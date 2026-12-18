@@ -28,6 +28,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.albumdetails.presentation.navigation.albumDetailsEntry
 import pw.vintr.music.artistdetails.presentation.navigation.artistDetailsEntries
 import pw.vintr.music.artistlist.presentation.navigation.artistListEntry
+import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.navigation.navigator.Navigator
 import pw.vintr.music.core.navigation.navigator.NavigatorAction
 import pw.vintr.music.core.navigation.navigator.NavigatorEffect
@@ -39,6 +40,7 @@ import pw.vintr.music.core.ui.kit.sliding.BottomSheetScaffoldState
 import pw.vintr.music.core.ui.kit.sliding.rememberBottomSheetScaffoldState
 import pw.vintr.music.core.ui.tools.compose.PlatformBackHandler
 import pw.vintr.music.core.ui.tools.compose.StatusBarEffect
+import pw.vintr.music.core.ui.tools.compose.isDesktopPlatform
 import pw.vintr.music.equalizer.presentation.navigation.equalizerEntry
 import pw.vintr.music.favorite.albumfavoritelist.presentation.navigation.albumFavoriteListEntry
 import pw.vintr.music.favorite.artistfavoritelist.presentation.navigation.artistFavoriteListEntry
@@ -47,6 +49,10 @@ import pw.vintr.music.library.presentation.navigation.libraryEntry
 import pw.vintr.music.menu.presentation.navigation.menuEntry
 import pw.vintr.music.playlist.common.presentation.navigation.playlistContentEntries
 import pw.vintr.music.root.presentation.navigation.Tab
+import pw.vintr.music.root.presentation.ui.component.DesktopNavigationRail
+import pw.vintr.music.root.presentation.ui.component.DesktopNavigationRailItem
+import pw.vintr.music.root.presentation.ui.component.DesktopNowPlayingBar
+import pw.vintr.music.root.presentation.ui.component.DesktopRootLayout
 import pw.vintr.music.root.presentation.ui.component.NowPlayingLayout
 import pw.vintr.music.root.presentation.viewmodel.RootViewModel
 import pw.vintr.music.search.presentation.navigation.searchEntry
@@ -64,7 +70,6 @@ internal fun RootScreen(
     val navController = rememberNavController()
     val tabs = viewModel.bottomTabs.collectAsState()
     val playerState = viewModel.playerStateFlow.collectAsState()
-    val scaffoldState = rememberBottomSheetScaffoldState()
 
     LaunchedEffect(key1 = true) {
         val navBackStackEntry = navController.currentBackStackEntry
@@ -73,48 +78,87 @@ internal fun RootScreen(
         currentDestination?.route?.let { viewModel.restoreNavigatorType(it) }
     }
 
-    NowPlayingLayout(
-        modifier = Modifier
-            .background(MaterialTheme.colorScheme.background)
-            .fillMaxSize(),
-        state = playerState.value,
-        scaffoldState = scaffoldState,
-        onControlClick = {
-            viewModel.onNowPlayingControlClick(playerState.value)
-        },
-        onSeekToTrack = { index ->
-            viewModel.seekToTrack(index)
-        },
-        content = { modifier ->
-            NavHost(
-                modifier = modifier.fillMaxSize(),
-                navController = navController,
-                startDestination = Tab.Home.route,
-                enterTransition = { EnterTransition.None },
-                exitTransition = { ExitTransition.None },
-            ) {
-                tabs.value.forEach { tab ->
-                    composable(tab.route) {
-                        TabNavigation(
-                            modifier = Modifier.fillMaxSize(),
-                            rootScreen = tab.rootScreen,
-                            navigatorType = tab.navigatorType,
-                            scaffoldState = scaffoldState,
+    if (isDesktopPlatform) {
+        DesktopRootScreen(
+            viewModel = viewModel,
+            navController = navController,
+            tabs = tabs.value,
+        )
+    } else {
+        val scaffoldState = rememberBottomSheetScaffoldState()
+
+        NowPlayingLayout(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.background)
+                .fillMaxSize(),
+            state = playerState.value,
+            scaffoldState = scaffoldState,
+            onControlClick = {
+                viewModel.onNowPlayingControlClick(playerState.value)
+            },
+            onSeekToTrack = { index ->
+                viewModel.seekToTrack(index)
+            },
+            content = { modifier ->
+                RootTabHost(
+                    modifier = modifier,
+                    navController = navController,
+                    tabs = tabs.value,
+                    scaffoldState = scaffoldState,
+                )
+            },
+            bottomNavigation = { modifier ->
+                AppNavigationBar(modifier = modifier) {
+                    val navBackStackEntry by navController.currentBackStackEntryAsState()
+                    val currentDestination = navBackStackEntry?.destination
+
+                    tabs.value.forEach { tab ->
+                        val isSelected = currentDestination?.hierarchy
+                            ?.any { it.route == tab.route } == true
+
+                        AppNavBarItem(
+                            selected = isSelected,
+                            icon = tab.icon,
+                            onClick = {
+                                if (isSelected) {
+                                    viewModel.backToTabStart(tab.navigatorType)
+                                } else {
+                                    navController.openTab(tab)
+                                    viewModel.setNavigatorType(tab.navigatorType)
+                                }
+                            },
                         )
                     }
                 }
-            }
-        },
-        bottomNavigation = { modifier ->
-            AppNavigationBar(modifier = modifier) {
-                val navBackStackEntry by navController.currentBackStackEntryAsState()
-                val currentDestination = navBackStackEntry?.destination
+            },
+        )
+    }
+}
 
-                tabs.value.forEach { tab ->
+@Composable
+@OptIn(ExperimentalMaterialApi::class)
+private fun DesktopRootScreen(
+    viewModel: RootViewModel,
+    navController: androidx.navigation.NavHostController,
+    tabs: List<Tab>,
+) {
+    val playerState by viewModel.playerStateFlow.collectAsState()
+    val progressState by viewModel.playerProgressFlow.collectAsState()
+    val volume by viewModel.volumeState.collectAsState()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
+
+    DesktopRootLayout(
+        modifier = Modifier
+            .background(MaterialTheme.colorScheme.background)
+            .fillMaxSize(),
+        navigationRail = {
+            DesktopNavigationRail(
+                items = tabs.map { tab ->
                     val isSelected = currentDestination?.hierarchy
                         ?.any { it.route == tab.route } == true
 
-                    AppNavBarItem(
+                    DesktopNavigationRailItem(
                         selected = isSelected,
                         icon = tab.icon,
                         onClick = {
@@ -126,10 +170,74 @@ internal fun RootScreen(
                             }
                         },
                     )
-                }
-            }
+                },
+            )
+        },
+        nowPlayingBar = {
+            DesktopNowPlayingBar(
+                playerState = playerState,
+                progress = progressState,
+                volume = volume,
+                onVolumeChange = viewModel::setVolume,
+                onSeek = viewModel::onSeek,
+                onSeekEnd = viewModel::onSeekEnd,
+                onBackward = viewModel::backward,
+                onChangePlayerState = {
+                    when (playerState.status) {
+                        PlayerStatusModel.IDLE,
+                        PlayerStatusModel.LOADING,
+                        PlayerStatusModel.PAUSED -> viewModel.resume()
+                        PlayerStatusModel.PLAYING -> viewModel.pause()
+                    }
+                },
+                onForward = viewModel::forward,
+                onSetNextRepeatMode = viewModel::setNextRepeatMode,
+                onSetNextShuffleMode = viewModel::setNextShuffleMode,
+                onManageSessionClick = viewModel::openManageSession,
+                onTrackActionClick = {
+                    playerState.currentTrack?.let(viewModel::openTrackAction)
+                },
+                onArtworkClick = viewModel::openCurrentAlbum,
+                onEqualizerClick = viewModel::openEqualizer,
+            )
+        },
+        content = {
+            RootTabHost(
+                modifier = Modifier.fillMaxSize(),
+                navController = navController,
+                tabs = tabs,
+                scaffoldState = null,
+            )
         },
     )
+}
+
+@OptIn(ExperimentalMaterialApi::class)
+@Composable
+private fun RootTabHost(
+    modifier: Modifier,
+    navController: androidx.navigation.NavHostController,
+    tabs: List<Tab>,
+    scaffoldState: BottomSheetScaffoldState?,
+) {
+    NavHost(
+        modifier = modifier.fillMaxSize(),
+        navController = navController,
+        startDestination = Tab.Home.route,
+        enterTransition = { EnterTransition.None },
+        exitTransition = { ExitTransition.None },
+    ) {
+        tabs.forEach { tab ->
+            composable(tab.route) {
+                TabNavigation(
+                    modifier = Modifier.fillMaxSize(),
+                    rootScreen = tab.rootScreen,
+                    navigatorType = tab.navigatorType,
+                    scaffoldState = scaffoldState,
+                )
+            }
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterialApi::class)
@@ -139,7 +247,7 @@ private fun TabNavigation(
     rootScreen: NavigationScreen,
     navigatorType: NavigatorType,
     navigator: Navigator = koinInject(),
-    scaffoldState: BottomSheetScaffoldState,
+    scaffoldState: BottomSheetScaffoldState?,
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -147,7 +255,9 @@ private fun TabNavigation(
     val coroutineScope = rememberCoroutineScope()
 
     fun closeNowPlaying() {
-        coroutineScope.launch { scaffoldState.bottomSheetState.collapse() }
+        scaffoldState?.let { state ->
+            coroutineScope.launch { state.bottomSheetState.collapse() }
+        }
     }
 
     NavigatorEffect(
@@ -186,7 +296,8 @@ private fun TabNavigation(
         albumFavoriteListEntry()
     }
 
-    PlatformBackHandler(enabled = scaffoldState.bottomSheetState.isExpanded) {
+    val nowPlayingExpanded = scaffoldState?.bottomSheetState?.isExpanded == true
+    PlatformBackHandler(enabled = nowPlayingExpanded) {
         closeNowPlaying()
     }
 }

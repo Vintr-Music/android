@@ -324,6 +324,12 @@ class PlayerInteractor(
         playerSnapshotFlow.update { snapshot -> snapshot.copy(shuffleMode = shuffleMode) }
     }
 
+    fun getVolume(): Float = mediaPlayerController.volume
+
+    fun setVolume(volume: Float) {
+        mediaPlayerController.volume = volume.coerceIn(0f, 1f)
+    }
+
     suspend fun destroySession() {
         mediaPlayerController.stop()
         mediaPlayerController.clearMediaItems()

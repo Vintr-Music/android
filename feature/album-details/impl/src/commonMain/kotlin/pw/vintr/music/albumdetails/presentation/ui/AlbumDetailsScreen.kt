@@ -28,6 +28,7 @@ import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonFavorite
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.library.TrackView
 import pw.vintr.music.core.ui.kit.modifier.actionHeaderBackground
 import pw.vintr.music.core.ui.kit.toolbar.ToolbarRegular
@@ -52,6 +53,7 @@ internal fun AlbumDetailsScreen(
 
     val collapsingLayoutState = rememberCollapsingLayoutState()
     val listState = rememberLazyListState()
+    val contentInsets = LocalContentInsets.current
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -82,7 +84,10 @@ internal fun AlbumDetailsScreen(
                             Column(
                                 modifier = Modifier
                                     .align(Alignment.BottomStart)
-                                    .padding(horizontal = 20.dp)
+                                    .padding(
+                                        start = 20.dp + contentInsets.start,
+                                        end = 20.dp + contentInsets.end,
+                                    )
                                     .pin(),
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
@@ -119,7 +124,11 @@ internal fun AlbumDetailsScreen(
 
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 28.dp),
+                    contentPadding = PaddingValues(
+                        start = contentInsets.start,
+                        end = contentInsets.end,
+                        bottom = contentInsets.bottom + 28.dp,
+                    ),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     state = listState,
                 ) {
@@ -128,8 +137,12 @@ internal fun AlbumDetailsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .actionHeaderBackground()
-                                .padding(horizontal = 20.dp)
-                                .padding(top = 20.dp, bottom = 4.dp),
+                                .padding(
+                                    start = 20.dp,
+                                    end = 20.dp,
+                                    top = 20.dp,
+                                    bottom = 4.dp,
+                                ),
                         ) {
                             ButtonFavorite(
                                 modifier = Modifier

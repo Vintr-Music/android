@@ -40,6 +40,11 @@ interface MediaPlayerController {
 
     var shuffleMode: PlayerShuffleMode
 
+    /**
+     * Playback volume in range `0f..1f`.
+     */
+    var volume: Float
+
     val currentMediaItemId: String?
 
     val currentPosition: Long

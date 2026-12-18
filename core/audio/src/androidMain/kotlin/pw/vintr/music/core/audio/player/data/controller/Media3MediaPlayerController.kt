@@ -120,6 +120,12 @@ class Media3MediaPlayerController(
             controller?.shuffleModeEnabled = value == PlayerShuffleMode.ON
         }
 
+    override var volume: Float
+        get() = controller?.volume ?: 1f
+        set(value) {
+            controller?.volume = value.coerceIn(0f, 1f)
+        }
+
     override val currentMediaItemId: String?
         get() = controller?.currentMediaItem?.mediaId
 

@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.resources.Res
 import pw.vintr.music.core.ui.resources.ic_back
 import pw.vintr.music.core.ui.theme.Bee1
@@ -40,12 +41,18 @@ fun ToolbarRegular(
     center: @Composable (BoxScope.() -> Unit)? = null,
     trailing: @Composable BoxScope.() -> Unit = { },
 ) {
+    val contentInsets = LocalContentInsets.current
+
     Row(
         modifier = modifier
             .fillMaxWidth()
             .statusBarsPadding()
             .height(REGULAR_TOOLBAR_HEIGHT)
-            .padding(paddingValues),
+            .padding(paddingValues)
+            .padding(
+                start = contentInsets.start,
+                end = contentInsets.end,
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showBackButton) {

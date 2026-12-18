@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Text
@@ -21,6 +22,7 @@ import coil3.request.crossfade
 import coil3.size.Size
 import org.jetbrains.compose.resources.stringResource
 import pw.vintr.music.core.audio.visualizer.domain.model.VisualizerState
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.modifier.artworkGradientOverlayBackground
 import pw.vintr.music.core.ui.kit.toolbar.collapsing.CollapsingLayoutState
 import pw.vintr.music.core.ui.kit.visualizer.Visualizer
@@ -43,6 +45,7 @@ internal fun HomeHeader(
     onShuffleFlowClick: () -> Unit = {},
 ) {
     val currentTrack = flowPlayingState.playingTrack
+    val contentInsets = LocalContentInsets.current
 
     Box(
         modifier = modifier
@@ -74,7 +77,11 @@ internal fun HomeHeader(
             modifier = Modifier
                 .statusBarsPadding()
                 .fillMaxWidth()
-                .wrapContentHeight(),
+                .wrapContentHeight()
+                .padding(
+                    start = contentInsets.start,
+                    end = contentInsets.end,
+                ),
         ) {
             Spacer(Modifier.height(20.dp))
             Text(

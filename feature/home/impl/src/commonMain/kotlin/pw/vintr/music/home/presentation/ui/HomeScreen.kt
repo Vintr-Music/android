@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.layout.PullRefreshLayout
 import pw.vintr.music.core.ui.kit.library.AlbumView
 import pw.vintr.music.core.ui.kit.library.rememberLibraryGridCellsCount
@@ -51,6 +52,7 @@ internal fun HomeScreen(
     val collapsingLayoutState = rememberCollapsingLayoutState()
     val cellsCount = rememberLibraryGridCellsCount()
     val gridState = rememberLazyGridState()
+    val contentInsets = LocalContentInsets.current
 
     LifecycleResumeEffect(Unit) {
         viewModel.refreshWelcome()
@@ -124,7 +126,12 @@ internal fun HomeScreen(
                         columns = GridCells.Fixed(cellsCount),
                         verticalArrangement = Arrangement.spacedBy(20.dp),
                         horizontalArrangement = Arrangement.spacedBy(20.dp),
-                        contentPadding = PaddingValues(20.dp)
+                        contentPadding = PaddingValues(
+                            start = 20.dp + contentInsets.start,
+                            top = 20.dp,
+                            end = 20.dp + contentInsets.end,
+                            bottom = 20.dp + contentInsets.bottom,
+                        )
                     ) {
                         screenData.items.forEach { item ->
                             item(

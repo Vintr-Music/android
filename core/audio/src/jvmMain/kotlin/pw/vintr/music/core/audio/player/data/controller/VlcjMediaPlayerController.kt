@@ -36,6 +36,17 @@ class VlcjMediaPlayerController(
     override var repeatMode: PlayerRepeatMode = PlayerRepeatMode.OFF
     override var shuffleMode: PlayerShuffleMode = PlayerShuffleMode.OFF
 
+    private var volumeInternal: Float = 1f
+
+    override var volume: Float
+        get() = volumeInternal
+        set(value) {
+            volumeInternal = value.coerceIn(0f, 1f)
+            playbackCore.withPlayer { player ->
+                player.audio().setVolume((volumeInternal * VLC_VOLUME_MAX).toInt())
+            }
+        }
+
     private val mediaPlayerListener = object : MediaPlayerEventAdapter() {
         override fun playing(mediaPlayer: MediaPlayer) {
             buffering = false
@@ -372,5 +383,6 @@ class VlcjMediaPlayerController(
 
     companion object {
         private const val PREVIOUS_TRACK_THRESHOLD_MS = 3_000L
+        private const val VLC_VOLUME_MAX = 100
     }
 }

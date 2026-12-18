@@ -23,6 +23,7 @@ kotlin {
             implementation(project(":feature:favorite:album-favorite-list:impl"))
             implementation(project(":feature:favorite:artist-favorite-list:impl"))
             implementation(project(":feature:now-playing:impl"))
+            implementation(project(":feature:action-sheet:track:api"))
             implementation(project(":common:player"))
             implementation(project(":core:audio"))
             implementation(libs.koin.core)

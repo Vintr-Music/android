@@ -54,6 +54,12 @@ class IosMediaPlayerController : MediaPlayerController {
     override var repeatMode: PlayerRepeatMode = PlayerRepeatMode.OFF
     override var shuffleMode: PlayerShuffleMode = PlayerShuffleMode.OFF
 
+    override var volume: Float = 1f
+        set(value) {
+            field = value.coerceIn(0f, 1f)
+            player?.volume = field
+        }
+
     override suspend fun connect() {
         val session = AVAudioSession.sharedInstance()
         session.setCategory(AVAudioSessionCategoryPlayback, error = null)
