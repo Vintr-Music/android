@@ -82,6 +82,7 @@ internal fun HomeScreen(
                     modifier = Modifier.fillMaxSize(),
                     state = collapsingLayoutState,
                     scrollStrategy = ScrollStrategy.ExitUntilCollapsed,
+                    contentScrollState = gridState,
                     toolbar = {
                         val nestedScrollConnection = LocalCollapsingScrollConnection.current
 

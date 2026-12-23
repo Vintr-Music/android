@@ -1,6 +1,8 @@
 package pw.vintr.music.core.ui.kit.toolbar.collapsing
 
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableDefaults
+import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
@@ -13,16 +15,25 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.ParentDataModifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import kotlin.math.max
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 
 val LocalCollapsingScrollConnection = staticCompositionLocalOf<CollapsingNestedScrollConnection> {
     error("No CollapsingScrollConnection provided")
 }
+
+internal val LocalCollapsingContentScrollState = staticCompositionLocalOf<ScrollableState?> { null }
+
+internal val LocalCollapsingLayoutState = staticCompositionLocalOf<CollapsingLayoutState?> { null }
 
 @Stable
 class CollapsingLayoutState(
@@ -33,6 +44,8 @@ class CollapsingLayoutState(
         get() = offsetYState.intValue
 
     internal val offsetYState = mutableIntStateOf(initialOffsetY)
+
+    internal var contentBounds: IntSize = IntSize.Zero
 }
 
 private class CollapsingToolbarLayoutStateSaver : Saver<CollapsingLayoutState, List<Int>> {
@@ -77,11 +90,17 @@ fun CollapsingLayout(
     enabled: Boolean = true,
     toolbarModifier: Modifier = Modifier,
     toolbarClipToBounds: Boolean = true,
+    contentScrollState: ScrollableState? = null,
     toolbar: @Composable CollapsingToolbarScope.() -> Unit,
     body: @Composable CollapsingToolbarScaffoldScope.() -> Unit
 ) {
     val flingBehavior = ScrollableDefaults.flingBehavior()
     val layoutDirection = LocalLayoutDirection.current
+    val reverseDirection = ScrollableDefaults.reverseDirection(
+        layoutDirection = layoutDirection,
+        orientation = Orientation.Vertical,
+        reverseScrolling = false,
+    )
 
     val nestedScrollConnection = remember(scrollStrategy, state, snap) {
         scrollStrategy.create(state.offsetYState, state.toolbarState, flingBehavior, snap)
@@ -90,7 +109,9 @@ fun CollapsingLayout(
     val toolbarState = state.toolbarState
 
     CompositionLocalProvider(
-        LocalCollapsingScrollConnection provides nestedScrollConnection
+        LocalCollapsingScrollConnection provides nestedScrollConnection,
+        LocalCollapsingContentScrollState provides contentScrollState,
+        LocalCollapsingLayoutState provides state,
     ) {
         Layout(
             content = {
@@ -107,7 +128,14 @@ fun CollapsingLayout(
             modifier = modifier
                 .then(
                     if (enabled) {
-                        Modifier.nestedScroll(nestedScrollConnection)
+                        Modifier
+                            .nestedScroll(nestedScrollConnection)
+                            .collapsingUnconsumedWheelScroll(
+                                connection = nestedScrollConnection,
+                                contentScrollState = contentScrollState,
+                                layoutState = state,
+                                reverseDirection = reverseDirection,
+                            )
                     } else {
                         Modifier
                     }
@@ -144,6 +172,9 @@ fun CollapsingLayout(
             }
 
             val toolbarHeight = toolbarPlaceable.height
+            val bodyWidth = bodyPlaceableList.maxOfOrNull { it.width } ?: 0
+            val bodyHeight = bodyPlaceableList.maxOfOrNull { it.height } ?: 0
+            state.contentBounds = IntSize(bodyWidth, bodyHeight)
 
             val width = max(
                 toolbarPlaceable.width,
@@ -193,3 +224,68 @@ private class ScaffoldChildAlignmentModifier(
 private data class ScaffoldParentData(
     var alignment: Alignment? = null
 )
+
+/**
+ * The list refuses mouse-wheel events once it sits at scroll position 0
+ * (`canScrollBackward == false`). Nested-scroll leftover then never reaches the
+ * collapsing toolbar, so a half-expanded header stays stuck until the pointer
+ * moves onto the header itself.
+ */
+private fun Modifier.collapsingUnconsumedWheelScroll(
+    connection: CollapsingNestedScrollConnection,
+    contentScrollState: ScrollableState?,
+    layoutState: CollapsingLayoutState,
+    reverseDirection: Boolean,
+) = pointerInput(connection, contentScrollState, layoutState, reverseDirection) {
+    val wheelChannel = Channel<WheelScrollDelta>(capacity = Channel.UNLIMITED)
+
+    fun wheelBounds(): IntSize {
+        val contentBounds = layoutState.contentBounds
+        return if (contentBounds.height > 0 && contentBounds.width > 0) {
+            contentBounds
+        } else {
+            size
+        }
+    }
+
+    coroutineScope {
+        launch {
+            processWheelScrolls(
+                channel = wheelChannel,
+                reverseDirection = reverseDirection,
+                density = this@pointerInput,
+                applyDelta = { delta ->
+                    applyCollapsingWheelScroll(
+                        nestedDeltaY = delta.reverseIfNeeded(reverseDirection),
+                        reverseDirection = reverseDirection,
+                        connection = connection,
+                        contentScrollState = contentScrollState,
+                    )
+                },
+            )
+        }
+
+        awaitPointerEventScope {
+            while (true) {
+                val event = awaitPointerEvent()
+                if (event.type != PointerEventType.Scroll) continue
+                if (event.changes.any { it.isConsumed }) continue
+
+                val scrollDelta = event.calculateCollapsingMouseWheelScroll(
+                    bounds = wheelBounds(),
+                    density = this@pointerInput,
+                )
+                if (scrollDelta.toVerticalDelta(reverseDirection) != 0f) {
+                    wheelChannel.trySend(
+                        WheelScrollDelta(
+                            value = scrollDelta,
+                            shouldApplyImmediately = !isCollapsingSmoothScrollingEnabled ||
+                                event.isPreciseCollapsingWheelScroll(),
+                        )
+                    )
+                }
+                event.changes.forEach { it.consume() }
+            }
+        }
+    }
+}
