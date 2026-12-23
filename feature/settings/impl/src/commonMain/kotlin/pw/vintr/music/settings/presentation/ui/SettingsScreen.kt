@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.menu.MenuItem
 import pw.vintr.music.core.ui.kit.menu.MenuItemSwitchable
 import pw.vintr.music.core.ui.kit.menu.MenuSectionTitle
@@ -35,6 +36,8 @@ import pw.vintr.music.settings.presentation.viewmodel.SettingsViewModel
 internal fun SettingsScreen(
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
+    val contentInsets = LocalContentInsets.current
+
     Scaffold(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
@@ -52,10 +55,16 @@ internal fun SettingsScreen(
             modifier = Modifier
                 .padding(it)
                 .verticalScroll(rememberScrollState())
-                .padding(vertical = 24.dp),
+                .padding(
+                    top = 24.dp,
+                    bottom = 24.dp + contentInsets.bottom,
+                ),
         ) {
             MenuSectionTitle(
-                modifier = Modifier.padding(horizontal = 20.dp),
+                modifier = Modifier.padding(
+                    start = 20.dp + contentInsets.start,
+                    end = 20.dp + contentInsets.end,
+                ),
                 title = stringResource(Res.string.settings_playback_section),
             )
             Spacer(modifier = Modifier.height(14.dp))
@@ -63,7 +72,12 @@ internal fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { viewModel.openEqualizer() }
-                    .padding(horizontal = 20.dp, vertical = 4.dp),
+                    .padding(
+                        start = 20.dp + contentInsets.start,
+                        end = 20.dp + contentInsets.end,
+                        top = 4.dp,
+                        bottom = 4.dp,
+                    ),
                 title = stringResource(Res.string.equalizer),
                 subtitle = stringResource(Res.string.equalizer_description),
             )
@@ -75,7 +89,10 @@ internal fun SettingsScreen(
                             !screenState.value.needSpeakerNotification
                         )
                     }
-                    .padding(horizontal = 20.dp),
+                    .padding(
+                        start = 20.dp + contentInsets.start,
+                        end = 20.dp + contentInsets.end,
+                    ),
                 title = stringResource(Res.string.settings_speaker_notification_title),
                 subtitle = stringResource(Res.string.settings_speaker_notification_message),
                 checked = screenState.value.needSpeakerNotification,

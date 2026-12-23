@@ -35,6 +35,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.input.AppTextField
 import pw.vintr.music.core.ui.kit.library.AlbumView
 import pw.vintr.music.core.ui.kit.library.ArtistView
@@ -71,6 +72,8 @@ private const val SPACING_DP = 20
 
 @Composable
 internal fun SearchScreen(viewModel: SearchViewModel = koinViewModel()) {
+    val contentInsets = LocalContentInsets.current
+
     Column(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
@@ -90,7 +93,10 @@ internal fun SearchScreen(viewModel: SearchViewModel = koinViewModel()) {
         Spacer(modifier = Modifier.height(20.dp))
         AppTextField(
             modifier = Modifier
-                .padding(horizontal = 20.dp),
+                .padding(
+                    start = SPACING_DP.dp + contentInsets.start,
+                    end = SPACING_DP.dp + contentInsets.end,
+                ),
             textFieldModifier = Modifier
                 .focusRequester(focusRequester),
             hint = stringResource(Res.string.search_title),
@@ -121,9 +127,9 @@ internal fun SearchScreen(viewModel: SearchViewModel = koinViewModel()) {
                     verticalArrangement = Arrangement.spacedBy(SPACING_DP.dp),
                     horizontalArrangement = Arrangement.spacedBy(SPACING_DP.dp),
                     contentPadding = PaddingValues(
-                        start = SPACING_DP.dp,
-                        end = SPACING_DP.dp,
-                        bottom = SPACING_DP.dp
+                        start = SPACING_DP.dp + contentInsets.start,
+                        end = SPACING_DP.dp + contentInsets.end,
+                        bottom = SPACING_DP.dp + contentInsets.bottom,
                     )
                 ) {
                     if (screenData.artists.isNotEmpty()) {
@@ -222,7 +228,11 @@ internal fun SearchScreen(viewModel: SearchViewModel = koinViewModel()) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .padding(horizontal = 40.dp),
+                        .padding(
+                            start = 40.dp + contentInsets.start,
+                            end = 40.dp + contentInsets.end,
+                            bottom = contentInsets.bottom,
+                        ),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -245,14 +255,17 @@ internal fun SearchScreen(viewModel: SearchViewModel = koinViewModel()) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f),
-                        contentPadding = PaddingValues(vertical = SPACING_DP.dp)
+                        contentPadding = PaddingValues(
+                            top = SPACING_DP.dp,
+                            bottom = SPACING_DP.dp + contentInsets.bottom,
+                        ),
                     ) {
                         itemsSeparated(
                             items = state.queries,
                             itemSeparator = { _, _ ->
                                 LineSeparator(
                                     modifier = Modifier
-                                        .padding(start = 20.dp)
+                                        .padding(start = 20.dp + contentInsets.start)
                                 )
                             },
                             itemContent = { _, query ->
@@ -264,8 +277,10 @@ internal fun SearchScreen(viewModel: SearchViewModel = koinViewModel()) {
                                             viewModel.performSearch()
                                         }
                                         .padding(
-                                            vertical = 10.dp,
-                                            horizontal = 20.dp
+                                            top = 10.dp,
+                                            bottom = 10.dp,
+                                            start = 20.dp + contentInsets.start,
+                                            end = 20.dp + contentInsets.end,
                                         ),
                                     text = query,
                                     color = VintrMusicExtendedTheme.colors.textRegular,

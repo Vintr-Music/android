@@ -31,6 +31,7 @@ import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.library.TrackView
 import pw.vintr.music.core.ui.kit.modifier.actionHeaderBackground
 import pw.vintr.music.core.ui.kit.state.EmptyState
@@ -60,6 +61,7 @@ internal fun PlaylistDetailsScreen(
 
     val collapsingLayoutState = rememberCollapsingLayoutState()
     val listState = rememberLazyListState()
+    val contentInsets = LocalContentInsets.current
 
     Box(
         modifier = Modifier
@@ -116,7 +118,10 @@ internal fun PlaylistDetailsScreen(
                             Column(
                                 modifier = Modifier
                                     .align(Alignment.BottomStart)
-                                    .padding(horizontal = 20.dp)
+                                    .padding(
+                                        start = 20.dp + contentInsets.start,
+                                        end = 20.dp + contentInsets.end,
+                                    )
                                     .pin(),
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
@@ -155,7 +160,11 @@ internal fun PlaylistDetailsScreen(
 
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 28.dp),
+                    contentPadding = PaddingValues(
+                        start = contentInsets.start,
+                        end = contentInsets.end,
+                        bottom = contentInsets.bottom + 28.dp,
+                    ),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     state = listState,
                 ) {
@@ -164,8 +173,12 @@ internal fun PlaylistDetailsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .actionHeaderBackground()
-                                .padding(horizontal = 20.dp)
-                                .padding(top = 20.dp, bottom = 4.dp),
+                                .padding(
+                                    start = 20.dp,
+                                    end = 20.dp,
+                                    top = 20.dp,
+                                    bottom = 4.dp,
+                                ),
                         ) {
                             val horizontalBias = -collapsingLayoutState.toolbarState.progress
                             val isPlaying = playingState.playerStatus == PlayerStatusModel.PLAYING

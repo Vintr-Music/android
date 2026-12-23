@@ -2,7 +2,6 @@ package pw.vintr.music.favorite.albumfavoritelist.presentation.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -20,6 +19,8 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
+import pw.vintr.music.core.ui.kit.dimen.asPaddingValues
 import pw.vintr.music.core.ui.kit.layout.PullRefreshLayout
 import pw.vintr.music.core.ui.kit.library.AlbumView
 import pw.vintr.music.core.ui.kit.library.rememberLibraryGridCells
@@ -36,6 +37,8 @@ import pw.vintr.music.favorite.albumfavoritelist.presentation.viewmodel.AlbumFav
 internal fun AlbumFavoriteListScreen(
     viewModel: AlbumFavoriteListViewModel = koinViewModel()
 ) {
+    val contentInsets = LocalContentInsets.current
+
     Scaffold(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
@@ -81,7 +84,7 @@ internal fun AlbumFavoriteListScreen(
                         columns = rememberLibraryGridCells(),
                         verticalArrangement = Arrangement.spacedBy(20.dp),
                         horizontalArrangement = Arrangement.spacedBy(20.dp),
-                        contentPadding = PaddingValues(20.dp)
+                        contentPadding = contentInsets.asPaddingValues(base = 20.dp),
                     ) {
                         items(
                             items = albumList,

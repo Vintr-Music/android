@@ -30,6 +30,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
+import pw.vintr.music.core.ui.kit.dimen.asPaddingValues
 import pw.vintr.music.core.ui.kit.layout.PullRefreshLayout
 import pw.vintr.music.core.ui.kit.library.ArtistView
 import pw.vintr.music.core.ui.kit.menu.MenuItem
@@ -55,6 +57,8 @@ private const val MENU_ITEM_ALL_ARTISTS = "item-artists"
 internal fun LibraryScreen(
     viewModel: LibraryViewModel = koinViewModel()
 ) {
+    val contentInsets = LocalContentInsets.current
+
     Box(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
@@ -82,7 +86,7 @@ internal fun LibraryScreen(
                         .background(MaterialTheme.colorScheme.background)
                         .fillMaxSize(),
                     columns = GridCells.Fixed(count = 6),
-                    contentPadding = PaddingValues(20.dp),
+                    contentPadding = contentInsets.asPaddingValues(base = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {

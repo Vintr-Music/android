@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,6 +39,8 @@ import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonFavorite
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
+import pw.vintr.music.core.ui.kit.dimen.asPaddingValues
 import pw.vintr.music.core.ui.kit.library.AlbumView
 import pw.vintr.music.core.ui.kit.library.FIXED_TRACK_VIEW_HEIGHT
 import pw.vintr.music.core.ui.kit.library.TrackView
@@ -83,6 +84,7 @@ internal fun ArtistDetailsScreen(
 
     val collapsingLayoutState = rememberCollapsingLayoutState()
     val cellsCount = rememberLibraryGridCellsCount()
+    val contentInsets = LocalContentInsets.current
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -120,7 +122,10 @@ internal fun ArtistDetailsScreen(
                                 modifier = Modifier
                                     .align(Alignment.BottomStart)
                                     .fillMaxWidth()
-                                    .padding(horizontal = 20.dp)
+                                    .padding(
+                                        start = 20.dp + contentInsets.start,
+                                        end = 20.dp + contentInsets.end,
+                                    )
                                     .pin(),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
@@ -145,10 +150,9 @@ internal fun ArtistDetailsScreen(
                     columns = GridCells.Fixed(cellsCount),
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                     horizontalArrangement = Arrangement.spacedBy(20.dp),
-                    contentPadding = PaddingValues(
-                        start = 20.dp,
-                        end = 20.dp,
-                        bottom = 20.dp,
+                    contentPadding = contentInsets.asPaddingValues(
+                        top = 0.dp,
+                        base = 20.dp,
                     ),
                 ) {
                     stickyHeader {

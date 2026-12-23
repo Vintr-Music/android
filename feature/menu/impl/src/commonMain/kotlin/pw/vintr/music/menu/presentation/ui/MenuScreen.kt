@@ -29,6 +29,7 @@ import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonSecondary
 import pw.vintr.music.core.ui.kit.button.ButtonSecondarySize
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.menu.MenuItemIconified
 import pw.vintr.music.core.ui.kit.modifier.cardContainer
 import pw.vintr.music.core.ui.resources.Res as CoreUiRes
@@ -55,6 +56,7 @@ internal fun MenuScreen(
     viewModel: MenuViewModel = koinViewModel(),
 ) {
     val screenState = viewModel.screenState.collectAsState()
+    val contentInsets = LocalContentInsets.current
 
     Box(
         modifier = Modifier
@@ -71,11 +73,15 @@ internal fun MenuScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = contentInsets.bottom),
             ) {
                 Spacer(modifier = Modifier.height(40.dp))
                 Row(
-                    modifier = Modifier.padding(horizontal = 20.dp),
+                    modifier = Modifier.padding(
+                        start = 20.dp + contentInsets.start,
+                        end = 20.dp + contentInsets.end,
+                    ),
                     horizontalArrangement = Arrangement.spacedBy(20.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -97,7 +103,12 @@ internal fun MenuScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(20.dp)
+                        .padding(
+                            start = 20.dp + contentInsets.start,
+                            end = 20.dp + contentInsets.end,
+                            top = 20.dp,
+                            bottom = 20.dp,
+                        )
                         .cardContainer(onClick = { viewModel.openServerSelection() }),
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
@@ -136,7 +147,12 @@ internal fun MenuScreen(
                 MenuItemIconified(
                     modifier = Modifier
                         .clickable { viewModel.openSettings() }
-                        .padding(horizontal = 28.dp, vertical = 8.dp),
+                        .padding(
+                            start = 28.dp + contentInsets.start,
+                            end = 28.dp + contentInsets.end,
+                            top = 8.dp,
+                            bottom = 8.dp,
+                        ),
                     title = stringResource(Res.string.settings),
                     subtitle = stringResource(Res.string.settings_description),
                     icon = CoreUiRes.drawable.ic_settings,
@@ -145,7 +161,12 @@ internal fun MenuScreen(
                 MenuItemIconified(
                     modifier = Modifier
                         .clickable { viewModel.openAbout() }
-                        .padding(horizontal = 28.dp, vertical = 8.dp),
+                        .padding(
+                            start = 28.dp + contentInsets.start,
+                            end = 28.dp + contentInsets.end,
+                            top = 8.dp,
+                            bottom = 8.dp,
+                        ),
                     title = stringResource(Res.string.about_title),
                     subtitle = stringResource(
                         Res.string.about_description,

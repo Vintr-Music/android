@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.equalizer.EqualizerBandSlider
 import pw.vintr.music.core.ui.kit.menu.MenuItemSwitchable
 import pw.vintr.music.core.ui.kit.menu.MenuSectionTitle
@@ -37,6 +38,7 @@ internal fun EqualizerScreen(
     viewModel: EqualizerViewModel = koinViewModel(),
 ) {
     val screenState = viewModel.screenState.collectAsState()
+    val contentInsets = LocalContentInsets.current
 
     Scaffold(
         modifier = Modifier
@@ -61,26 +63,38 @@ internal fun EqualizerScreen(
                     .scaffoldPadding(scaffoldPadding)
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(vertical = 24.dp),
+                    .padding(
+                        top = 24.dp,
+                        bottom = 24.dp + contentInsets.bottom,
+                    ),
             ) {
                 MenuItemSwitchable(
                     modifier = Modifier
                         .clickable { viewModel.changeUseEqualizer(!equalizerData.enabled) }
-                        .padding(horizontal = 20.dp),
+                        .padding(
+                            start = 20.dp + contentInsets.start,
+                            end = 20.dp + contentInsets.end,
+                        ),
                     title = stringResource(Res.string.use_equalizer),
                     checked = equalizerData.enabled,
                     onCheckedChange = { viewModel.changeUseEqualizer(it) },
                 )
                 Spacer(modifier = Modifier.height(40.dp))
                 MenuSectionTitle(
-                    modifier = Modifier.padding(horizontal = 20.dp),
+                    modifier = Modifier.padding(
+                        start = 20.dp + contentInsets.start,
+                        end = 20.dp + contentInsets.end,
+                    ),
                     title = stringResource(Res.string.manual_tuning),
                 )
                 Spacer(modifier = Modifier.height(20.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp),
+                        .padding(
+                            start = 20.dp + contentInsets.start,
+                            end = 20.dp + contentInsets.end,
+                        ),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     equalizerData.bands.forEach { band ->

@@ -38,62 +38,62 @@ internal fun DesktopRootLayout(
     var railOccupiedStart by remember { mutableStateOf(0.dp) }
     var barOccupiedBottom by remember { mutableStateOf(scrimHeight) }
 
-    CompositionLocalProvider(
-        LocalContentInsets provides ContentInsets(
-            start = railOccupiedStart,
-            // Mirror left rail inset on the right for visual balance
-            end = railOccupiedStart,
-            bottom = barOccupiedBottom,
-        ),
-    ) {
-        Box(modifier = modifier.fillMaxSize()) {
+    Box(modifier = modifier.fillMaxSize()) {
+        CompositionLocalProvider(
+            LocalContentInsets provides ContentInsets(
+                start = railOccupiedStart,
+                // Mirror left rail inset on the right for visual balance
+                end = railOccupiedStart,
+                bottom = barOccupiedBottom,
+            ),
+        ) {
             content()
+        }
 
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(overlayMargin)
-                    .onSizeChanged { size ->
-                        railOccupiedStart = with(density) {
-                            size.width.toDp() + overlayMargin
-                        }
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(overlayMargin)
+                .onSizeChanged { size ->
+                    railOccupiedStart = with(density) {
+                        size.width.toDp() + overlayMargin
                     }
-                    .noRippleClickable(),
-            ) {
-                navigationRail()
-            }
+                }
+                .noRippleClickable(),
+        ) {
+            navigationRail()
+        }
 
-            // Frame 976 — gradient scrim under the Now Playing bar
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .height(scrimHeight)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                Color.Transparent,
-                                Color.Black,
-                            ),
+        // Frame 976 — gradient scrim under the Now Playing bar
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(scrimHeight)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color.Transparent,
+                            Color.Black,
                         ),
-                    )
-                    .noRippleClickable(),
-            )
+                    ),
+                )
+                .noRippleClickable(),
+        )
 
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(overlayMargin)
-                    .onSizeChanged { size ->
-                        val measuredBottom = with(density) {
-                            size.height.toDp() + overlayMargin
-                        }
-                        barOccupiedBottom = maxOf(measuredBottom, scrimHeight)
-                    },
-            ) {
-                nowPlayingBar()
-            }
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(overlayMargin)
+                .onSizeChanged { size ->
+                    val measuredBottom = with(density) {
+                        size.height.toDp() + overlayMargin
+                    }
+                    barOccupiedBottom = maxOf(measuredBottom, scrimHeight)
+                },
+        ) {
+            nowPlayingBar()
         }
     }
 }

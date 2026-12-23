@@ -3,7 +3,6 @@ package pw.vintr.music.playlist.list.presentation.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,6 +26,8 @@ import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonRegular
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
+import pw.vintr.music.core.ui.kit.dimen.asPaddingValues
 import pw.vintr.music.core.ui.kit.layout.PullRefreshLayout
 import pw.vintr.music.core.ui.kit.library.PlaylistView
 import pw.vintr.music.core.ui.kit.library.rememberLibraryGridCells
@@ -49,6 +50,7 @@ internal fun PlaylistListScreen(
     viewModel: PlaylistListViewModel = koinViewModel(),
 ) {
     val screenState = viewModel.screenState.collectAsState()
+    val contentInsets = LocalContentInsets.current
 
     Scaffold(
         modifier = Modifier
@@ -90,11 +92,14 @@ internal fun PlaylistListScreen(
                     Spacer(modifier = Modifier.weight(1f))
                     Spacer(modifier = Modifier.height(20.dp))
                     ButtonRegular(
-                        modifier = Modifier.padding(horizontal = 20.dp),
+                        modifier = Modifier.padding(
+                            start = 20.dp + contentInsets.start,
+                            end = 20.dp + contentInsets.end,
+                        ),
                         text = stringResource(Res.string.playlist_create),
                         onClick = { viewModel.openCreatePlaylist() },
                     )
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(32.dp + contentInsets.bottom))
                 }
             },
             loaded = { state ->
@@ -114,7 +119,7 @@ internal fun PlaylistListScreen(
                         columns = rememberLibraryGridCells(),
                         verticalArrangement = Arrangement.spacedBy(20.dp),
                         horizontalArrangement = Arrangement.spacedBy(20.dp),
-                        contentPadding = PaddingValues(20.dp),
+                        contentPadding = contentInsets.asPaddingValues(base = 20.dp),
                     ) {
                         items(
                             items = playlistList,

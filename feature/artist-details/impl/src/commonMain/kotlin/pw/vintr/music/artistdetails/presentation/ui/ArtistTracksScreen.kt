@@ -30,6 +30,7 @@ import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.domain.library.model.artist.ArtistModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
+import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.library.TrackView
 import pw.vintr.music.core.ui.kit.pagination.paginationControls
 import pw.vintr.music.core.ui.kit.toolbar.ToolbarRegular
@@ -52,6 +53,7 @@ internal fun ArtistTracksScreen(
     val screenState = viewModel.screenState.collectAsState()
     val lazyListState = rememberLazyListState()
     val collapsingLayoutState = rememberCollapsingLayoutState()
+    val contentInsets = LocalContentInsets.current
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -97,7 +99,10 @@ internal fun ArtistTracksScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(MaterialTheme.colorScheme.background)
-                            .padding(horizontal = 20.dp)
+                            .padding(
+                                start = 20.dp + contentInsets.start,
+                                end = 20.dp + contentInsets.end,
+                            )
                             .padding(top = 4.dp, bottom = 8.dp),
                     ) {
                         val isPlaying = playingState.playerStatus == PlayerStatusModel.PLAYING
@@ -121,7 +126,11 @@ internal fun ArtistTracksScreen(
             ) {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 28.dp),
+                    contentPadding = PaddingValues(
+                        start = contentInsets.start,
+                        end = contentInsets.end,
+                        bottom = contentInsets.bottom + 28.dp,
+                    ),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     state = lazyListState,
                 ) {
