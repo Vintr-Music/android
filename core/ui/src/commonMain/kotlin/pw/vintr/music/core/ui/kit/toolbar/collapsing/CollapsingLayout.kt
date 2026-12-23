@@ -149,19 +149,17 @@ fun CollapsingLayout(
                 minWidth = 0,
                 minHeight = 0
             )
+            val toolbarPlaceable = measurables[0].measure(toolbarConstraints)
+            val toolbarHeight = toolbarPlaceable.height
+            // Body is placed at toolbarHeight + offsetY. Size it to the remaining
+            // slot so list contentPadding stays inside the visible layout even
+            // while an ExitUntilCollapsed header cannot collapse any further.
+            val bodyTop = (toolbarHeight + state.offsetY).coerceAtLeast(0)
             val bodyConstraints = constraints.copy(
                 minWidth = 0,
                 minHeight = 0,
-                maxHeight = when (scrollStrategy) {
-                    ScrollStrategy.ExitUntilCollapsed ->
-                        (constraints.maxHeight - toolbarState.minHeight).coerceAtLeast(0)
-
-                    ScrollStrategy.EnterAlways, ScrollStrategy.EnterAlwaysCollapsed ->
-                        constraints.maxHeight
-                }
+                maxHeight = (constraints.maxHeight - bodyTop).coerceAtLeast(0),
             )
-
-            val toolbarPlaceable = measurables[0].measure(toolbarConstraints)
 
             val bodyMeasurables = measurables.subList(1, measurables.size)
             val childrenAlignments = bodyMeasurables.map {
@@ -170,8 +168,6 @@ fun CollapsingLayout(
             val bodyPlaceableList = bodyMeasurables.map {
                 it.measure(bodyConstraints)
             }
-
-            val toolbarHeight = toolbarPlaceable.height
             val bodyWidth = bodyPlaceableList.maxOfOrNull { it.width } ?: 0
             val bodyHeight = bodyPlaceableList.maxOfOrNull { it.height } ?: 0
             state.contentBounds = IntSize(bodyWidth, bodyHeight)
@@ -183,7 +179,7 @@ fun CollapsingLayout(
 
             val height = max(
                 toolbarHeight,
-                bodyPlaceableList.maxOfOrNull { it.height } ?: 0
+                bodyTop + bodyHeight,
             ).coerceIn(constraints.minHeight, constraints.maxHeight)
 
             layout(width, height) {
