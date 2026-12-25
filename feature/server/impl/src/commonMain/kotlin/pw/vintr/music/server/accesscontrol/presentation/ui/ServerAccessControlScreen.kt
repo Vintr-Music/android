@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import pw.vintr.music.core.ui.kit.scaffold.VintrScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
@@ -31,7 +31,7 @@ internal fun ServerAccessControlScreen(
     serverId: String,
     viewModel: ServerAccessControlViewModel = koinViewModel(),
 ) {
-    Scaffold(
+    VintrScaffold(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
             .fillMaxSize(),
@@ -41,12 +41,11 @@ internal fun ServerAccessControlScreen(
                 onBackPressed = { viewModel.navigateBack() },
             )
         },
-    ) { scaffoldPadding ->
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .imePadding()
-                .padding(scaffoldPadding),
+                .imePadding(),
         ) {
             val screenState = viewModel.screenState.collectAsState()
 

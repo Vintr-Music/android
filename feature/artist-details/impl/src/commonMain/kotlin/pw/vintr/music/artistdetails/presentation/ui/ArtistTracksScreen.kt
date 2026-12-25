@@ -11,7 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import pw.vintr.music.core.ui.kit.scaffold.VintrScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -37,7 +37,6 @@ import pw.vintr.music.core.ui.kit.toolbar.ToolbarRegular
 import pw.vintr.music.core.ui.kit.toolbar.collapsing.CollapsingLayout
 import pw.vintr.music.core.ui.kit.toolbar.collapsing.ScrollStrategy
 import pw.vintr.music.core.ui.kit.toolbar.collapsing.rememberCollapsingLayoutState
-import pw.vintr.music.core.ui.tools.extension.scaffoldPadding
 import pw.vintr.music.core.ui.tools.extension.shouldStartPaginate
 import pw.vintr.music.feature.artist.details.impl.resources.Res
 import pw.vintr.music.feature.artist.details.impl.resources.all_tracks
@@ -55,7 +54,7 @@ internal fun ArtistTracksScreen(
     val collapsingLayoutState = rememberCollapsingLayoutState()
     val contentInsets = LocalContentInsets.current
 
-    Scaffold(
+    VintrScaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
             ToolbarRegular(
@@ -63,9 +62,8 @@ internal fun ArtistTracksScreen(
                 onBackPressed = { viewModel.navigateBack() },
             )
         },
-    ) { scaffoldPadding ->
+    ) {
         ScreenStateLayout(
-            modifier = Modifier.scaffoldPadding(scaffoldPadding),
             state = screenState.value,
             errorRetryAction = { viewModel.loadInitialData() },
         ) { state ->
@@ -89,7 +87,6 @@ internal fun ArtistTracksScreen(
             CollapsingLayout(
                 modifier = Modifier
                     .fillMaxSize()
-                    .scaffoldPadding(scaffoldPadding)
                     .clipToBounds(),
                 state = collapsingLayoutState,
                 scrollStrategy = ScrollStrategy.EnterAlways,

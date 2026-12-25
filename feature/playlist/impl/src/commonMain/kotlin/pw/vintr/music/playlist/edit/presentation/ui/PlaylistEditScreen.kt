@@ -15,7 +15,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import pw.vintr.music.core.ui.kit.scaffold.VintrScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
@@ -59,7 +59,7 @@ internal fun PlaylistEditScreen(
     playlistId: String,
     viewModel: PlaylistEditViewModel = koinViewModel { parametersOf(playlistId) },
 ) {
-    Scaffold(
+    VintrScaffold(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
             .fillMaxSize(),
@@ -75,11 +75,10 @@ internal fun PlaylistEditScreen(
                 },
             )
         },
-    ) { scaffoldPadding ->
+    ) {
         val screenState = viewModel.screenState.collectAsState()
 
         ScreenStateLayout(
-            modifier = Modifier.padding(scaffoldPadding),
             state = screenState.value,
             errorRetryAction = { viewModel.loadData() },
             loaded = { state ->
@@ -98,8 +97,7 @@ internal fun PlaylistEditScreen(
                     modifier = Modifier
                         .nestedScroll(rememberBottomSheetNestedScrollInterceptor(lazyListState))
                         .fillMaxSize()
-                        .imePadding()
-                        .padding(scaffoldPadding),
+                        .imePadding(),
                 ) {
                     LazyColumn(
                         modifier = Modifier.weight(1f),

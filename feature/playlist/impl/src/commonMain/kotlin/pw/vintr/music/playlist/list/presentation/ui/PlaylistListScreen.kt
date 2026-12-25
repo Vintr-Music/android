@@ -12,10 +12,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import pw.vintr.music.core.ui.kit.scaffold.VintrScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
@@ -23,12 +21,12 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.core.presentation.base.BaseScreenState
+import pw.vintr.music.core.presentation.base.isRefreshing
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonRegular
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
 import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.dimen.asPaddingValues
-import pw.vintr.music.core.ui.kit.layout.PullRefreshLayout
 import pw.vintr.music.core.ui.kit.library.PlaylistView
 import pw.vintr.music.core.ui.kit.library.rememberLibraryGridCells
 import pw.vintr.music.core.ui.kit.state.EmptyState
@@ -37,14 +35,12 @@ import pw.vintr.music.core.ui.resources.Res as CoreUiRes
 import pw.vintr.music.core.ui.resources.ic_add
 import pw.vintr.music.core.ui.resources.ic_empty_playlist
 import pw.vintr.music.core.ui.theme.Bee1
-import pw.vintr.music.core.ui.tools.extension.scaffoldPadding
 import pw.vintr.music.feature.playlist.impl.resources.Res
 import pw.vintr.music.feature.playlist.impl.resources.library_playlists
 import pw.vintr.music.feature.playlist.impl.resources.playlist_create
 import pw.vintr.music.feature.playlist.impl.resources.playlist_empty
 import pw.vintr.music.playlist.list.presentation.viewmodel.PlaylistListViewModel
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 internal fun PlaylistListScreen(
     viewModel: PlaylistListViewModel = koinViewModel(),
@@ -52,7 +48,7 @@ internal fun PlaylistListScreen(
     val screenState = viewModel.screenState.collectAsState()
     val contentInsets = LocalContentInsets.current
 
-    Scaffold(
+    VintrScaffold(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
             .fillMaxSize(),
@@ -71,16 +67,16 @@ internal fun PlaylistListScreen(
                 },
             )
         },
-    ) { scaffoldPadding ->
+        refreshing = screenState.value.isRefreshing,
+        onRefresh = { viewModel.refreshData() },
+    ) {
         ScreenStateLayout(
-            modifier = Modifier.padding(scaffoldPadding),
             state = screenState.value,
             errorRetryAction = { viewModel.loadData() },
             empty = {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .scaffoldPadding(scaffoldPadding)
                         .verticalScroll(rememberScrollState()),
                 ) {
                     Spacer(modifier = Modifier.weight(1f))
@@ -104,33 +100,23 @@ internal fun PlaylistListScreen(
             },
             loaded = { state ->
                 val playlistList = state.data
-                val pullRefreshState = rememberPullRefreshState(
-                    refreshing = state.isRefreshing,
-                    onRefresh = { viewModel.refreshData() },
-                )
 
-                PullRefreshLayout(
-                    modifier = Modifier.scaffoldPadding(scaffoldPadding),
-                    state = pullRefreshState,
-                    refreshing = state.isRefreshing,
+                LazyVerticalGrid(
+                    modifier = Modifier.fillMaxSize(),
+                    columns = rememberLibraryGridCells(),
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(20.dp),
+                    contentPadding = contentInsets.asPaddingValues(base = 20.dp),
                 ) {
-                    LazyVerticalGrid(
-                        modifier = Modifier.fillMaxSize(),
-                        columns = rememberLibraryGridCells(),
-                        verticalArrangement = Arrangement.spacedBy(20.dp),
-                        horizontalArrangement = Arrangement.spacedBy(20.dp),
-                        contentPadding = contentInsets.asPaddingValues(base = 20.dp),
-                    ) {
-                        items(
-                            items = playlistList,
-                            key = { playlist -> playlist.id },
-                        ) { playlist ->
-                            PlaylistView(
-                                artworkUrl = playlist.artworkUrl,
-                                name = playlist.name,
-                                onClick = { viewModel.openPlaylist(playlist) },
-                            )
-                        }
+                    items(
+                        items = playlistList,
+                        key = { playlist -> playlist.id },
+                    ) { playlist ->
+                        PlaylistView(
+                            artworkUrl = playlist.artworkUrl,
+                            name = playlist.name,
+                            onClick = { viewModel.openPlaylist(playlist) },
+                        )
                     }
                 }
             },

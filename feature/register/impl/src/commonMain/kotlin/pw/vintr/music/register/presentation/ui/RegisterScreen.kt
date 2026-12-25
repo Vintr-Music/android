@@ -13,7 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import pw.vintr.music.core.ui.kit.scaffold.VintrScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
@@ -47,7 +47,7 @@ internal fun RegisterScreen(
 
     val screenState = viewModel.screenState.collectAsState()
 
-    Scaffold(
+    VintrScaffold(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
             .fillMaxSize(),
@@ -57,10 +57,9 @@ internal fun RegisterScreen(
                 onBackPressed = { viewModel.navigateBack() },
             )
         },
-    ) { scaffoldPadding ->
+    ) {
         Column(
             modifier = Modifier
-                .padding(scaffoldPadding)
                 .fillMaxSize()
                 .imePadding(),
         ) {

@@ -23,7 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import pw.vintr.music.core.ui.kit.scaffold.VintrScaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -74,7 +74,7 @@ internal fun PlaylistAddTrackScreen(
         parametersOf(trackId)
     },
 ) {
-    Scaffold(
+    VintrScaffold(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
             .fillMaxSize(),
@@ -90,18 +90,16 @@ internal fun PlaylistAddTrackScreen(
                 },
             )
         },
-    ) { scaffoldPadding ->
+    ) {
         val screenState = viewModel.screenState.collectAsState()
 
         ScreenStateLayout(
-            modifier = Modifier.padding(scaffoldPadding),
             state = screenState.value,
             errorRetryAction = { viewModel.loadData() },
             empty = {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(scaffoldPadding)
                         .verticalScroll(rememberScrollState()),
                 ) {
                     Spacer(modifier = Modifier.weight(1f))
@@ -131,8 +129,7 @@ internal fun PlaylistAddTrackScreen(
                                 lazyListState = lazyListState,
                             ),
                         )
-                        .fillMaxSize()
-                        .padding(scaffoldPadding),
+                        .fillMaxSize(),
                 ) {
                     LazyColumn(
                         modifier = Modifier.weight(1f),

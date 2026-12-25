@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import pw.vintr.music.core.ui.kit.scaffold.VintrScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
@@ -26,7 +26,6 @@ import pw.vintr.music.core.ui.kit.equalizer.EqualizerBandSlider
 import pw.vintr.music.core.ui.kit.menu.MenuItemSwitchable
 import pw.vintr.music.core.ui.kit.menu.MenuSectionTitle
 import pw.vintr.music.core.ui.kit.toolbar.ToolbarRegular
-import pw.vintr.music.core.ui.tools.extension.scaffoldPadding
 import pw.vintr.music.equalizer.presentation.viewmodel.EqualizerViewModel
 import pw.vintr.music.feature.equalizer.impl.resources.Res
 import pw.vintr.music.feature.equalizer.impl.resources.equalizer
@@ -40,7 +39,7 @@ internal fun EqualizerScreen(
     val screenState = viewModel.screenState.collectAsState()
     val contentInsets = LocalContentInsets.current
 
-    Scaffold(
+    VintrScaffold(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
             .fillMaxSize(),
@@ -50,9 +49,8 @@ internal fun EqualizerScreen(
                 onBackPressed = { viewModel.navigateBack() },
             )
         },
-    ) { scaffoldPadding ->
+    ) {
         ScreenStateLayout(
-            modifier = Modifier.padding(scaffoldPadding),
             state = screenState.value,
             errorRetryAction = { viewModel.initializeEqualizer() },
         ) { state ->
@@ -60,7 +58,6 @@ internal fun EqualizerScreen(
 
             Column(
                 modifier = Modifier
-                    .scaffoldPadding(scaffoldPadding)
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(

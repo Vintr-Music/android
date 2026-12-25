@@ -19,6 +19,9 @@ interface BaseScreenState<T> {
     ) : BaseScreenState<T>
 }
 
+val <T> BaseScreenState<T>.isRefreshing: Boolean
+    get() = (this as? BaseScreenState.Loaded<T>)?.isRefreshing == true
+
 fun <T> mapToScreenState(domainState: BaseDomainState<T>) = when (domainState) {
     is BaseDomainState.Error -> {
         BaseScreenState.Error()

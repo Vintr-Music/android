@@ -4,13 +4,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import pw.vintr.music.core.ui.kit.scaffold.VintrScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -44,7 +43,7 @@ internal fun ManageSessionScreen(
         lazyListState,
     ) { from, to -> viewModel.reorder(from.index, to.index) }
 
-    Scaffold(
+    VintrScaffold(
         modifier = Modifier
             .nestedScroll(rememberBottomSheetNestedScrollInterceptor(lazyListState))
             .background(MaterialTheme.colorScheme.background)
@@ -61,7 +60,7 @@ internal fun ManageSessionScreen(
                 },
             )
         },
-    ) { padding ->
+    ) {
         val screenData = viewModel.screenState.collectAsState()
         val sessionIsEmpty = screenData.value.uiTracks.isEmpty()
 
@@ -77,9 +76,7 @@ internal fun ManageSessionScreen(
         }
 
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
+            modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             state = lazyListState,
