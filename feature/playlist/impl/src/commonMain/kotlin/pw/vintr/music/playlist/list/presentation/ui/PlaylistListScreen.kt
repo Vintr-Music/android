@@ -24,7 +24,7 @@ import pw.vintr.music.core.presentation.base.BaseScreenState
 import pw.vintr.music.core.presentation.base.isRefreshing
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonRegular
-import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.toolbar.ToolbarIconButton
 import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.dimen.asPaddingValues
 import pw.vintr.music.core.ui.kit.library.PlaylistView
@@ -58,7 +58,7 @@ internal fun PlaylistListScreen(
                 onBackPressed = { viewModel.navigateBack() },
                 trailing = {
                     if (screenState.value is BaseScreenState.Loaded) {
-                        ButtonSimpleIcon(
+                        ToolbarIconButton(
                             icon = CoreUiRes.drawable.ic_add,
                             tint = Bee1,
                             onClick = { viewModel.openCreatePlaylist() },

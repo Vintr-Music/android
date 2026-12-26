@@ -38,11 +38,13 @@ fun CollapsingToolbarScope.ToolbarWithArtwork(
 ) {
     val screenHeight = LocalWindowInfo.current.containerSize.height.dp
     val screenWidth = LocalWindowInfo.current.containerSize.width.dp
+    val toolbarDimens = LocalToolbarDimens.current
+    val pinnedToolbarHeight = toolbarDimens.topPadding + toolbarDimens.height
 
     if (screenHeight > screenWidth) {
         val collapsePercentage = 1 - state.toolbarState.progress
         val blurAmount = (collapsePercentage * BLUR_BASE_RADIUS_DP).dp
-        val toolbarHeight = with(LocalDensity.current) {
+        val collapsingToolbarHeight = with(LocalDensity.current) {
             state.toolbarState.height.toDp()
         }
 
@@ -64,8 +66,8 @@ fun CollapsingToolbarScope.ToolbarWithArtwork(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(
-                        toolbarHeight.coerceIn(
-                            minimumValue = 56.dp,
+                        collapsingToolbarHeight.coerceIn(
+                            minimumValue = pinnedToolbarHeight,
                             maximumValue = with(LocalDensity.current) {
                                 constraints.maxHeight.toDp()
                             }
@@ -86,7 +88,7 @@ fun CollapsingToolbarScope.ToolbarWithArtwork(
         )
     } else {
         val height = with(LocalDensity.current) {
-            56.dp + WindowInsets.statusBars.getTop(density = this).toDp()
+            pinnedToolbarHeight + WindowInsets.statusBars.getTop(density = this).toDp()
         }
 
         Box(

@@ -13,6 +13,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import pw.vintr.music.core.ui.kit.toolbar.DesktopToolbarDimens
+import pw.vintr.music.core.ui.kit.toolbar.LocalToolbarDimens
+import pw.vintr.music.core.ui.kit.toolbar.MobileToolbarDimens
+import pw.vintr.music.core.ui.tools.compose.isDesktopPlatform
 
 @Immutable
 data class VintrMusicColors(
@@ -258,9 +262,16 @@ fun VintrMusicTheme(
 
     val vintrTypography = rememberVintrTypography()
 
+    val toolbarDimens = if (isDesktopPlatform) {
+        DesktopToolbarDimens
+    } else {
+        MobileToolbarDimens
+    }
+
     CompositionLocalProvider(
         LocalVintrColors provides vintrColors,
         LocalVintrTypography provides vintrTypography,
+        LocalToolbarDimens provides toolbarDimens,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

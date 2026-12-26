@@ -45,7 +45,7 @@ import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonRegular
 import pw.vintr.music.core.ui.kit.button.ButtonSecondary
-import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.toolbar.ToolbarIconButton
 import pw.vintr.music.core.ui.kit.image.playlistNoArtworkPainter
 import pw.vintr.music.core.ui.kit.modifier.artworkContainer
 import pw.vintr.music.core.ui.kit.state.EmptyState
@@ -83,7 +83,7 @@ internal fun PlaylistAddTrackScreen(
                 title = stringResource(Res.string.playlist_add),
                 showBackButton = false,
                 trailing = {
-                    ButtonSimpleIcon(
+                    ToolbarIconButton(
                         icon = CoreUiRes.drawable.ic_close,
                         onClick = { viewModel.navigateBack(NavigatorType.Root) },
                     )

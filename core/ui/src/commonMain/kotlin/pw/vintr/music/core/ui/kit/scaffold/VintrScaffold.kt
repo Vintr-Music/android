@@ -105,7 +105,8 @@ fun VintrScaffold(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .padding(
-                                top = DimensDp.desktopOverlayMargin,
+                                top = DimensDp.desktopOverlayMargin +
+                                    DimensDp.desktopNavigationRailVerticalPadding,
                                 end = DimensDp.desktopOverlayMargin,
                             ),
                         refreshing = refreshInProgress,

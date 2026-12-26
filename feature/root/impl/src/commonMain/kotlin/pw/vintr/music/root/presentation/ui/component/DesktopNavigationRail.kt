@@ -38,7 +38,7 @@ internal fun DesktopNavigationRail(
                 BorderStroke(1.dp, Gray1),
                 RailShape,
             )
-            .padding(vertical = 12.dp),
+            .padding(vertical = DimensDp.desktopNavigationRailVerticalPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

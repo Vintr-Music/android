@@ -30,7 +30,7 @@ import org.koin.core.parameter.parametersOf
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
-import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.toolbar.ToolbarIconButton
 import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.library.TrackView
 import pw.vintr.music.core.ui.kit.modifier.actionHeaderBackground
@@ -146,7 +146,7 @@ internal fun PlaylistDetailsScreen(
                             }
                         },
                         trailingSlot = {
-                            ButtonSimpleIcon(
+                            ToolbarIconButton(
                                 icon = CoreUiRes.drawable.ic_more,
                                 onClick = { viewModel.openPlaylistAction() },
                                 tint = VintrMusicExtendedTheme.colors.textRegular,

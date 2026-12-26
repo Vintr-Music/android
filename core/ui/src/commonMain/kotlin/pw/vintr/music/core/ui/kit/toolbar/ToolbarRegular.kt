@@ -17,8 +17,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
 import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.resources.Res
 import pw.vintr.music.core.ui.resources.ic_back
@@ -27,8 +25,6 @@ import pw.vintr.music.core.ui.theme.Gilroy18
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
 import pw.vintr.music.core.ui.tools.extension.Empty
 
-val REGULAR_TOOLBAR_HEIGHT = 56.dp
-
 @Composable
 fun ToolbarRegular(
     modifier: Modifier = Modifier,
@@ -36,19 +32,23 @@ fun ToolbarRegular(
     titleOpacity: Float = 1f,
     showBackButton: Boolean = true,
     onBackPressed: () -> Unit = {},
-    paddingValues: PaddingValues = PaddingValues(horizontal = 16.dp),
+    paddingValues: PaddingValues? = null,
     backButtonColor: Color = Bee1,
     center: @Composable (BoxScope.() -> Unit)? = null,
     trailing: @Composable BoxScope.() -> Unit = { },
 ) {
     val contentInsets = LocalContentInsets.current
+    val toolbarDimens = LocalToolbarDimens.current
+    val resolvedPadding = paddingValues
+        ?: PaddingValues(horizontal = toolbarDimens.horizontalPadding)
 
     Row(
         modifier = modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .height(REGULAR_TOOLBAR_HEIGHT)
-            .padding(paddingValues)
+            .padding(top = toolbarDimens.topPadding)
+            .height(toolbarDimens.height)
+            .padding(resolvedPadding)
             .padding(
                 start = contentInsets.start,
                 end = contentInsets.end,
@@ -56,18 +56,14 @@ fun ToolbarRegular(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showBackButton) {
-            Box(
-                modifier = Modifier.size(24.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                ButtonSimpleIcon(
-                    icon = Res.drawable.ic_back,
-                    onClick = onBackPressed,
-                    tint = backButtonColor,
-                )
-            }
+            ToolbarIconButton(
+                icon = Res.drawable.ic_back,
+                onClick = onBackPressed,
+                tint = backButtonColor,
+                contentDescription = "Back button icon",
+            )
         } else {
-            Box(modifier = Modifier.size(24.dp))
+            Box(modifier = Modifier.size(toolbarDimens.buttonSize))
         }
         if (center != null) {
             Box(
@@ -90,7 +86,7 @@ fun ToolbarRegular(
             )
         }
         Box(
-            modifier = Modifier.size(24.dp),
+            modifier = Modifier.size(toolbarDimens.buttonSize),
             contentAlignment = Alignment.Center,
         ) {
             trailing()

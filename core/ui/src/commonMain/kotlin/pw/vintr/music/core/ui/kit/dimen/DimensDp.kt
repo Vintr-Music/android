@@ -8,6 +8,7 @@ object DimensDp {
 
     val desktopOverlayMargin = 20.dp
     val desktopNavigationRailItemSize = 48.dp
+    val desktopNavigationRailVerticalPadding = 12.dp
     val desktopNowPlayingArtworkSize = 80.dp
     val desktopNowPlayingBarSideWidth = 250.dp
     val desktopNowPlayingScrimHeight = 122.dp

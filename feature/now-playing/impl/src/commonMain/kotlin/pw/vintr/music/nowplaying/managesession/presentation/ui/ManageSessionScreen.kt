@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.core.navigation.navigator.NavigatorType
-import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.toolbar.ToolbarIconButton
 import pw.vintr.music.core.ui.kit.library.TrackView
 import pw.vintr.music.core.ui.kit.toolbar.ToolbarRegular
 import pw.vintr.music.core.ui.resources.Res as CoreUiRes
@@ -53,7 +53,7 @@ internal fun ManageSessionScreen(
                 title = stringResource(Res.string.now_playing),
                 showBackButton = false,
                 trailing = {
-                    ButtonSimpleIcon(
+                    ToolbarIconButton(
                         icon = CoreUiRes.drawable.ic_close,
                         onClick = { viewModel.navigateBack(NavigatorType.Root) },
                     )

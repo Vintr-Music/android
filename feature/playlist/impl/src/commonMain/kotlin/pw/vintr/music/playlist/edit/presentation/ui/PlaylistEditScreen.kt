@@ -31,7 +31,7 @@ import org.koin.core.parameter.parametersOf
 import pw.vintr.music.core.navigation.navigator.NavigatorType
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonSecondary
-import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.toolbar.ToolbarIconButton
 import pw.vintr.music.core.ui.kit.input.AppTextField
 import pw.vintr.music.core.ui.kit.library.TrackView
 import pw.vintr.music.core.ui.kit.toolbar.ToolbarRegular
@@ -68,7 +68,7 @@ internal fun PlaylistEditScreen(
                 title = stringResource(Res.string.playlist_edit),
                 showBackButton = false,
                 trailing = {
-                    ButtonSimpleIcon(
+                    ToolbarIconButton(
                         icon = CoreUiRes.drawable.ic_close,
                         onClick = { viewModel.navigateBack(NavigatorType.Root) },
                     )

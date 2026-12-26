@@ -27,7 +27,7 @@ import pw.vintr.music.core.domain.library.model.album.AlbumModel
 import pw.vintr.music.core.presentation.component.ScreenStateLayout
 import pw.vintr.music.core.ui.kit.button.ButtonFavorite
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
-import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.toolbar.ToolbarIconButton
 import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
 import pw.vintr.music.core.ui.kit.library.TrackView
 import pw.vintr.music.core.ui.kit.modifier.actionHeaderBackground
@@ -110,7 +110,7 @@ internal fun AlbumDetailsScreen(
                             }
                         },
                         trailingSlot = {
-                            ButtonSimpleIcon(
+                            ToolbarIconButton(
                                 icon = Res.drawable.ic_more,
                                 onClick = { viewModel.openAlbumAction() },
                                 tint = VintrMusicExtendedTheme.colors.textRegular,
