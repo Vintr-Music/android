@@ -17,7 +17,6 @@ private val MinWindowSize = DpSize(960.dp, 640.dp)
 
 fun main() {
     BundledVlcDiscoveryDirectoryProvider.configureJnaLibraryPath()
-    WindowsDesktopRendering.configureFromOperatingSystem()
 
     AppInitializer.initialize(appVersionName = "0.6.2 Preview")
 
