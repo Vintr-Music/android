@@ -8,10 +8,18 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+compose.resources {
+    packageOfResClass = "pw.vintr.music.desktop.resources"
+}
+
 kotlin {
     jvm()
 
     sourceSets {
+        commonMain.dependencies {
+            implementation(compose.runtime)
+            implementation(compose.components.resources)
+        }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(compose.runtime)
@@ -21,6 +29,7 @@ kotlin {
             implementation(project(":feature:app"))
             implementation(project(":core:audio"))
             implementation(libs.kotlinx.coroutines.swing)
+            implementation(libs.jna.jpms)
         }
     }
 }
