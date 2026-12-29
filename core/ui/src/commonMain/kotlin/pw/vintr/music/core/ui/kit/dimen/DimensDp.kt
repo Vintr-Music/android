@@ -6,6 +6,8 @@ object DimensDp {
     val bottomNavigationHeight = 54.dp
     val nowMiniPlayingHeight = 60.dp
 
+    val modalMaxWidth = 640.dp
+
     val desktopOverlayMargin = 20.dp
     val desktopNavigationRailItemSize = 48.dp
     val desktopNavigationRailVerticalPadding = 12.dp
