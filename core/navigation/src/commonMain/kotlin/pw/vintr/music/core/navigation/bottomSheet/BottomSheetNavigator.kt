@@ -24,6 +24,7 @@ import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -40,11 +41,13 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.transform
+import kotlinx.coroutines.isActive
 
 @Stable
 class BottomSheetNavigatorSheetState(private val sheetState: ModalBottomSheetState) {
@@ -104,23 +107,31 @@ abstract class BottomSheetNavigator(
             initialValue = null,
             key1 = backStack
         ) {
-            backStack
-                .transform { backStackEntries ->
+            backStack.collectLatest { backStackEntries ->
+                while (sheetState.isVisible) {
                     try {
                         sheetState.hide()
-                    } catch (_: CancellationException) {
-                        // Ignored — do not cancel produceState
-                    } finally {
-                        emit(backStackEntries.lastOrNull())
+                    } catch (cancelled: CancellationException) {
+                        if (!currentCoroutineContext().isActive) {
+                            throw cancelled
+                        }
                     }
                 }
-                .collect {
-                    value = it
+                value = backStackEntries.lastOrNull()
+            }
+        }
+
+        LaunchedEffect(retainedEntry) {
+            transitionsInProgressEntries.forEach { entry ->
+                if (entry !== retainedEntry && backStack.value.none { it === entry }) {
+                    state.markTransitionComplete(entry)
                 }
+            }
         }
 
         if (retainedEntry != null) {
             LaunchedEffect(retainedEntry) {
+                withFrameNanos { }
                 sheetState.show()
             }
         }
@@ -133,9 +144,10 @@ abstract class BottomSheetNavigator(
                 transitionsInProgressEntries.forEach(state::markTransitionComplete)
             },
             onSheetDismissed = { backStackEntry ->
-                if (transitionsInProgressEntries.contains(backStackEntry)) {
-                    state.markTransitionComplete(backStackEntry)
-                } else if (backStack.value.lastOrNull() == backStackEntry) {
+                if (
+                    !transitionsInProgressEntries.contains(backStackEntry) &&
+                    backStack.value.lastOrNull() == backStackEntry
+                ) {
                     state.pop(popUpTo = backStackEntry, saveState = false)
                 }
             },
