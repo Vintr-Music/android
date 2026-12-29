@@ -5,7 +5,9 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ime
@@ -112,16 +114,16 @@ internal fun NowPlayingLayout(
             sheetElevation = 0.dp,
             sheetPeekHeight = miniNowPlayingHeight.value,
             content = {
+                val contentBottomPadding = if (miniNowPlayingHeight.value > keyboardInset) {
+                    miniNowPlayingHeight.value
+                } else {
+                    keyboardInset
+                }
                 content(
                     Modifier
                         .fillMaxSize()
-                        .padding(
-                            bottom = if (miniNowPlayingHeight.value > keyboardInset) {
-                                miniNowPlayingHeight.value
-                            } else {
-                                keyboardInset
-                            },
-                        ),
+                        .padding(bottom = contentBottomPadding)
+                        .consumeWindowInsets(PaddingValues(bottom = contentBottomPadding)),
                 )
             },
         )
