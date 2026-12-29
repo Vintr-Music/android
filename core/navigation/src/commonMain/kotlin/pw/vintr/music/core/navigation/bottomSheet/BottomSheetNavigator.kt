@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.FloatingWindow
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
@@ -35,6 +36,9 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigator
 import androidx.navigation.NavigatorState
 import androidx.navigation.compose.LocalOwnersProvider
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -131,10 +135,13 @@ abstract class BottomSheetNavigator(
             onSheetDismissed = { backStackEntry ->
                 if (transitionsInProgressEntries.contains(backStackEntry)) {
                     state.markTransitionComplete(backStackEntry)
-                } else {
+                } else if (backStack.value.lastOrNull() == backStackEntry) {
                     state.pop(popUpTo = backStackEntry, saveState = false)
                 }
-            }
+            },
+            onBack = { backStackEntry ->
+                state.popWithTransition(popUpTo = backStackEntry, saveState = false)
+            },
         )
     }
 
@@ -175,26 +182,44 @@ fun ColumnScope.SheetContentHost(
     saveableStateHolder: SaveableStateHolder,
     onSheetShown: (entry: NavBackStackEntry) -> Unit,
     onSheetDismissed: (entry: NavBackStackEntry) -> Unit,
+    onBack: (entry: NavBackStackEntry) -> Unit,
 ) {
     if (backStackEntry != null) {
-        val currentOnSheetShown by rememberUpdatedState(onSheetShown)
-        val currentOnSheetDismissed by rememberUpdatedState(onSheetDismissed)
-        LaunchedEffect(sheetState, backStackEntry) {
-            snapshotFlow { sheetState.isVisible }
-                .distinctUntilChanged()
-                .drop(1)
-                .collect { visible ->
-                    if (visible) {
-                        currentOnSheetShown(backStackEntry)
-                    } else {
-                        currentOnSheetDismissed(backStackEntry)
-                    }
+        val sheetLifecycleState by backStackEntry.lifecycle.currentStateFlow.collectAsState()
+        if (sheetLifecycleState != Lifecycle.State.DESTROYED) {
+            val currentOnSheetShown by rememberUpdatedState(onSheetShown)
+            val currentOnSheetDismissed by rememberUpdatedState(onSheetDismissed)
+            val currentOnBack by rememberUpdatedState(onBack)
+            LaunchedEffect(sheetState, backStackEntry) {
+                if (sheetState.isVisible) {
+                    currentOnSheetShown(backStackEntry)
                 }
-        }
-        backStackEntry.LocalOwnersProvider(saveableStateHolder) {
-            val content =
-                (backStackEntry.destination as BottomSheetNavigator.Destination).content
-            content(backStackEntry)
+                snapshotFlow { sheetState.isVisible }
+                    .distinctUntilChanged()
+                    .drop(1)
+                    .collect { visible ->
+                        if (visible) {
+                            currentOnSheetShown(backStackEntry)
+                        } else {
+                            currentOnSheetDismissed(backStackEntry)
+                        }
+                    }
+            }
+            backStackEntry.LocalOwnersProvider(saveableStateHolder) {
+                val content =
+                    (backStackEntry.destination as BottomSheetNavigator.Destination).content
+                content(backStackEntry)
+
+                val navigationEventState = rememberNavigationEventState(NavigationEventInfo.None)
+                NavigationBackHandler(
+                    state = navigationEventState,
+                    isBackEnabled = sheetState.isVisible &&
+                        sheetLifecycleState.isAtLeast(Lifecycle.State.RESUMED),
+                    onBackCompleted = {
+                        currentOnBack(backStackEntry)
+                    },
+                )
+            }
         }
     }
 }
