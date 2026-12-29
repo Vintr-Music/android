@@ -152,8 +152,9 @@ private fun DesktopRootScreen(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
             .fillMaxSize(),
-        navigationRail = {
+        navigationRail = { hazeState ->
             DesktopNavigationRail(
+                hazeState = hazeState,
                 items = tabs.map { tab ->
                     val isSelected = currentDestination?.hierarchy
                         ?.any { it.route == tab.route } == true
@@ -173,8 +174,9 @@ private fun DesktopRootScreen(
                 },
             )
         },
-        nowPlayingBar = {
+        nowPlayingBar = { hazeState ->
             DesktopNowPlayingBar(
+                hazeState = hazeState,
                 playerState = playerState,
                 progress = progressState,
                 volume = volume,

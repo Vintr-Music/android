@@ -2,6 +2,7 @@ package pw.vintr.music.root.presentation.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,6 +20,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import pw.vintr.music.core.ui.kit.dimen.ContentInsets
 import pw.vintr.music.core.ui.kit.dimen.DimensDp
 import pw.vintr.music.core.ui.kit.dimen.LocalContentInsets
@@ -27,8 +31,8 @@ import pw.vintr.music.core.ui.tools.extension.noRippleClickable
 @Composable
 internal fun DesktopRootLayout(
     modifier: Modifier = Modifier,
-    navigationRail: @Composable () -> Unit,
-    nowPlayingBar: @Composable () -> Unit,
+    navigationRail: @Composable (HazeState) -> Unit,
+    nowPlayingBar: @Composable (HazeState) -> Unit,
     content: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -37,6 +41,7 @@ internal fun DesktopRootLayout(
 
     var railOccupiedStart by remember { mutableStateOf(0.dp) }
     var barOccupiedBottom by remember { mutableStateOf(scrimHeight) }
+    val hazeState = rememberHazeState()
 
     Box(modifier = modifier.fillMaxSize()) {
         CompositionLocalProvider(
@@ -47,7 +52,31 @@ internal fun DesktopRootLayout(
                 bottom = barOccupiedBottom,
             ),
         ) {
-            content()
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .hazeSource(hazeState)
+                    .background(MaterialTheme.colorScheme.background),
+            ) {
+                content()
+
+                // Gradient scrim under the Now Playing bar
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(scrimHeight)
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    Color.Black,
+                                ),
+                            ),
+                        )
+                        .noRippleClickable(),
+                )
+            }
         }
 
         Box(
@@ -61,25 +90,8 @@ internal fun DesktopRootLayout(
                 }
                 .noRippleClickable(),
         ) {
-            navigationRail()
+            navigationRail(hazeState)
         }
-
-        // Frame 976 — gradient scrim under the Now Playing bar
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(scrimHeight)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            Color.Black,
-                        ),
-                    ),
-                )
-                .noRippleClickable(),
-        )
 
         Box(
             modifier = Modifier
@@ -93,7 +105,7 @@ internal fun DesktopRootLayout(
                     barOccupiedBottom = maxOf(measuredBottom, scrimHeight)
                 },
         ) {
-            nowPlayingBar()
+            nowPlayingBar(hazeState)
         }
     }
 }

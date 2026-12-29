@@ -8,6 +8,10 @@ kotlin {
     }
 
     sourceSets {
+        commonMain.dependencies {
+            api(libs.haze)
+            api(libs.haze.blur)
+        }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
         }

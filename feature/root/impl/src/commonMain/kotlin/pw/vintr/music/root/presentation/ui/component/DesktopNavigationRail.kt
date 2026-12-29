@@ -19,7 +19,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
+import dev.chrisbanes.haze.HazeState
 import pw.vintr.music.core.ui.kit.dimen.DimensDp
+import pw.vintr.music.core.ui.kit.haze.hazeBlurBackground
 import pw.vintr.music.core.ui.theme.Gray1
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
 
@@ -27,13 +29,15 @@ private val RailShape = RoundedCornerShape(10.dp)
 
 @Composable
 internal fun DesktopNavigationRail(
+    hazeState: HazeState,
     modifier: Modifier = Modifier,
     items: List<DesktopNavigationRailItem>,
 ) {
     Column(
         modifier = modifier
             .clip(RailShape)
-            .background(Color.Black.copy(alpha = 0.7f))
+            .hazeBlurBackground(hazeState)
+            .background(Color.Black.copy(alpha = 0.8f))
             .border(
                 BorderStroke(1.dp, Gray1),
                 RailShape,

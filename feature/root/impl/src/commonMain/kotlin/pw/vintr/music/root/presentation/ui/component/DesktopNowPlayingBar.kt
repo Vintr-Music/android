@@ -34,7 +34,9 @@ import pw.vintr.music.core.audio.player.domain.model.config.PlayerRepeatMode
 import pw.vintr.music.core.audio.player.domain.model.config.PlayerShuffleMode
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerProgressModel
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
+import dev.chrisbanes.haze.HazeState
 import pw.vintr.music.core.ui.kit.button.ButtonBorderedIcon
+import pw.vintr.music.core.ui.kit.haze.hazeBlurBackground
 import pw.vintr.music.core.ui.kit.dimen.DimensDp
 import pw.vintr.music.core.ui.kit.image.ArtworkAsyncImage
 import pw.vintr.music.core.ui.kit.image.playlistNoArtworkPainter
@@ -57,6 +59,7 @@ private val BlockSpacing = 18.dp
 
 @Composable
 internal fun DesktopNowPlayingBar(
+    hazeState: HazeState,
     modifier: Modifier = Modifier,
     playerState: PlayerStateHolderModel,
     progress: PlayerProgressModel,
@@ -81,7 +84,8 @@ internal fun DesktopNowPlayingBar(
         modifier = modifier
             .fillMaxWidth()
             .clip(BarShape)
-            .background(MaterialTheme.colorScheme.background)
+            .hazeBlurBackground(hazeState)
+            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.8f))
             .border(
                 BorderStroke(1.dp, Gray1),
                 BarShape,

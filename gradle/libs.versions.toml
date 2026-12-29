@@ -46,6 +46,7 @@ jetbrainsNavigation = "2.9.1"
 camerax = "1.6.2"
 zxing = "3.5.4"
 reorderable = "3.1.0"
+haze = "2.2.0"
 appmetrica = "8.6.0"
 
 # Desktop playback
@@ -143,6 +144,8 @@ zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 
 # Misc
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
+haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
+haze-blur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "haze" }
 appmetrica-analytics = { module = "io.appmetrica.analytics:analytics", version.ref = "appmetrica" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
