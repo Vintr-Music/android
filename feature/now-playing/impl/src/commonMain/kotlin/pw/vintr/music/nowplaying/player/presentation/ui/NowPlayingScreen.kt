@@ -20,7 +20,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -33,6 +32,8 @@ import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import org.koin.compose.viewmodel.koinViewModel
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.ui.kit.button.ButtonBorderedIcon
@@ -63,10 +64,13 @@ internal fun NowPlayingScreen(
     val baseControlsRoundness = rememberDisplayRoundness(MAX_CONTROLS_ROUNDNESS)
         .coerceAtMost(MAX_CONTROLS_ROUNDNESS)
     val semiControlRoundness = remember(baseControlsRoundness) { baseControlsRoundness / 2 }
+    val hazeState = rememberHazeState()
 
     if (playerState.currentTrack != null) {
         PlayerStatePager(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .hazeSource(hazeState),
             state = playerState,
             onSeekToTrack = { viewModel.seekToTrack(it) },
         ) { track, openPercentage ->
@@ -157,6 +161,7 @@ internal fun NowPlayingScreen(
             ButtonBorderedIcon(
                 icon = Res.drawable.ic_track_queue,
                 onClick = { viewModel.openManageSession() },
+                hazeState = hazeState,
             )
             Spacer(modifier = Modifier.width(16.dp))
             ButtonBorderedIcon(
@@ -164,6 +169,7 @@ internal fun NowPlayingScreen(
                 onClick = {
                     playerState.currentTrack?.let { viewModel.openTrackAction(it) }
                 },
+                hazeState = hazeState,
             )
         }
         Spacer(modifier = Modifier.height(20.dp))
@@ -176,10 +182,12 @@ internal fun NowPlayingScreen(
             trackDuration = progressState.value.duration,
             onSeek = { viewModel.onSeek(it) },
             onSeekEnd = { viewModel.onSeekEnd() },
+            hazeState = hazeState,
         )
         PlayerControls(
             playerState = playerState,
             shape = RoundedCornerShape(baseControlsRoundness),
+            hazeState = hazeState,
             onBackward = { viewModel.backward() },
             onChangePlayerState = {
                 when (playerState.status) {

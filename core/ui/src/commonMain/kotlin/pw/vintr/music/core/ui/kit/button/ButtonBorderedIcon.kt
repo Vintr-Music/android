@@ -16,8 +16,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
+import pw.vintr.music.core.ui.kit.haze.hazeBlurBackground
 import pw.vintr.music.core.ui.kit.resource.drawablePainter
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
 
@@ -28,7 +30,8 @@ fun ButtonBorderedIcon(
     iconRes: Int,
     onClick: () -> Unit,
     size: Dp = 32.dp,
-    tint: Color = VintrMusicExtendedTheme.colors.textRegular
+    tint: Color = VintrMusicExtendedTheme.colors.textRegular,
+    hazeState: HazeState? = null,
 ) {
     ButtonBorderedIcon(
         modifier = modifier,
@@ -37,6 +40,7 @@ fun ButtonBorderedIcon(
         onClick = onClick,
         size = size,
         tint = tint,
+        hazeState = hazeState,
     )
 }
 
@@ -47,7 +51,8 @@ fun ButtonBorderedIcon(
     icon: DrawableResource,
     onClick: () -> Unit,
     size: Dp = 32.dp,
-    tint: Color = VintrMusicExtendedTheme.colors.textRegular
+    tint: Color = VintrMusicExtendedTheme.colors.textRegular,
+    hazeState: HazeState? = null,
 ) {
     ButtonBorderedIcon(
         modifier = modifier,
@@ -56,6 +61,7 @@ fun ButtonBorderedIcon(
         onClick = onClick,
         size = size,
         tint = tint,
+        hazeState = hazeState,
     )
 }
 
@@ -66,12 +72,20 @@ fun ButtonBorderedIcon(
     painter: Painter,
     onClick: () -> Unit,
     size: Dp = 32.dp,
-    tint: Color = VintrMusicExtendedTheme.colors.textRegular
+    tint: Color = VintrMusicExtendedTheme.colors.textRegular,
+    hazeState: HazeState? = null,
 ) {
     Box(
         modifier = modifier
             .size(size)
             .clip(RoundedCornerShape(10.dp))
+            .then(
+                if (hazeState != null) {
+                    Modifier.hazeBlurBackground(hazeState)
+                } else {
+                    Modifier
+                },
+            )
             .background(
                 VintrMusicExtendedTheme.colors.borderedIconButtonBackground,
                 shape = RoundedCornerShape(10.dp)

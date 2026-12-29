@@ -19,12 +19,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
 import pw.vintr.music.core.audio.player.domain.model.config.PlayerRepeatMode
 import pw.vintr.music.core.audio.player.domain.model.config.PlayerShuffleMode
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStateHolderModel
 import pw.vintr.music.core.audio.player.domain.model.state.PlayerStatusModel
 import pw.vintr.music.core.ui.kit.button.ButtonPlayerState
 import pw.vintr.music.core.ui.kit.button.ButtonSimpleIcon
+import pw.vintr.music.core.ui.kit.haze.hazeBlurBackground
 import pw.vintr.music.core.ui.resources.Res
 import pw.vintr.music.core.ui.resources.ic_repeat
 import pw.vintr.music.core.ui.resources.ic_repeat_single
@@ -43,6 +45,7 @@ internal fun PlayerControls(
     onForward: () -> Unit = {},
     onSetNextRepeatMode: (PlayerRepeatMode) -> Unit = {},
     onSetNextShuffleMode: (PlayerShuffleMode) -> Unit = {},
+    hazeState: HazeState? = null,
 ) {
     BoxWithConstraints(
         modifier = Modifier
@@ -50,7 +53,14 @@ internal fun PlayerControls(
             .navigationBarsPadding()
             .fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.9f))
+            .then(
+                if (hazeState != null) {
+                    Modifier.hazeBlurBackground(hazeState)
+                } else {
+                    Modifier
+                },
+            )
+            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.8f))
             .border(
                 1.dp,
                 VintrMusicExtendedTheme.colors.playerSliderStroke,

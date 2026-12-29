@@ -21,6 +21,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
+import pw.vintr.music.core.ui.kit.haze.hazeBlurBackground
 import pw.vintr.music.core.ui.theme.Gilroy12
 import pw.vintr.music.core.ui.theme.VintrMusicExtendedTheme
 import pw.vintr.music.core.ui.tools.format.DurationFormat
@@ -34,6 +36,7 @@ fun PlayerProgressBar(
     trackDuration: Float = 0f,
     onSeek: (Float) -> Unit = {},
     onSeekEnd: () -> Unit = {},
+    hazeState: HazeState? = null,
 ) {
     Box(modifier = modifier) {
         Slider(
@@ -45,7 +48,8 @@ fun PlayerProgressBar(
             track = { sliderState ->
                 SliderTrack(
                     sliderState = sliderState,
-                    shape = shape
+                    shape = shape,
+                    hazeState = hazeState,
                 )
             },
             thumb = {
@@ -76,6 +80,7 @@ fun PlayerProgressBar(
 private fun SliderTrack(
     sliderState: SliderState,
     shape: Shape = RoundedCornerShape(10.dp),
+    hazeState: HazeState? = null,
 ) {
     val inactiveTrackColor = VintrMusicExtendedTheme.colors
         .playerSliderInactiveBackground
@@ -90,6 +95,13 @@ private fun SliderTrack(
             .fillMaxWidth()
             .height(32.dp)
             .clip(shape)
+            .then(
+                if (hazeState != null) {
+                    Modifier.hazeBlurBackground(hazeState)
+                } else {
+                    Modifier
+                },
+            )
             .border(1.dp, strokeColor, shape),
     ) {
         val isRtl = layoutDirection == LayoutDirection.Rtl
